@@ -68,5 +68,7 @@ even a perfect founder is worth 0.1–0.4 lift, and real-outcome noise often hid
   term.
 - **Bank's outreach was not randomized.** Bank's calls were targeted; every account has an outcome, but the
   population is the bank's own selection. Hillstrom's e-mails were randomized.
-- **Unresolved effect.** The no-founder PC-RFM reaches lift 1.77 on Bank with no labels. We have not explained
-  this.
+- **Rare-category preference (resolved, exploratory).** With no labels and no founder, PC-RFM reaches lift 1.6–1.8
+  on Bank because the top of its ranking favours rare categories (60+, under-30, the smallest job groups). On Bank
+  those buy more; on Hillstrom the same model gets no lift (0.97). A label-free "rarest first" rule reaches lift 3.06
+  on Bank, so Bank's segment signal is largely "rare categories buy" (`results/diag_bank_nolabel.md`).

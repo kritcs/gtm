@@ -78,7 +78,9 @@ regularity of this population that it can use even though category labels are sh
 That is why fine-tuning helps in-domain (same population in A and B) and does nothing across datasets (F3/F4).
 No evaluation outcomes leaked (split B is never used in fine-tuning). Open question: the base v0.1 no-founder
 model already reaches lift 1.77 at n = 0 on Bank with no labels and no founder. The simulator draws segment sizes
-independently of segment rates, so this is not explained by the same mechanism; unresolved.
+independently of segment rates, so this is not explained by the same mechanism. Resolved later (exploratory): a
+learned preference for rare categories at the top of the ranking that matches Bank but not Hillstrom; see
+`diag_bank_nolabel.md`.
 
 ### Reading
 
