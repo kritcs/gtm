@@ -29,17 +29,17 @@ Read this first when picking up in a new session. Background: `../CLAUDE.md`, `.
   `git format-patch --relative=research -1 <sha>` with `git am` (no Claude trailers), and push without force.
   Do not add Co-Authored-By: Claude to any commit.
 
-## Next steps (in order)
+## Next steps (in order; rewritten 2026-12-05)
 
-1. When v1/v2 land: `scripts/eval_pfn_rel.py` (v1 vs v1-nf vs v0; v2 vs v2-nf vs v1), then score P1–P6 in
-   `results/m2_preregistration.md`. Includes the same-model noise-belief control.
-2. Next GPU round (launcher prepared in the session scratchpad; rebuild from `colab_launch_v1.py` pattern):
-   PC-RFM v0.1 with `--random-seg` (+ no-founder), commit `d5ceb18` or later. Then re-run stress test S2 and real_bank.
-3. When SBIR pull finishes: `scripts/sbir_eval.py`; report funding-agency vs new-agency slices.
-4. Benchmark audit next: train a GNN/two-tower on rel-hm and score it per slice (novel slice is the claim).
-5. Founder-belief tokens + fine-tuning on real-outcome tasks (PLAN §5).
-6. Founder cohort: draft elicitation form + one-page study description (needs IRB; start early).
-7. EXNEX original: read when the PDF is in `docs/papers/`.
+Scope widened (Peem, 2026-12-05): any expert's intuition as one signal inside a relational predictor; founders are
+the motivating case. Round 5 studies the injection mechanism.
+
+1. Round 5, Tier A: write `fprior/inject.py` (one IRLS/Laplace solver, all injection methods as priors or
+   pseudo-data) and score P1 in `results/round5_preregistration.md`. Theory: `docs/injection-theory.md`.
+2. Round 5, Tier B: extend `fprior/sim_rel.py` (hidden attribute, two relations, two belief dimensions); score P2-P10.
+3. Round 5, Tier C: download RelBench `rel-trial/study-outcome` and `rel-hm/user-churn`; C1 local, C2 embeddings on Colab.
+4. Founder/expert cohort: IRB and recruitment (Peem; `docs/cohort/`). Consider adding an elicitation-method arm.
+5. Theory hygiene: CPR-LP proofs (nesting, break-even reliability); read EXNEX (Neuenschwander 2016).
 
 ## How to pick up Colab
 
@@ -82,4 +82,6 @@ $C stop -s pfn-f
 - 2026-11-26 06:45 — Claude: round 4 part 2 scored. G1 (−0.119) and G2 (−0.080) fail; G5 fails at n = 5 (1.4 SE);
   G6 (Bank R1–R3) and G7 (seed 2 within 0.001) hold. v0g not adopted. Research folder mirrored publicly to
   PeemCS/founder-priors-RDL; README rewritten as a project overview.
-
+- 2026-12-05 — Claude: Bank no-label lift resolved (rare-category preference; `results/diag_bank_nolabel.md`).
+  Scope widened to expert priors in RDL. Wrote `docs/injection-theory.md` and `results/round5_preregistration.md`
+  (P1-P10); Tier A exact-risk check passes (`scripts/theory_injection_check.py`). Nothing running.
