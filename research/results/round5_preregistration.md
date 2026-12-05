@@ -124,6 +124,20 @@ Added predictions (same scoring conventions):
   increasing in ν along the E3 sweep (Spearman ≥ 0.6). A wrong redundant expert is cheap; a wrong novel one is
   expensive.
 
+## Amendment 2 (2026-12-05, still before any round-5 run)
+
+Adopts `docs/evaluation-protocol.md`. Changes to this pre-registration:
+
+- **Tier C panel.** Development: rel-hm/user-churn, rel-trial/study-outcome, rel-stack/user-engagement, UCI Bank,
+  Hillstrom. **Lockbox**, not loaded until code is frozen at a git tag: rel-amazon/user-churn and rel-f1/driver-top3.
+- **Hidden attribute (E1)** chosen by the mechanical rule in the protocol, not by hand.
+- **New controls** for every method: shuffled-belief placebo, a "history as a feature" baseline, and label-free trivial
+  baselines (popularity, rarest-segment-first).
+- **Effect measure** added: label-equivalent value. **Generalisation** is judged by the random-effects 80% prediction
+  interval for a new dataset, not by counting wins.
+- **Kill criteria K1–K4**, as in the protocol.
+- This round scores C2 (the mechanism) only. No claim about real experts is made from it.
+
 ## Scoring (written after the run)
 
 *(empty)*
