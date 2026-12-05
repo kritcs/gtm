@@ -34,6 +34,23 @@ teams changed their business model, most often the customer segment).
 Why a new method: today's choice is rules that encode founder beliefs but never learn, or
 data-hungry ML that learns but can't use founder knowledge.
 
+## The three claims (do not mix their evidence; Peem, 2026-12-05)
+
+The thesis is three claims, each needing different evidence. State each only at the level its evidence supports.
+
+1. **Gap:** on *new* outcomes (new pairs, cold-start entities, new categories), the best relational models do no
+   better than simple baselines, and more data of the same kind doesn't fix it. Evidence: real benchmarks sliced by
+   novelty, plus learning curves. Simulations can't show this.
+2. **Mechanism:** *if* an expert holds information with reliability ρ and overlap ν with the tables, an injection
+   method recovers a predictable share of it, and fails in predictable ways. Evidence: simulated experts. This is all
+   that round-5-style experiments prove.
+3. **Existence:** real experts (or LLMs) hold information about new outcomes beyond the tables. Evidence: real beliefs
+   elicited before outcomes, scoring only the part of the belief the tables can't explain. Simulated experts are
+   built from outcomes, so they are circular here.
+
+Never write "experts improve recommendations" on the strength of the Mechanism claim alone.
+Full protocol: `docs/evaluation-protocol.md` (it labels these C1–C3).
+
 ## Chosen direction
 
 **Prior-conditioned relational foundation model (PC-RFM).** Train one transformer, PFN-style,
