@@ -101,6 +101,29 @@ headline negative result.
 Every run is reported. Deviations go in a "Deviations" section with the reason, written before the affected results
 are looked at.
 
+## Amendment 1 (2026-12-05, still before any round-5 run)
+
+After the novelty check and failure analysis in `docs/price-of-trust.md`, three methods are added. None is run yet.
+
+- **BO-MMR:** BO with the trust prior (μ_b, s_b) chosen per problem by the label-free minimax-regret programme
+  (`price-of-trust.md` §3A), over ρ ∈ [−0.5, 1].
+- **BO-MIX:** BO with a two-component trust prior, w = 0.5, N(μ_b, s_b²) + N(0, 0.1²), combined by Laplace evidence (§3B).
+- **BO-H:** hierarchical per-dimension trust, τ integrated over {0.05, 0.15, 0.3, 0.6} by evidence (§3C).
+
+Added predictions (same scoring conventions):
+
+- **P11 (minimax-regret trust fixes the weak-signal failure).** Tier C1 and the existing Hillstrom/Bank harness
+  (`scripts/real_bank.py`, CPR-LP with BO-MMR's trust prior): on Hillstrom, BO-MMR's worst harm across ρ = −0.5 cells
+  at n ∈ {0, 5} is at most half of current CPR-LP's (−0.40 and −0.20), while it keeps ≥ 70% of CPR-LP's ρ = 1 gain on
+  Bank at every n.
+- **P12 (mixture washes out faster).** Tier B, E4: BO-MIX's harm at n = 100 is ≤ 50% of BO's. At n = 5, E1's gain
+  under BO-MIX is ≥ 80% of BO's.
+- **P13 (hierarchy removes the per-dimension cost).** Tier B: BO-H is within 0.05 of BO on E1 at n = 5, and within
+  0.05 of BO-D on E5 at n = 500.
+- **P14 (overlap shapes the frontier).** Tier A and B: for wrong experts (ρ = −0.5) at n = 100, BO's harm is
+  increasing in ν along the E3 sweep (Spearman ≥ 0.6). A wrong redundant expert is cheap; a wrong novel one is
+  expensive.
+
 ## Scoring (written after the run)
 
 *(empty)*
