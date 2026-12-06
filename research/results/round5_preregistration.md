@@ -201,3 +201,32 @@ Tier B before it is run, not re-scored here.
 - ν preview (P5): Spearman(ν, BO gain) over the E3 sweep = 0.37. That is weak; ν alone ignores how strong the signal along
   l is.
 
+### P11: minimax-regret trust (2026-12-05; `results/round5_mmr.md`, 30 seeds per dataset)
+
+| part | rule | result | verdict |
+|---|---|---|---|
+| Hillstrom ρ = −0.5, n = 0 | harm ≤ 0.20 | −0.39 ± 0.06 | fails |
+| Hillstrom ρ = −0.5, n = 5 | harm ≤ 0.10 | −0.06 ± 0.04 (CPR-LP −0.20) | holds |
+| Bank ρ = 1, every n | ≥ 70% of CPR-LP's gain | 75% (n = 1) to 101% (n = 0) | holds |
+
+**P11 FAILS** (the n = 0 part).
+
+**Why, and what was actually learned:**
+
+1. **n = 0 cannot be fixed by any positive trust mean.** With no labels the ranking depends only on the sign of μ_b, so
+   every μ_b > 0 gives the same ranking. The harm at n = 0 is the price of the +2.35 gain on Bank, as Corollary 1.2
+   already said. Including n = 0 in P11 was a pre-registration error: the threshold was unreachable by construction.
+2. **The programme does not adapt to the domain.** It picks μ_b ≈ 0.25 on both datasets at almost every n. Regret
+   measured in units of the stated spread c² is scale-free, so a weak-signal domain (Hillstrom) and a strong one (Bank)
+   look the same to it. The F1 diagnosis in `price-of-trust.md` (trust should shrink when the attainable gain is small)
+   is **not** captured by a symmetric Gaussian surrogate. Hillstrom's harm > gain asymmetry comes from its actual
+   segment structure, which is invisible without labels.
+3. **The effective finding is about the default, not adaptivity.** μ_b = 0.25 instead of 0.5 cuts wrong-expert harm at
+   small n (Hillstrom n = 5: −0.20 → −0.06; Bank ρ = −0.5 n = 5 to 10: MMR − CPR +0.34 and +0.42) and costs right experts
+   up to 0.27 (Bank n = 1). That is the consistency–robustness trade, moved by a constant, and it is exactly what the
+   minimax criterion gives at n = 0: the midpoint of ρ ∈ [−0.5, 1].
+
+**Consequence for the method.** BO-MMR as designed is not a contribution. Making trust adapt to the domain needs
+information the surrogate lacks, either labels (empirical Bayes across experts, or BO-MIX's evidence) or a model of the
+attainable gain that uses the relational features. Logged for redesign; not re-run under the same prediction.
+
