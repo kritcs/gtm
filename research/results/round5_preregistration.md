@@ -401,3 +401,39 @@ Colab. Until then the paper states only the narrower result.
    drawn from it; evaluation is on the rest). For the paired SE, average the three expert draws within each label draw,
    then compute the SE across the ten label draws.
 
+### Tier C1 (2026-12-05; `results/round5_tierC1.md` by Codex, `results/round5_tierC1_scoring.md` by Claude)
+
+Four datasets scored (Stack had no eligible categorical attribute and ran L only).
+
+| prediction | trial | hm | bank | hill |
+|---|---|---|---|---|
+| P3 (zero labels: BO ≥ +0.5, FT ≤ +0.1) | fails | fails | fails | fails |
+| P4 (redundant fades, novel persists) | fails | holds | holds | holds |
+| P6 (late fusion double-counts) | fails | fails | fails | fails |
+| P7 (wrong expert: BO and GE wash out, PL doesn't) | fails | fails | holds | holds |
+| K2 (all Bayesian methods within 0.1) | no | **triggers** | no | no |
+
+**What real outcomes say:**
+
+1. **Single-attribute experts are worth little once labels arrive.** The mechanical rule picked weak attributes
+   (Cramér's V 0.02 to 0.16). BO's gain from a reliable expert on a hidden attribute is +0.20 to +0.40 at n = 0 and
+   +0.05 or less by n = 20 on every dataset. H&M has almost no attainable lift (ceiling 1.21 at an 82% base rate), so
+   K2 triggers there: the choice of method doesn't matter on a task with nothing to find.
+2. **The placebo shows a lot of the zero-label gain isn't knowledge.** The useless (E0) and shuffled (E1sh) experts also
+   "gain" at n = 0: trial +0.17 and +0.23, bank +0.09 and +0.11. This is the Tier B ranking effect: ranking by
+   predictive probability makes the *spread* of beliefs matter. **Placebo-corrected zero-label value of a reliable
+   hidden-attribute expert (E1 − E1sh, BO):** trial +0.10, bank +0.29, hill +0.12, hm 0.00. **From now on, expert
+   value is reported net of the matched placebo.**
+3. **Fake labels are the one robust failure on real data:** PL's harm from a wrong expert at n = 500 is 1.45 (bank) and
+   0.65 (hill), while BO's is within ±0.05. That holds in all three tiers.
+4. **Double counting never appears** (P6 fails everywhere). It is asymptotic and invisible at n ≤ 500.
+5. **Label-free baselines can beat the expert at zero labels** (Hillstrom RARE +0.55 vs BO +0.20 for E1), and they collapse
+   as labels arrive (−0.05 at n = 500). Same lesson as Bank in round 4.
+
+**Consequence for the paper.** On real data with mechanically chosen, single-attribute simulated experts, the
+Mechanism claim survives in its robustness form: learned trust never costs much, and fake labels and fixed offsets do.
+It doesn't survive in its benefit form: the gain is small, short-lived and partly placebo. The benefit would need
+experts who know something *strong* that the tables miss, which is the Existence question. Simulated experts
+can't settle it. The lockbox run is postponed until the method changes (scoring net of placebo; possibly ranking by
+the posterior mean), because spending it now would test a configuration we already know to revise.
+
