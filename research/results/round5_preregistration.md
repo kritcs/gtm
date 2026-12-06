@@ -287,3 +287,52 @@ entity tasks; those stay in Tier C.
 - A GNN family (ID-GNN on Colab) follows as C1b only after this result. The published ID-GNN novel-slice numbers already
   measured (`idgnn_slices.md`) are reported alongside.
 
+### Tier B (2026-12-05; `results/round5_tierB.md`, 20 seeds, 339 s)
+
+**4 hold (P4, P7, P12, P13); 8 fail (P3, P5, P6, P8, P9, P10, P14, P14′).** Verdicts follow the mechanical rules. The
+reasons follow.
+
+**A design fact behind several failures: in Tier B, "n" counts labelled *entities* at an 8% base rate.** At n = 20 that
+is ≈ 1.6 positives, at n = 100 ≈ 8. In Bank/Hillstrom, n counts *customers found*. So "small n" here is far more
+starved than anywhere else in the project, and harms persist longer.
+
+- **P3 fails because of the ranking rule, not the model.** FT gains +0.34 at n = 0. Its posterior mean logit is constant
+  (Corollary 1.2 holds), but methods rank by the predictive probability E[σ(f)], which grows with posterior variance
+  when the base rate is low. FT's variance is larger for entities with large |l|, so it ranks extreme segments first,
+  and in this world extreme segments buy more on average. Corollary 1.2 is a statement about the mean logit; under
+  Bayes-action ranking, the expert's *spread* leaks in even with zero trust. To add to the theory.
+- **P4 holds:** two regimes on Bernoulli data. A redundant expert's gain falls to −0.00 at n = 500; a novel expert's grows
+  (+0.82 at n = 20, +0.94 at n = 500).
+- **P5 and P14 fail (Spearman 0.23 and 0.13): ν is not a useful predictor here.** Consistent with Tier A (0.37). ν captures
+  overlap with the features but not signal strength or label scarcity. Retire it as a headline statistic; keep it as a
+  descriptive one.
+- **P6 fails: no double counting visible by n = 500.** LF ≈ BO for the redundant expert (+0.03, +0.02). Double counting
+  needs the labels-only model to have actually learned the redundant component, which needs far more than 40 positives.
+  The proposition (§4) is asymptotic; P6 tested it at the wrong scale.
+- **P7 holds,** and reproduces Tier A's sign flip: with the wrong expert at n = 500, BO *gains* +0.32 over L, GE's harm is
+  0.04 and PL's is 0.85.
+- **P8 fails on the crossover only.** Per-dimension trust beats global trust by +0.24 (n = 100) and +0.39 (n = 500) with no
+  cost on single-dimension experts. The crossover is at n = 20, not 5, because Bernoulli labels are scarcer.
+- **P9 fails: the rank transform does nothing** (E6 differences −0.01 to +0.03). Same as Tier A. Monotone distortions of a
+  handful of segment values are absorbed by the learned slope. BO-R is dropped.
+- **P10 fails on the selection threshold only, and the reason supports the claim.** Naming the right relation recovers
+  72% of the oracle gain at n = 20 (+1.29 vs +1.79), and naming the wrong one costs nothing at any n (≤ 0.04). The
+  "selected" arm reaches 41%, but its evidence weight on the right relation is **exactly 0.50 at n ≤ 20** (0.61 at
+  n = 100, 0.96 at n = 500). The labels cannot tell the relations apart at all; the 41% comes from averaging the two
+  candidates 50/50, not from selection. The ≤ 25% threshold ignored that averaging.
+- **P12 holds: mixture trust halves the wrong-expert harm** at n = 100 (0.24 → 0.11) while keeping 97% of the
+  right-expert gain at n = 5. With useless experts (E3z) it cuts harm at n = 100 from 0.23 to 0.09, and on the
+  shuffled placebo (E1sh) from 0.14 to 0.01. **This is the strongest positive method result of the round.**
+- **P13 holds:** hierarchical trust matches global trust on single-dimension experts and per-dimension trust on mixed ones.
+- **P14′ fails: useless experts cost 0.18 to 0.37 at n = 20.** With ≈ 1.6 positives, learned trust cannot detect a
+  useless expert yet. The prediction ignored label scarcity, as explained above.
+
+**Confirmed beyond the Gaussian case (Propositions 9.1 and 9.2):** constraint injection (GE) cannot add a novel
+dimension, and in Bernoulli it *hurts*: −0.61 at n = 20, because satisfying the segment constraints bends the other
+coefficients. Pseudo-labels hurt even reliable experts (−0.32 to −0.87).
+
+**What the round says about the method.** Keep: offset injection with learned trust (BO), the per-dimension hierarchy
+(BO-H), and the evidence-weighted mixture (BO-MIX) as the default robust variant. Drop: rank transform, minimax-regret
+calibration (P11), GE and PL as practical options (they stay as baselines). Theory to revise: Corollary 1.2 under
+probability ranking, the scale at which double counting appears, and ν.
+
