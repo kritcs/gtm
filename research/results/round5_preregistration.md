@@ -364,3 +364,40 @@ supervision. It doesn't show that the tables lack the information. The Gap claim
 model that scores the full catalogue (ID-GNN or a two-tower model), with the H&M training pool at its full size, on
 Colab. Until then the paper states only the narrower result.
 
+## Amendment 6 (2026-12-05, BEFORE any Tier C1 run): answers to the implementer's questions
+
+1. **Splits.**
+   - Bank: chronological. The first half of `bank-additional-full.csv` by row order (which is date order) gives the
+     expert's history; the second half is the evaluation pool.
+   - Hillstrom has no timestamps (one campaign). It uses the existing random `split_pool` as a **declared exception**:
+     the expert's experience comes from other customers in the same campaign. Its results are reported separately and
+     flagged.
+   - Candidate attributes are all categorical source columns except: the outcome; Bank's `duration` (known leak), `month`
+     and `day_of_week` (they encode time under a chronological split); Hillstrom's `segment` (the treatment
+     assignment), `spend`, `visit` and `conversion`.
+2. **Arms.** Exactly the brief: six experts (E1, E2, E4, E5, E0, E1sh), eleven methods, and the HIST, POP-SEG and RARE
+   controls. Not run, because they were already retired or carry no information: E3/ν (P5, retired after Tiers A–B),
+   E6/BO-R (P9, retired), P2(b) (identical model), BO-MMR (P11 failed; K2 is judged over BO, BO-D, BO-H, BO-MIX and FT).
+   Label-equivalent value and random-effects pooling are computed by Claude from the per-draw rows, which must include
+   L at every n.
+3. **Point-in-time policy** (conservative: a column is allowed only if it is known when the entity is created or at
+   the row's cutoff):
+   - Trial: registration-time design fields only (phase, study type, allocation, intervention model, masking, primary
+     purpose, number of arms, sponsor class, condition/intervention categories). **Excluded:** `enrollment`,
+     `fdaaa801_violation`, and every results-bearing table (`outcome_analyses`, `outcomes`, `reported_event_totals`,
+     `drop_withdrawals` and similar). Related tables without timestamps are allowed only if they are registration
+     descriptors (conditions, interventions, sponsors, facilities, designs, eligibilities).
+   - H&M: customer snapshot attributes (age, club status, news frequency, FN, Active) are allowed **with a caveat** in the
+     md: the snapshot date is unknown. Postal code is excluded (too many levels). Aggregates come from transactions
+     with `t_dat` ≤ the row's timestamp.
+   - Stack: account creation date (as account age) is allowed. `Reputation` and other cumulative counters are excluded.
+     Aggregates come from posts, comments, votes and badges with timestamps ≤ the cutoff.
+   - Recurring entity IDs across windows are allowed. Labels come only from the test window, and features are computed
+     at each test row's timestamp.
+4. **Feature cap.** Rank columns by train-split variance *before* standardisation, keep the top 64, then standardise.
+   The E2 dimension's encoding columns are always kept. If no hidden attribute qualifies, the dataset runs E2 and
+   its controls only.
+5. **Sampling and SE.** The 20,000 cap is the per-draw evaluation pool *including* the labelled entities (labels are
+   drawn from it; evaluation is on the rest). For the paired SE, average the three expert draws within each label draw,
+   then compute the SE across the ten label draws.
+
