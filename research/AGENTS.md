@@ -20,8 +20,11 @@ agent, not just Claude), `docs/status.md` (current state), and your task brief (
   `fprior/sim.py`, `fprior/metrics.py`, `fprior/pfn/**`), make it backward compatible, keep defaults bit-for-bit
   unchanged, and add a test.
 - Do **not** start Colab sessions unless your brief says so (the account allows one L4 session at a time).
-- Before committing: `git pull --rebase`, run `.venv/bin/pytest -q` in `research/`, commit only your files,
-  then push. End commit messages with a `Co-Authored-By:` line for your agent.
+- **Boss mode (from 2026-12-05):** when Claude assigns you a brief, do **not** commit or push. Leave changes in the
+  working tree and report; Claude reviews and commits. Never add `Co-Authored-By:` or any AI attribution to commits
+  (Peem removed AI agents from the repo's contributors).
+- Resources: `export OMP_NUM_THREADS=2`; keep peak memory under ~8 GB (the laptop has 24 GB shared with other jobs);
+  subsample rather than load everything.
 - Log what you did at the bottom of `docs/status.md` under "Work log" (append only).
 
 ## Environment

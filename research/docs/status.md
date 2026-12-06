@@ -86,3 +86,7 @@ $C stop -s pfn-f
 - 2026-12-05 — Claude: Bank no-label lift resolved (rare-category preference; `results/diag_bank_nolabel.md`).
   Scope widened to expert priors in RDL. Wrote `docs/injection-theory.md` and `results/round5_preregistration.md`
   (P1-P10); Tier A exact-risk check passes (`scripts/theory_injection_check.py`). Nothing running.
+- 2026-12-05 — Claude (autonomous): round 5 Phase 1-3. Tier A scored: P1, P2a hold; P14 fails (anti-correlated experts
+  help once trust flips sign). New in Tier A: GE can't inject novel directions; pseudo-labels overwrite features.
+  `fprior/inject.py` (logistic solver) + 6 tests. P11 (minimax-regret trust) fails: not domain-adaptive; n = 0 threshold
+  unreachable. Next: Tier B (extend sim_rel).

@@ -230,3 +230,60 @@ Tier B before it is run, not re-scored here.
 information the surrogate lacks, either labels (empirical Bayes across experts, or BO-MIX's evidence) or a model of the
 attainable gain that uses the relational features. Logged for redesign; not re-run under the same prediction.
 
+## Amendment 4 (2026-12-05, after Tier A and P11, BEFORE any Tier B run): Tier B operational details
+
+- **World:** `fprior/sim_tierB.py` wraps `make_rel_market` (unchanged) and adds:
+  - a hidden attribute R (6 levels, effect sd 0.7 logit) and a hidden attribute C (6 levels, sd 0.5), both absent
+    from H;
+  - two account–account relations: R1, a 10-NN graph on a hidden 2-D "supply-chain" location, and R2, a random graph
+    of the same degree. A smooth field on R1, g = (I + γL₁)⁻¹ξ (standardised), enters the true logit with share w_graph.
+    w_graph = 0 in the default markets; w_graph = 0.7 and γ = 50 in the E7 regime markets (round 4's strong-and-smooth
+    regime).
+  - The intercept is re-solved so the base rate stays 0.08.
+- **H (public):** industry one-hot (8), size one-hot (4), similar-adopter score, log degree, top-8 SVD components of the
+  adoption matrix. Standardised; prior variance 1/d per coefficient; intercept prior N(logit 0.08, 1.5²).
+- **Experts:** E2 = industry (in H); E1 = R (hidden); E3(θ) mixes industry and R; E4 = R with ρ = −0.5; E5 = (R with ρ = 0.9,
+  C with ρ = −0.5); E6a/b distort E1; **E1sh** = E1's beliefs shuffled across segments (placebo); **E3z(θ)** = the E3 sweep
+  with ρ = 0 (useless experts).
+- **Labels:** n uniformly sampled entities, n ∈ {0, 5, 20, 100, 500}. Metric: expected lift@100 on unlabelled entities
+  (true p). OR = ranking by true p. 20 seeds.
+- **ν in Tier B:** computed from the linear-Gaussian surrogate of the labels-only model (prior as above, working noise
+  1/(p̄(1 − p̄)) with p̄ = 0.08). It depends only on label positions.
+- **KI (E7 markets only):** top-64 Laplacian eigenvectors of the named relation as extra columns, prior variances
+  s_r²/(1 + γλ_i)². Components over γ ∈ {5, 50} × s_r ∈ {0.5, 1, 2} are averaged by evidence.
+  - KI-right names R1; KI-wrong names R2.
+  - Evidence-selected (no expert) averages over {R1, R2} × the same grid.
+  - Oracle-relation: R1 with γ = 50 and s_r matched to the truth.
+  - Gains are measured against L.
+- **Scoring rules fixed now:**
+  - P8 crossover: n* = smallest grid n where BO-D − BO ≥ +0.05. Tier A gives n* = 5 (E5: +0.09 at n = 5). Tier B holds
+    if n* ∈ {5} (the next grid point, 20, is more than a factor of 2 away).
+  - P12 harm = max(0, L − method). If BO's harm is 0, BO-MIX's must be 0.
+  - P14 is scored as registered (Tier A suggests it will fail).
+  - **New P14′:** for useless experts (E3z, all θ), BO's harm relative to L at n = 20 is ≤ 0.1 for every θ.
+  - P2(b) compares FT with BO(μ_b = 0, s = 1) fitted by the same solver as separate models.
+
+## Amendment 5 (2026-12-05, BEFORE any C1 run): the C1 learning-curve test
+
+C1 (does the gap close with more data of the same kind?) is about *new pairs*, so it runs on the three link tasks
+already audited, not the entity tasks listed for Tier C. This corrects `evaluation-protocol.md`, which named the
+entity tasks; those stay in Tier C.
+
+- **Tasks:** rel-hm/user-item-purchase, rel-avito/user-ad-visit, rel-stack/post-post-related.
+- **Learned model:** a gradient-boosted reranker (sklearn HistGradientBoosting) over candidates: the user's repeat
+  items, their top co-items and the recent-popular items. Features are point-in-time (no future rows): repeat
+  count/recency, co-item score, global and recent popularity, user activity.
+- **Learning curve:** the reranker is trained on 10%, 30% and 100% of the training-split users (3 seeds each for 10% and 30%).
+  Scoring-time history is the full history up to the cutoff for every user, so only the amount of supervision varies.
+- **Slices** (MAP@12 × 100, test split):
+  - strict novel: not repeat and not among the top-20 co-items, as defined in `audit_relbench.py`;
+  - cold user: no history;
+  - category-novel: the item's category never appears in the user's history (rel-hm product_type; marked "n/a"
+    where a task has no item category).
+- **K1 operational rule:** the gap is "closing with data" on a task if novel-slice MAP is monotone over 10% → 30% → 100%,
+  is ≥ 1.5× its 10% value at 100%, **and** rises by ≥ 0.2 (MAP@12 × 100). K1 triggers if this happens on ≥ 2 of the 3 tasks.
+- **Pre-registered expectation:** K1 does **not** trigger. Novel-slice MAP stays below 1.0 and roughly flat while the
+  repeat slice improves with more training users.
+- A GNN family (ID-GNN on Colab) follows as C1b only after this result. The published ID-GNN novel-slice numbers already
+  measured (`idgnn_slices.md`) are reported alongside.
+
