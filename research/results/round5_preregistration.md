@@ -336,3 +336,31 @@ coefficients. Pseudo-labels hurt even reliable experts (−0.32 to −0.87).
 calibration (P11), GE and PL as practical options (they stay as baselines). Theory to revise: Corollary 1.2 under
 probability ranking, the scale at which double counting appears, and ν.
 
+### C1 learning curves (2026-12-05; `results/c1_learning_curves.md`; implemented and run by Codex, reviewed by Claude)
+
+K1 rule (Amendment 5): novel-slice MAP monotone over 10 → 30 → 100%, ≥ 1.5× at 100%, and +0.2 or more, on ≥ 2 of 3 tasks.
+
+| task | strict-novel MAP@12 × 100 (10% / 30% / 100%) | closing with data? |
+|---|---|---|
+| rel-hm | 0.10 / 0.14 / 0.14 | no (not monotone, +0.04) |
+| rel-avito | 0.00 / 0.00 / 0.00 | no |
+| rel-stack | 0.40 / 0.65 / 0.46 | no (not monotone) |
+
+**K1 does not trigger (0 of 3).** The expectation held: more supervision improves the repeat slice (H&M 37.1 → 44.4,
+Avito 27.5 → 29.8) and leaves the novel slice flat.
+
+**But this result is weak evidence for the Gap claim, and must not be cited as strong evidence:**
+
+1. **Candidate generation caps the novel slice by construction.** Only 8.6% (H&M), 0.01% (Avito) and 6.8% (Stack) of
+   novel positives ever enter the reranker's candidate set. A reranker cannot rank what it never sees, so its novel MAP
+   is flat whatever the training size. The flatness says more about candidate generation (repeat, co-items,
+   popularity; none of it learned) than about whether the information exists.
+2. **"100%" is not 100% on H&M.** The training pool was capped at 20,000 of 989,035 users for memory, so the curve covers
+   2k to 20k users. The brief allowed up to 200,000.
+3. **Stack is tiny** (258 test posts); its curve is noise-dominated.
+
+**Consequence.** C1 as run shows that a standard candidate-then-rerank pipeline doesn't find new pairs with more
+supervision. It doesn't show that the tables lack the information. The Gap claim needs **C1b**: a learning curve for a
+model that scores the full catalogue (ID-GNN or a two-tower model), with the H&M training pool at its full size, on
+Colab. Until then the paper states only the narrower result.
+
