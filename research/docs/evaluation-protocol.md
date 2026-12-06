@@ -9,12 +9,13 @@ Peem's framing (2026-12-05): even when relational models predict benchmark label
 doesn't give good *new* recommendations, because part of what decides new outcomes is not in the tables. Experts
 hold some of it.
 
-That is three separate claims. Mixing them is the main way this research could fool itself.
+That is four separate claims (C4 added by Peem the same day). Mixing them is the main way this research could fool itself.
 
 | Claim | Statement | Evidence it needs | Evidence it can't use |
 |---|---|---|---|
 | **C1. The gap exists** | On novel outcomes (new customer–item pairs, cold-start entities, new categories), the best available relational models do no better than simple baselines, *and more data of the same kind doesn't fix it* | Real benchmarks, sliced by novelty, with learning curves | Simulated data |
 | **C2. The mechanism works** | *If* an expert holds information with reliability ρ and overlap ν with the tables, injection method M recovers a predictable share of it, and fails in predictable ways | Simulated experts on simulated and real outcomes (round 5) | Nothing beyond that conditional; it says nothing about whether such experts exist |
+| **C4. Robustness: the prior doesn't crowd out the data** | With learned trust, the model keeps learning from the graph and tables, discounts a wrong or useless expert as outcomes arrive, and loses little when the expert is wrong | Wrong, useless and placebo experts on simulated and real outcomes; a crowding-out measure comparing the feature part of the fit with and without injection | Results from right experts only |
 | **C3. Such experts exist** | Real experts' (or LLMs') beliefs carry information about novel outcomes beyond the tables | Real beliefs, elicited before the outcomes, scored on outcomes the belief-holder could not have seen | Simulated experts. Any belief built from the outcomes is circular |
 
 **Honesty rule:** the paper states each claim only at the level its evidence supports. Simulated experts are built
@@ -172,3 +173,17 @@ PC-RFM (only if a cell shows a gap of more than 0.3 lift between BO and the orac
 3. Round 5, Tiers B and C on the development panel.
 4. Freeze the code, commit theory-based predictions for the lockbox, then run the lockbox once.
 5. C3a (needs Peem's OK on the API), then the cohort (IRB).
+
+## C4: robustness and crowding out (added 2026-12-05)
+
+Evidence so far (rounds 3–5):
+- Learned trust (BO) loses at most about 0.05 lift to a wrong expert at n = 500 on real outcomes (Bank, Hillstrom), and
+  *gains* in simulation once the sign of trust is learned.
+- Pseudo-labels lose up to 1.45 lift (Bank) and suppress feature learning even with a right expert. Fixed offsets and
+  late fusion never wash out.
+- Mixture trust halves wrong- and useless-expert harm in simulation.
+
+**Still to add: a direct crowding-out measure.** Split each method's fitted logit into the expert part and the feature
+part (h_vᵀβ̂). Then measure how well the feature part alone ranks outcomes, compared with the labels-only model's at
+the same n, using the matched-placebo experts. Robustness means the feature part is not worse. This separates "the
+model still learns from the data" from "the expert happened to be right". To be pre-registered before it is run.

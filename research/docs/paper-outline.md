@@ -11,9 +11,9 @@ Early-stage companies must find customers before recommendation data exists. The
 the strongest signal they have, but founders are often wrong. We treat founder beliefs as a revisable
 prior, learn how far to trust them from few outcomes, and explore enough to catch them when wrong.
 
-### The three claims (do not mix their evidence; Peem, 2026-12-05)
+### The four claims (do not mix their evidence; Peem, 2026-12-05)
 
-The thesis is three claims, each needing different evidence. State each only at the level its evidence supports.
+The thesis is four claims, each needing different evidence. State each only at the level its evidence supports.
 
 1. **Gap:** on *new* outcomes (new pairs, cold-start entities, new categories), the best relational models do no
    better than simple baselines, and more data of the same kind doesn't fix it. Evidence: real benchmarks sliced by
@@ -25,8 +25,14 @@ The thesis is three claims, each needing different evidence. State each only at 
    elicited before outcomes, scoring only the part of the belief the tables can't explain. Simulated experts are
    built from outcomes, so they are circular here.
 
+4. **Robustness (Peem, 2026-12-05):** injecting the expert doesn't crowd out the data. The model doesn't over-trust
+   the prior; it keeps learning from the graph and tables, discounts a wrong or useless expert as outcomes arrive, and
+   loses little when the expert is wrong. Evidence: wrong, useless and shuffled-placebo experts on simulated *and* real
+   outcomes, plus a crowding-out measure (does the model's use of the features match the labels-only model's?).
+   Counterexamples already found: pseudo-labels and fixed offsets fail it.
+
 Never write "experts improve recommendations" on the strength of the Mechanism claim alone.
-Full protocol: `docs/evaluation-protocol.md` (it labels these C1–C3).
+Full protocol: `docs/evaluation-protocol.md` (it labels these C1–C4).
 
 ## 2. Contributions and evidence
 
