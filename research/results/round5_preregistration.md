@@ -138,6 +138,66 @@ Adopts `docs/evaluation-protocol.md`. Changes to this pre-registration:
 - **Kill criteria K1–K4**, as in the protocol.
 - This round scores C2 (the mechanism) only. No claim about real experts is made from it.
 
+## Amendment 3 (2026-12-05, before any round-5 run): ν corrected, Tier A specifics, deviations
+
+- **ν redefined.** ν_n(l) = 1 − κ_n(l), the share of a true signal along l that the labels-only model fails to recover on
+  unlabelled entities (`injection-theory.md` §3, corrected). The old variance-based definition contradicted the theory.
+  P5 and P14 use the new definition; thresholds unchanged.
+- **P1 scope.** The exact-risk formula applies to estimators linear in y: L, FT, BO, BO-D, BO-R, FX, LF, GE, PL, OR.
+  BO-H and BO-MIX average over components by evidence, which is nonlinear in y, so they get Monte Carlo only and
+  are excluded from P1.
+- **P2(a) check.** FT is computed by the weight-space (Woodbury) solver, and BO(μ_b = 0, same variance) by the dense
+  function-space formula. Agreement checks both the corollary and the solver.
+- **Tier A world.**
+  - N = 2000, d0 = 12 Gaussian features, three categorical dimensions A, B, C with 6 categories each. A's one-hot is
+    in H; B and C are hidden.
+  - Truth: f = Xβ + u_A + u_B + u_C + r, with u fixed per seed (effect sds 0.71, 0.7, 0.5), β ~ N(0, 0.05 I),
+    σ_r = 0.3, observation noise σ = 1.
+  - Expected lift uses p = σ(−2.2 + f).
+  - Experts:
+    - E1 = B with ρ = 0.9; E2 = A with ρ = 0.9; E4 = B with ρ = −0.5.
+    - E3(θ) = (cos θ · A, sin θ · B), both ρ = 0.9; E3w(θ) is the same with ρ = −0.5 (for P14).
+    - E5 = (B with ρ = 0.9, C with ρ = −0.5).
+    - E6a / E6b = E1 with the two distortions.
+  - Defaults: μ_b = 0.5, s_b = 0.5 (CPR-LP's trust sd), FT s = 1. 20 seeds, 100 Monte Carlo draws per cell.
+- **OR in Tiers B and C:** ranking by the true probability where it is known (Tier B); no OR in Tier C.
+
 ## Scoring (written after the run)
 
-*(empty)*
+### Tier A (2026-12-05; `results/round5_tierA.md`, 20 seeds × 100 draws, 127 s)
+
+| prediction | result | verdict |
+|---|---|---|
+| P1 exact risk matches simulation | 98.9% of 16,000 linear cells within 3 MC SE (median z 0.71) | **HOLDS** |
+| P2(a) FT = zero-mean BO | max difference 1.4e-12 (Woodbury vs dense formula) | **HOLDS** |
+| P14 (Tier A part) harm from a wrong expert increases with ν | Spearman −0.43 | **FAILS** |
+
+**Why P14 failed, which matters more than the verdict.** At n = 100 a ρ = −0.5 expert does not harm BO; it *helps*
+(L − BO = −0.09 to −0.11 for θ > 0). An anti-correlated expert carries information with the sign flipped, and learned
+trust flips b once there are enough labels. "Wrong" is not "useless": harm from a ρ = −0.5 expert is confined to small
+n (E4: −0.38 at n = 0, −0.33 at n = 5, ≈ 0 at n = 20, **+0.10 at n ≥ 100**). The prediction conflated the two. The
+useful version is about the *useless* expert (ρ = 0), or about harm at small n, and has to be re-registered for
+Tier B before it is run, not re-scored here.
+
+**Exploratory observations (Tier A previews of predictions scored in Tiers B and C; not scored here):**
+
+- *Two regimes* (P4): a redundant expert's BO gain falls from +0.41 (n = 5) to +0.01 (n = 100) and 0.00 (n = 500),
+  while ν falls 0.82 → 0.13 → 0.03. A novel expert's gain stays at +0.35 at n = 500 (ν = 1).
+- *Only a trust prior uses zero labels* (P3): at n = 0, FT gains 0.00 and BO gains +0.49 (novel) and +0.80 (redundant).
+- *Washout* (P7): for the wrong expert at n = 500, BO **gains** +0.11, FX and LF lose 0.76 to 0.77 (never wash out),
+  and PL loses 0.43 (slow).
+- *Per-dimension trust* (P8): on E5 (one dimension right, one wrong), BO-D beats BO by +0.30 at n = 100 (+0.44 vs +0.14).
+  The hierarchical BO-H matches BO-D at n ≥ 100 but recovers only part of BO-D's advantage at n = 5 to 20.
+- *Rank transform* (P9): BO-R does not beat BO on the distorted experts E6a/E6b (+0.35 vs +0.37 at n = 100) and costs
+  0.06 on E1. Monotone distortion of 6 segment values is mostly absorbed by the learned slope.
+- *Mixture trust* (P12): the expected trade. At n = 5, BO-MIX loses less to the wrong expert (−0.19 vs −0.33) and gains
+  less from the right one (+0.36 vs +0.42).
+- **New, not predicted: constraint injection (GE) cannot add what the model cannot represent.** GE gains +0.81 from the
+  redundant expert at n = 0 but ≈ 0.00 from the novel expert at every n. Its pseudo-observations act through K_H, which
+  has almost no variance along a hidden dimension.
+- **New, not predicted: pseudo-labels overwrite the features.** PL hurts even a *reliable* novel expert at n = 20
+  (−0.43). Fake labels assert that the expert's belief is the whole function, so they suppress what the features learn
+  about the other dimensions.
+- ν preview (P5): Spearman(ν, BO gain) over the E3 sweep = 0.37. That is weak; ν alone ignores how strong the signal along
+  l is.
+

@@ -84,18 +84,27 @@ Numerical check (Tier A, d = 10, N = 400): at n = 350, L − BO risk is 0.001 (r
 0.86 (novel). At n = 5 the gains are 0.42, 0.76 and 0.91: **a redundant expert still helps at small n**, because
 it picks the right direction inside the feature span.
 
-**A value-of-expert statistic that needs no outcomes.** With Gaussian likelihood the posterior *covariance*
-does not depend on y. Define
+**A value-of-expert statistic that needs no outcomes (corrected 2026-12-05, before any run).** The labels-only
+posterior mean is linear in y: f̂_L = G_L y_S. Suppose the truth contains a signal along l, f* ⊃ c·l. Then the share of
+that signal the labels-only model recovers on the unlabelled entities U is
 
-  ν_n(l) = lᵀ Σ_n^L l / lᵀ l,  Σ_n^L = K_H − K_H,·S (K_H,SS + σ²I)⁻¹ K_H,S·,
+  κ_n(l) = l_Uᵀ (G_L l_S)_U / l_Uᵀ l_U,  and we define  ν_n(l) = 1 − κ_n(l),
 
-the fraction of the expert's direction that the relational model is still uncertain about after labelling S.
-By Sherman–Morrison, adding s² l lᵀ changes the posterior mean by an amount proportional to
-s² lᵀΣ_n^L(…)/(1 + s² lᵀ Σ̃ l). The gain is therefore increasing in ν_n for a reliable expert
-**[proven for the rank-one Gaussian case; conjecture under Bernoulli/Laplace]**.
+the **unlearnable fraction** of the expert's direction. G_L depends only on the positions S, not on y, so ν_n can be
+computed **before contacting anyone**.
+- Redundant l: κ_n → 1 as n grows, so ν_n → 0.
+- Novel l: the labels-only model can only reach it through the residual at labelled points, so κ_n ≈ 0 and ν_n ≈ 1.
+- At n = 0, ν_0 = 1 for every expert.
 
-ν_n can be computed **before contacting anyone**: it says how much an expert can add on top of the tables, given
-where the labels will be. If it holds up on real data (P5), it is a practical tool in its own right: "your intuition
+For a reliable expert the gain should increase with ν_n **[conjecture; tested in P5]**.
+
+*Correction note.* The first draft defined ν through the labels-only posterior *variance* along l and claimed a
+Sherman–Morrison proof. That was wrong: the posterior variance along a novel direction is small (the prior thinks
+such functions unlikely, variance ≈ σ_r²), which contradicts §3's own limits. What matters is how much of a *true*
+signal along l the labels-only estimator recovers, which is the gain-matrix quantity above. No proof is claimed.
+
+ν_n can be computed before contacting anyone: it says how much an expert can add on top of the tables, given where
+the labels will be. If it holds up on real data (P5), it is a practical tool in its own right: "your intuition
 about X is already in the data; your intuition about Y is not."
 
 ## 4. Late fusion double-counts [proven]
@@ -167,6 +176,28 @@ so the cost is bounded by how far the evidence can shrink s_r **[conjecture]**.
 
 As far as the novelty check so far shows, injecting *relational* expert beliefs into RDL is unstudied
 (`docs/novelty-check.md`; to be re-checked before any claim).
+
+## 9. Two results found in Tier A, not predicted [proof sketches; observed in `results/round5_tierA.md`]
+
+**Proposition 9.1 (constraint injection stays inside the model).** GE adds Gaussian pseudo-observations A f = c to a
+model with prior f ~ N(0, K_H). The posterior mean change is K_H Aᵀ(A K_H Aᵀ + R)⁻¹(c − A f̂_L), which lies in the column
+space of K_H. If l is novel (l ⟂ col(H)), K_H's variance along l is only σ_r², so GE can move the prediction along l by
+O(σ_r²) and no more. **Constraint-based injection, including posterior regularisation and generalised expectation,
+cannot inject knowledge the relational model cannot already represent.** In Tier A: GE gains +0.81 from a redundant
+expert at n = 0 and ≈ 0 from a novel one at every n. Offset and feature injection add the column l to the model, so
+they don't have this limit.
+
+**Proposition 9.2 (pseudo-labels overwrite the features).** PL observes f_v = l_v for every entity. Under the
+prior, f also contains Hβ (the features' contribution), and the pseudo-observations pull f̂_v toward l_v, which lacks the
+Hβ part. As a result PL shrinks the features' learned signal by a factor ≈ 1/(1 + w·prior variance) on every
+unlabelled entity, **even when the expert is right about their own dimension**. In Tier A: a reliable novel expert's
+PL gain is −0.43 at n = 20. Fake labels encode "the expert's belief is the whole function", not "one component".
+
+**Correction to §5's ordering: "wrong" is not "useless".** An anti-correlated expert (ρ < 0) carries information with
+the sign flipped, and learned trust recovers it once b's sign is identified. In Tier A, BO with a ρ = −0.5 expert
+loses 0.38 at n = 0 but *gains* 0.10 over labels-only at n ≥ 100. A wrong expert's harm is a small-n phenomenon for
+learned-trust methods. The expert that costs something at every n is the useless one (ρ = 0), and only through the
+variance of estimating b.
 
 ## What this theory does not cover
 

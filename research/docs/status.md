@@ -29,17 +29,18 @@ Read this first when picking up in a new session. Background: `../CLAUDE.md`, `.
   `git format-patch --relative=research -1 <sha>` with `git am` (no Claude trailers), and push without force.
   Do not add Co-Authored-By: Claude to any commit.
 
-## Next steps (in order; rewritten 2026-12-05)
+## Next steps (agent plan, 2026-12-05; run autonomously, log every step in the work log)
 
-Scope widened (Peem, 2026-12-05): any expert's intuition as one signal inside a relational predictor; founders are
-the motivating case. Round 5 studies the injection mechanism.
-
-1. Round 5, Tier A: write `fprior/inject.py` (one IRLS/Laplace solver, all injection methods as priors or
-   pseudo-data) and score P1 in `results/round5_preregistration.md`. Theory: `docs/injection-theory.md`.
-2. Round 5, Tier B: extend `fprior/sim_rel.py` (hidden attribute, two relations, two belief dimensions); score P2-P10.
-3. Round 5, Tier C: download RelBench `rel-trial/study-outcome` and `rel-hm/user-churn`; C1 local, C2 embeddings on Colab.
-4. Founder/expert cohort: IRB and recruitment (Peem; `docs/cohort/`). Consider adding an elicitation-method arm.
-5. Theory hygiene: CPR-LP proofs (nesting, break-even reliability); read EXNEX (Neuenschwander 2016).
+Phase 1 (local, CPU): Tier A of round 5.
+  1a. `scripts/round5_tierA.py`: Gaussian world, weight-space exact risk (O(N n d)), all linear methods + MC for
+      evidence-averaged ones (BO-H, BO-MIX). Score P1, P2a, P5 (Tier A part), P14 (Tier A part).
+  1b. Log deviations BEFORE looking at results (oracle definition in Tier B, P1 restricted to linear estimators).
+Phase 2 (local): `fprior/inject.py` (one IRLS/Laplace solver; methods as priors / pseudo-data) + tests.
+Phase 3 (local): minimax-regret trust (BO-MMR) and P11 on the existing Bank/Hillstrom harness.
+Phase 4 (local): Tier B (sim_rel extension: hidden attribute, 3 dims, 2 relations); score P2b-P10, P12-P13.
+Phase 5 (local + Colab): C1 learning curves on the RelBench development tasks; then Tier C1 (aggregated features).
+Phase 6: freeze code at a tag, commit lockbox predictions, run the lockbox once.
+Needs Peem: only the LLM-API decision for C3a (public SBIR text). Everything else proceeds.
 
 ## How to pick up Colab
 
