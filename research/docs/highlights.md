@@ -6,6 +6,21 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
 
 ## 2026-12-06
 
+- **Blind re-implementation of Bank PL (independent code, 30 expert draws).** L reproduces exactly (3.58); BO
+  reproduces. PL's registered harm of −1.45 is inside the 30-draw spread (mean −1.01, SD 0.96, 10–90%: −2.69 to −0.26)
+  but not reproduced with 3 draws. **All Tier C1 SEs understate uncertainty: they ignore variation across expert draws.**
+  *Replicated (sign), with the variance caveat.*
+- **Calibrated PL is a more aggressive point on the frontier, not simply a worse method.** Posterior-mean ranking, 30
+  draws:
+  - Good expert: PL-cal gains +1.51 at n = 0 (BO +0.83). Then it keeps costing about 0.12 lift and AUROC after
+    labels arrive, which is crowding out in its purest form.
+  - Wrong expert: PL-cal loses 1.58 at n = 20 (BO 0.02).
+  - BO's outcome barely depends on the expert drawn (SD ≈ 0.02 at n ≥ 100); PL's depends on it heavily (SD up to 0.97).
+  - **New robustness measure to define: variability across experts.**
+  *Replicated code; one dataset.*
+- **Why does distilling a good expert onto the features beat injecting it directly at n = 0?** Hypothesis: the fit
+  finds features correlated with the expert's segments that also predict the outcome on their own (for example, age
+  for students and retirees). In effect the expert guides feature selection. *Open; worth a micro-test.*
 - **Ranking by predictive probability rewards uncertainty.** p = σ(m/√(1+πs²/8)): with a low base rate (m < 0), more
   variance raises p. On Bank, labels-only with zero labels gets lift 3.58 by p and 0.90 by its posterior mean; ranking
   by variance alone also gives 3.58. On Trial (base rate 0.59) the effect flips and L by p is below random (0.72).

@@ -24,4 +24,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-06 | Claude | Bank n = 0: L ranked by p, mean, variance | L's 3.58 comes from variance, not the mean | By variance 3.58, by mean 0.90 | Yes |
 | 2026-12-06 | Claude | Bank feature magnitudes | Some test columns are far outside the train scale | `pdays` 999 SD, `euribor3m` 83 SD | Yes |
 | 2026-12-06 | Claude | Tier C1x | See Amendment 7, C7.1–C7.6. Informal: C7.5 holds on Hillstrom but is shaky on Bank, because once features are fixed, a down-weighted calibrated PL with a wrong expert may cost < 0.3 | | |
-| 2026-12-06 | Claude | Blind PL replication | L at n = 0 reproduces 3.58 closely (deterministic, same features); PL harm reproduces within 0.5 | | |
+| 2026-12-06 | Claude | Blind PL replication | L at n = 0 reproduces 3.58 closely (deterministic, same features); PL harm reproduces within 0.5 | L 3.58 exact; BO yes; PL −0.56 vs −1.45 with 3 draws, mean −1.01 (SD 0.96) over 30 draws | Partly: missed how much the expert draw matters |
