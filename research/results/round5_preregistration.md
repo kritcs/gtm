@@ -437,3 +437,54 @@ experts who know something *strong* that the tables miss, which is the Existence
 can't settle it. The lockbox run is postponed until the method changes (scoring net of placebo; possibly ranking by
 the posterior mean), because spending it now would test a configuration we already know to revise.
 
+
+## Amendment 7 (2026-12-06, BEFORE any Tier C1x run): red-team of Tier C1, past-outcome baselines, fair pseudo-labels
+
+**Why (exploration findings, post hoc, from `results/round5_tierC1*` and a 3-draw local check; not predictions).**
+
+1. **Ranking by predictive probability rewards uncertainty.** p = σ(m/√(1+πs²/8)), so when the mean logit m < 0 a
+   larger variance s² raises p (and lowers it when m > 0). On Bank at n = 0, L ranked by p gives lift 3.58 /
+   AUROC 0.760; ranked by its variance alone, the same; ranked by its posterior mean, 0.90 / 0.500. On Trial (base rate
+   0.59, m > 0) L by p is *below* random (0.72 / 0.442). Part of every zero-label "gain" is this effect, which explains
+   why shuffled experts gained in Tier C1.
+2. **Bank's features explode in the test half.** `pdays` and `previous` are constant in the training half, so the
+   train-based standardiser divides by 1 and test values reach 999 SDs; `euribor3m` reaches 83 SDs. The top 100 test
+   clients by ‖h‖² convert at 64% (overall 18%): they are the 1,515 previously contacted clients. Bank's Tier C1 results,
+   including PL's harm, were produced on these features.
+3. **The registered pseudo-label baseline may be a strawman.** Its targets are expit(l) with l centred at 0, so every
+   pseudo-label is near 0.5 whatever the base rate, and each of up to 20,000 unlabelled entities has weight 1. A fair
+   practitioner would calibrate the targets and down-weight them.
+4. **The labels-only baseline ignores the training split.** Simulated experts are compressed past outcomes, so the
+   natural objection is "just train on past outcomes".
+
+**Tier C1x design.** Datasets trial, bank, hill, hm. The same seeds, pools, label sets and expert draws as Tier C1
+(10 label draws × 3 expert draws, n ∈ {0, 5, 20, 100, 500}). Experts E1, E1sh, E0, E4, E2.
+- **Rankings:** every Bayesian method is scored twice: by predictive p (as registered) and by the posterior mean logit
+  (evidence-weighted over mixture components). **Primary from now on: posterior-mean ranking** (it isolates what the
+  expert changes; p mixes in uncertainty). Decided before the run.
+- **Features:** "pool" standardisation (each draw's evaluation pool mean and SD, label-free, available at prediction
+  time; zero-SD columns dropped; values clipped to ±10) is primary. "train" (registered) is rerun for L, BO and PL only,
+  for comparison.
+- **Past-outcome baselines** (fit once per dataset on the training split; H&M subsampled to 200,000 training rows):
+  PAST-LR (Bayesian logistic, the L prior, train-standardised features clipped to ±10), PAST-GBM
+  (HistGradientBoosting, max_iter 200, early stopping on a 10% training holdout, fixed seed). Both ignore the n new
+  labels. PAST+L, PAST+BO and PAST+BO-MIX: L, BO and BO-MIX with PAST-LR's logit as a fixed offset and the
+  intercept prior N(0, 1.5²), learning a residual from the n labels.
+- **Pseudo-label family:** PL (registered), PL-cal (targets expit(intercept + l)), and PL-cal-λ for λ ∈ {10, 100, 1000},
+  where λ is the *total* pseudo-label weight (per-entity weight λ/N_pool).
+
+**Predictions** (point estimates decide; mean ranking and pool features unless stated):
+- **C7.1** Under pool standardisation, Bank's L at n = 0 ranked by p falls by ≥ 1.0 lift from 3.58.
+- **C7.2** The placebo-corrected zero-label expert value, BO(E1) − BO(E1sh) at n = 0, is larger under mean ranking than
+  under p ranking on ≥ 3 of 4 datasets.
+- **C7.3** Past data dominates the simulated expert: PAST+L ≥ BO(E1) in lift at every n on ≥ 3 of 4 datasets.
+- **C7.4** An expert adds little on top of past data: PAST+BO(E1) − PAST+BO(E1sh) ≥ 0.1 at n = 0 on at most 1 of 4.
+- **C7.5 (decides the robustness counterexample).** With the wrong expert E4 at n = 500, the *best* PL variant (the
+  minimum harm over the five, chosen with hindsight) still harms by ≥ 0.3 lift relative to L on Bank and Hillstrom,
+  while BO's harm is ≤ 0.1. **If C7.5 fails, "fake labels crowd out the data" is withdrawn as a strawman result.**
+- **C7.6** With the good expert E1 at n ≥ 100, no PL variant beats BO by more than 0.1 on any dataset.
+
+**Independent replication (separate implementer, blind to `fprior/inject.py`, `scripts/round5_tierC1.py` and the Tier C1
+results; brief `docs/brief-codex-replicate-pl.md`).** On Bank with the registered features and PL, it counts as
+reproduced if L at n = 0 by p is within ±0.5 of 3.58, PL − L with E4 at n = 500 is within ±0.5 of −1.45, and BO − L
+with E4 at n = 500 is within ±0.15 of 0.
