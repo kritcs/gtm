@@ -30,6 +30,11 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
   regresses the expert's belief onto the features. Within a job category, PL's ranking has AUROC 0.60–0.645, while BO's
   is flat (0.5). Features that correlate with the belief (for example, `nr.employed`: −0.095 with l, −0.354 with y) also
   predict the outcome. *Micro-test, 3 draws: confirmed on Bank.*
+- **Theory link (hypothesis):** Ĥl is exactly l_∥ in `docs/injection-theory.md` §3, the part of the belief the
+  features can express. Because span{l, Ĥl} = span{l_∥, l_⊥}, BO+proj gives l_∥ and l_⊥ separate learned trusts. We
+  had called l_∥ "redundant: it fades with labels". The C1x anomaly says that at small n it is where the zero-label
+  gain comes from, because it ranks entities *within* segments. If Amendment 8 confirms this, add a §10 to the theory
+  doc: the small-n value of the redundant part, and a separate trust per component.
 - **Method idea: inject the projected expert as a second column with its own learned trust (BO + proj).** The columns
   are l and Ĥl = H(HᵀH+λI)⁻¹Hᵀl, rescaled to l's spread. It reduces to labels-only when trust is 0 and uses proper
   evidence. On Bank, good expert: n = 0 +1.56 (BO +1.11, PL-cal +1.69) and no crowding out (n = 500 +0.02; PL-cal
