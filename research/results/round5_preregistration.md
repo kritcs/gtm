@@ -558,3 +558,25 @@ SEs are over the 30 expert draws.
 - **A8.6 (both columns earn their place)** At n = 0, BO+proj's B ≥ max(BO's B, PROJ's B) − 0.05, on Bank and Hillstrom.
 
 **Decision rule.** If A8.1 or A8.2 fails, BO+proj is not carried forward as a method.
+
+### Amendment 8 (2026-12-06; `results/round5_proj.md` by Codex; `results/round5_proj_scoring.md` by Claude's pre-committed scorer)
+
+| prediction | verdict | numbers |
+|---|---|---|
+| A8.1 BO+proj gains ≥ BO + 0.2 at n = 0 | **holds** | Bank +1.56 vs +1.10; Hillstrom +0.70 vs +0.42 |
+| A8.2 BO+proj harm ≤ 0.15 at every n ≥ 20 | **fails** | Bank n = 20: 0.22 (BO 0.12) |
+| A8.3 the n = 0 price exists | **holds** (barely) | Bank +0.02 vs −0.03; Hillstrom +0.04 vs −0.02 |
+| A8.4 not dominated by PL-cal-λ | **fails** (one cell) | Hillstrom n = 20: PL-cal-100 B +0.27 / W −0.09 vs BO+proj +0.13 / +0.13 |
+| A8.5 half the expert spread of PL-cal-1000 | **fails** | Bank 0.12 vs 0.12; Hillstrom 0.04 vs 0.10 |
+| A8.6 both columns earn their place | **fails** | PROJ alone gains more at n = 0 (Bank 1.77, Hillstrom 0.75) |
+
+**Decision (pre-registered): BO+proj is not carried forward.** It moved along the gain–harm frontier, not outward:
+more gain at n ≤ 5 and more harm at n = 5–20 with a wrong expert. The 3 × 4-draw exploration that motivated it was
+optimistic (harm at n = 20 of −0.14 there, +0.22 with 30 draws).
+
+**Post hoc observation (hypothesis only, not a result).** Ranking by the posterior mean is invariant to the prior's
+scale, so at n = 0 only the *direction* of the injected mean matters. Strength matters only once labels arrive.
+PL-cal-10 (a calibrated pseudo-label direction with total weight 10) gains +2.59 on Bank at n = 0, with harm ≤ 0.11 at
+every n. Its benefit is gone by n = 5. The design question therefore splits into the direction (what to inject) and
+the trust (how fast to yield to labels). Small-weight PL's n = 0 direction is approximately H Hᵀ(t − p₀), a
+feature-similarity smoother of the expert's belief. Testing this needs its own registration.

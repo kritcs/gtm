@@ -6,6 +6,13 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
 
 ## 2026-12-06
 
+- **BO+proj dropped (Amendment 8, 30 expert draws).** It moved along the frontier, not outward: more gain at n ≤ 5 and
+  more harm with a wrong expert at n = 5–20 (Bank n = 20: 0.22 vs BO 0.12). The 3 × 4-draw exploration had been
+  optimistic. **Lesson: run exploration checks with enough expert draws (≥ 10) before believing a frontier shift.**
+  *Tested.*
+- **Hypothesis: under mean ranking, only the prior's *direction* matters at n = 0; its strength matters only with
+  labels.** A small-weight calibrated pseudo-label gains +2.59 at n = 0 on Bank and harms ≤ 0.11 at every n. Design
+  splits into "what direction" and "how fast to yield". *Post hoc; needs registration.*
 - **Tier C1x scored (C7.1–C7.4 hold, C7.5–C7.6 fail).**
   - **"Fake labels crowd out the data" is withdrawn as stated.** PL with a small fixed weight is harmless with a wrong
     expert. PL is a *fixed-trust* method: no single weight is good at every n, and the weight must be chosen without
