@@ -18,9 +18,17 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
   - BO's outcome barely depends on the expert drawn (SD ≈ 0.02 at n ≥ 100); PL's depends on it heavily (SD up to 0.97).
   - **New robustness measure to define: variability across experts.**
   *Replicated code; one dataset.*
-- **Why does distilling a good expert onto the features beat injecting it directly at n = 0?** Hypothesis: the fit
-  finds features correlated with the expert's segments that also predict the outcome on their own (for example, age
-  for students and retirees). In effect the expert guides feature selection. *Open; worth a micro-test.*
+- **Why does distilling a good expert onto the features beat injecting it directly at n = 0?** Because PL at n = 0
+  regresses the expert's belief onto the features. Within a job category, PL's ranking has AUROC 0.60–0.645, while BO's
+  is flat (0.5). Features that correlate with the belief (for example, `nr.employed`: −0.095 with l, −0.354 with y) also
+  predict the outcome. *Micro-test, 3 draws: confirmed on Bank.*
+- **Method idea: inject the projected expert as a second column with its own learned trust (BO + proj).** The columns
+  are l and Ĥl = H(HᵀH+λI)⁻¹Hᵀl, rescaled to l's spread. It reduces to labels-only when trust is 0 and uses proper
+  evidence. On Bank, good expert: n = 0 +1.56 (BO +1.11, PL-cal +1.69) and no crowding out (n = 500 +0.02; PL-cal
+  −0.29). Wrong expert: −0.55 at n = 0 (BO +0.11), but only −0.14 at n = 20 (PL-cal −1.57). If this holds up, it moves
+  the frontier outward for n ≥ 20 instead of along it. *Exploration (3 × 4 draws, one dataset). Next: pre-register
+  across datasets with 30 expert draws, and check novelty (distillation, side-information regression).*
+
 - **Ranking by predictive probability rewards uncertainty.** p = σ(m/√(1+πs²/8)): with a low base rate (m < 0), more
   variance raises p. On Bank, labels-only with zero labels gets lift 3.58 by p and 0.90 by its posterior mean; ranking
   by variance alone also gives 3.58. On Trial (base rate 0.59) the effect flips and L by p is below random (0.72).
