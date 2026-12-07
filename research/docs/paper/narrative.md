@@ -31,11 +31,14 @@ exploration. Whether real experts hold such information is left to a pre-registe
    - Learned trust keeps harm ≤ 0.22 lift at every n on four real-outcome datasets.
    - Pseudo-labels gain more at zero labels because they project the expert onto the features.
 
-   **Candidate method (Amendment 8, pending):** inject that projection as a second learned-trust column. If it keeps
-   the zero-label gain and learned trust's robustness, the claim becomes "projected, learned-trust injection moves the
-   frontier outward", which is a method contribution. *Evidence so far: sanity check (theory) plus weak (simulated
-   experts; Tier C1x).* Caveat: simulated experts add nothing beyond a past-outcome model where there's no shift, so
-   these are Mechanism results only.
+   **Tested and dropped (Amendment 8):** injecting the projected expert as a second learned-trust column moved
+   along the frontier, not outward. **The Le Cam limit held:** at n = 5–20, every method that gained more with a good
+   expert lost more with a wrong one. The defensible claim is the frontier itself: what each injection family costs and
+   gains at each n, with learned trust as the safe default. That is a characterisation, not a new method. A possible
+   next angle (post hoc): at n = 0 only the prior's direction matters, so "what to inject" and "how fast to yield" can
+   be designed separately. *Evidence: sanity check (theory) plus weak (simulated experts).* Simulated experts add
+   nothing beyond past outcomes where there is no shift, so these remain Mechanism results only.
+
 3. **When the prior steers who is contacted, exploration is necessary.** Greedy targeting never corrects a wrong
    belief about an avoided segment (Prop. 1, proven); exploration restores consistency (Prop. 3); Student-t beliefs
    bound the prior's influence (Prop. 4). *Strong as theory; sanity check in simulation* (prediction −0.59 vs observed
