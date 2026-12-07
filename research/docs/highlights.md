@@ -6,6 +6,14 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
 
 ## 2026-12-06
 
+- **Tier C1x scored (C7.1–C7.4 hold, C7.5–C7.6 fail).**
+  - **"Fake labels crowd out the data" is withdrawn as stated.** PL with a small fixed weight is harmless with a wrong
+    expert. PL is a *fixed-trust* method: no single weight is good at every n, and the weight must be chosen without
+    labels.
+  - **Simulated experts add nothing beyond a model of past outcomes** on Trial, Hillstrom and H&M. Tier C can't speak to
+    expert value; only real experts (the Existence pilot) can.
+  - On Bank, under a period shift, the coarse expert transferred and the past model didn't (confounded with features).
+  - Learned trust (BO) harm ≤ 0.22 at every n on all four datasets. *Tested.*
 - **Blind re-implementation of Bank PL (independent code, 30 expert draws).** L reproduces exactly (3.58); BO
   reproduces. PL's registered harm of −1.45 is inside the 30-draw spread (mean −1.01, SD 0.96, 10–90%: −2.69 to −0.26)
   but not reproduced with 3 draws. **All Tier C1 SEs understate uncertainty: they ignore variation across expert draws.**
@@ -27,7 +35,7 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
   evidence. On Bank, good expert: n = 0 +1.56 (BO +1.11, PL-cal +1.69) and no crowding out (n = 500 +0.02; PL-cal
   −0.29). Wrong expert: −0.55 at n = 0 (BO +0.11), but only −0.14 at n = 20 (PL-cal −1.57). If this holds up, it moves
   the frontier outward for n ≥ 20 instead of along it. *Exploration (3 × 4 draws, one dataset). Next: pre-register
-  across datasets with 30 expert draws, and check novelty (distillation, side-information regression).*
+  across datasets with 30 expert draws, and check novelty. Closest so far: co-data learning, which learns by empirical Bayes how far to trust side information on feature importance (ecpc: arXiv 2005.04010; infHS: arXiv 2303.05898; transreg: prior coefficients from earlier studies), and Robust RegBayes (learned weights for rules imposed on the posterior). None of these injects a belief about an *unobserved* attribute as a projected column with learned trust, but don't claim novelty before a proper check.*
 
 - **Ranking by predictive probability rewards uncertainty.** p = σ(m/√(1+πs²/8)): with a low base rate (m < 0), more
   variance raises p. On Bank, labels-only with zero labels gets lift 3.58 by p and 0.90 by its posterior mean; ranking

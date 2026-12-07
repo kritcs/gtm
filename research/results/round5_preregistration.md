@@ -488,3 +488,35 @@ the posterior mean), because spending it now would test a configuration we alrea
 results; brief `docs/brief-codex-replicate-pl.md`).** On Bank with the registered features and PL, it counts as
 reproduced if L at n = 0 by p is within ±0.5 of 3.58, PL − L with E4 at n = 500 is within ±0.5 of −1.45, and BO − L
 with E4 at n = 500 is within ±0.15 of 0.
+
+### Tier C1x and the blind replication (2026-12-06; `results/round5_tierC1x.md` and `results/replicate_pl_bank.md` by Codex; `results/round5_tierC1x_scoring.md` by Claude's pre-committed scorer)
+
+| prediction | verdict | numbers |
+|---|---|---|
+| C7.1 fixed features remove most of Bank's zero-label "skill" | **holds** | L at n = 0 by p: 3.58 → 2.07 (by mean: 1.12) |
+| C7.2 mean ranking reveals more expert content | **holds** 4/4 | BO(E1) − BO(E1sh) at n = 0, mean vs p: Bank +1.05 vs +0.44; Hillstrom +0.26 vs +0.13; Trial +0.12 vs +0.08; H&M +0.02 vs +0.01 |
+| C7.3 past data dominates the simulated expert | **holds** 3/4 | PAST+L ≥ BO(E1) at every n on Trial, Hillstrom and H&M. On Bank, PAST fails at n ≤ 20 (−1.9 to −2.6): the earlier half doesn't transfer under Bank's period shift (PAST-LR raw lift 0.50) |
+| C7.4 the expert adds little on top of past data | **holds** | PAST+BO(E1) − PAST+BO(E1sh) at n = 0: +0.03, −0.01, −0.06, −0.00 |
+| C7.5 the best PL still harms ≥ 0.3 with a wrong expert at n = 500 | **fails** | best PL harm: Bank −0.03, Hillstrom −0.05 (PL-cal-10/100/1000); BO −0.02 on both |
+| C7.6 no PL beats BO by > 0.1 with a good expert at n ≥ 100 | **fails** (one cell) | Hillstrom n = 100: +0.18 ± 0.09; every other cell ≤ +0.00 |
+| Replication criterion (3 draws) | **partly fails** | L 3.58 (exact), BO reproduces; PL − L (E4, n = 500) −0.56 vs −1.45. Over 30 expert draws: mean −1.01, SD 0.96, 10–90% −2.69 to −0.26 |
+
+**What this changes.**
+
+1. **"Fake labels crowd out the data" is withdrawn as stated** (C7.5, as registered). Its large harm came from
+   uncalibrated targets, full weight on every entity, Bank's exploded features, and which three experts happened to be
+   drawn. Post hoc, from the C1x tables (mean ranking, pool features):
+   - PL with a fixed weight λ is a fixed-trust method. A small λ is safe but helps only at n = 0. A large λ helps at
+     n = 0 and harms with a wrong expert once labels arrive: Bank, n = 20, PL-cal-1000 harm 0.76, PL-cal 1.67.
+   - No λ is good at every n, and λ can't be chosen without labels.
+   - The defensible statement is narrower: fixed-trust injection must choose its trust before seeing data; learned
+     trust (BO) keeps harm ≤ 0.22 at every n on all four datasets.
+2. **On data without a shift, simulated experts add nothing beyond a model of past outcomes** (C7.3, C7.4). They are
+   compressed past outcomes, so Tier C cannot speak to expert value at all. That is the Existence question.
+3. **Under a period shift (Bank), coarse expert knowledge transferred and the detailed past model did not.**
+   Exploration only: PAST-LR's failure involves the same exploded features.
+4. **Every Tier C SE so far ignores variation across expert draws**, which the replication shows is large for PL (SD
+   0.96) and small for BO (≤ 0.06 at n ≥ 20). Future runs use 30 expert draws and report the spread across experts.
+5. **Zero-label gains from the PL family exceed BO's on Bank (+2.4 to +2.6 vs +1.07) and Hillstrom (+0.71 to +0.77 vs
+   +0.44).** The mechanism (exploration, Bank): PL projects the expert's belief onto the features, which ranks entities
+   within a segment (within-job AUROC 0.60–0.645). This motivates Amendment 8.

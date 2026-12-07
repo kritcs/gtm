@@ -396,7 +396,14 @@ def dimension(train, test, name):
     return Dimension(groups.index.get_indexer(category(test[name])), groups["count"].to_numpy(), rates)
 
 
-def prepare(dataset):
+@dataclass(frozen=True)
+class TrainingFeatures:
+    H: np.ndarray
+    y: np.ndarray
+    raw_test: np.ndarray
+
+
+def prepare(dataset, *, training_rows=None):
     loader = load_relbench if dataset in TASKS else load_marketing
     train, test, candidates, categorical, numeric, exclusions, split = loader(dataset)
     if not train["y"].isin([0, 1]).all() or not test["y"].isin([0, 1]).all():
@@ -406,7 +413,9 @@ def prepare(dataset):
     hidden = eligible[0] if eligible else None
     determinants = DETERMINANTS.get(dataset, {}).get(hidden, ())
     public = next((name for name in eligible[1:] if name not in determinants), None)
-    H, kept, dropped = public_features(train, test, categorical, numeric, hidden, public, determinants)
+    selected = train.iloc[training_rows(len(train))] if training_rows is not None else None
+    to_encode = pd.concat((test, selected), ignore_index=True) if selected is not None else test
+    H, kept, dropped = public_features(train, to_encode, categorical, numeric, hidden, public, determinants)
     private_dim, public_dim = (dimension(train, test, name) for name in (hidden, public))
     for dim in (private_dim, public_dim):
         if dim is not None and np.ptp(dim.rates) == 0:
@@ -426,7 +435,11 @@ def prepare(dataset):
         "test_missing_numeric_rows": {name: int(test[name].isna().sum()) for name in numeric},
         "test_pool_cap": POOL_CAP if dataset in {"hm", "stack"} else None,
     }
-    return H, test["y"].to_numpy(dtype=float), private_dim, public_dim, metadata
+    result = (H[:len(test)], test["y"].to_numpy(dtype=float), private_dim, public_dim, metadata)
+    if selected is None:
+        return result
+    return (*result, TrainingFeatures(H[len(test):], selected["y"].to_numpy(dtype=float),
+                                      np.column_stack([col.values[:len(test)] for col in kept])))
 
 
 def label_model(H, intercept):
@@ -449,7 +462,39 @@ def measure(scores, y, tie_order, k):
             "n_at_top_k_boundary": int(np.count_nonzero(scores == boundary))}
 
 
-def run(dataset):
+def draw_pool(dataset, n_rows, pool_size, label_draw):
+    rng = np.random.default_rng([SEED, DATASETS.index(dataset), label_draw])
+    pool = np.sort(rng.choice(n_rows, pool_size, replace=False)) if pool_size < n_rows else np.arange(pool_size)
+    return pool, rng.permutation(pool_size), rng.permutation(pool_size)
+
+
+def draw_experts(dataset, hidden, public, pool, label_draw, expert_draw):
+    rng = np.random.default_rng([SEED, DATASETS.index(dataset), label_draw, expert_draw, 1])
+    experts = {}
+    if hidden:
+        h_good, h_sh = hidden.beliefs(pool, 0.9, rng, placebo=True)
+        experts.update(E1=[h_good], E1sh=[h_sh], E4=[hidden.beliefs(pool, -0.5, rng)[0]],
+                       E0=[hidden.beliefs(pool, 0.0, rng)[0]])
+    if public:
+        experts["E2"] = [public.beliefs(pool, 0.9, rng)[0]]
+        if hidden:
+            experts["E5"] = [h_good, public.beliefs(pool, -0.5, rng)[0]]
+    return experts
+
+
+def slice_draw(dataset, label_draw, label_order, y, cap):
+    for n in NS:
+        idx, eval_idx = np.sort(label_order[:n]), np.sort(label_order[n:])
+        y_eval, y_label = y[eval_idx], y[idx]
+        n_eval = len(eval_idx)
+        k = max(1, n_eval // 100) if cap else min(100, n_eval)
+        common = dict(dataset=dataset, n=n, label_draw=label_draw, n_eval=n_eval, k=k,
+                      n_pos_labelled=int(y_label.sum()), n_pos_eval=int(y_eval.sum()),
+                      lift_ceiling=float(min(k, y_eval.sum()) / k / y_eval.mean()) if y_eval.any() else None)
+        yield idx, eval_idx, y_label, common
+
+
+def run(dataset, *, label_draws=range(LABEL_DRAWS)):
     H, outcome, hidden, public, metadata = prepare(dataset)
     split = metadata["split"]
     intercept = logit(split["train_pos"] / split["train_rows"])
@@ -459,13 +504,9 @@ def run(dataset):
         raise ValueError("The evaluation pool cannot support n=500 plus an evaluation remainder")
     print(json.dumps({"dataset": dataset, "prepared": metadata}), flush=True)
     rows = []
-    ds_seed = DATASETS.index(dataset)
-    for label_draw in range(LABEL_DRAWS):
-        rng = np.random.default_rng([SEED, ds_seed, label_draw])
-        pool = np.sort(rng.choice(len(outcome), pool_size, replace=False)) if pool_size < len(outcome) else np.arange(pool_size)
+    for label_draw in label_draws:
+        pool, label_order, tie_order = draw_pool(dataset, len(outcome), pool_size, label_draw)
         y, X = outcome[pool], H[pool]
-        label_order = rng.permutation(pool_size)
-        tie_order = rng.permutation(pool_size)
         base = label_model(X, intercept)
         baseline = {}
         hist = label_model(np.column_stack((X, public.hist_column()[pool])), intercept) if public else None
@@ -475,16 +516,9 @@ def run(dataset):
         def eval_score(scores, eval_idx, k):
             return measure(scores[eval_idx], y[eval_idx], tie_order[eval_idx], k)
 
-        for n in NS:
-            idx, eval_idx = np.sort(label_order[:n]), np.sort(label_order[n:])
-            y_eval, y_label = y[eval_idx], y[idx]
-            n_eval = len(eval_idx)
-            k = max(1, n_eval // 100) if cap else min(100, n_eval)
-            common = dict(dataset=dataset, n=n, label_draw=label_draw, n_eval=n_eval, k=k,
-                          n_pos_labelled=int(y_label.sum()), n_pos_eval=int(y_eval.sum()),
-                          lift_ceiling=float(min(k, y_eval.sum()) / k / y_eval.mean()) if y_eval.any() else None)
-
-            baseline[n] = (idx, eval_idx, y_label, common, {
+        for idx, eval_idx, y_label, common in slice_draw(dataset, label_draw, label_order, y, cap):
+            k = common["k"]
+            baseline[common["n"]] = (idx, eval_idx, y_label, common, {
                 "L": eval_score(fit_mixture(base, idx, y_label)[0], eval_idx, k),
                 **({"HIST": eval_score(fit_mixture(hist, idx, y_label)[0], eval_idx, k),
                     "POP-SEG": eval_score(pop, eval_idx, k)}
@@ -493,16 +527,7 @@ def run(dataset):
             })
 
         for expert_draw in range(EXPERT_DRAWS):
-            expert_rng = np.random.default_rng([SEED, ds_seed, label_draw, expert_draw, 1])
-            experts = {}
-            if hidden:
-                h_good, h_sh = hidden.beliefs(pool, 0.9, expert_rng, placebo=True)
-                experts.update(E1=[h_good], E1sh=[h_sh], E4=[hidden.beliefs(pool, -0.5, expert_rng)[0]],
-                               E0=[hidden.beliefs(pool, 0.0, expert_rng)[0]])
-            if public:
-                experts["E2"] = [public.beliefs(pool, 0.9, expert_rng)[0]]
-                if hidden:
-                    experts["E5"] = [h_good, public.beliefs(pool, -0.5, expert_rng)[0]]
+            experts = draw_experts(dataset, hidden, public, pool, label_draw, expert_draw)
 
             for expert in tuple(name for name in EXPERTS if name in experts) or ("none",):
                 specs = method_specs(X, experts[expert], 1 / X.shape[1], (intercept, 1.5),

@@ -4,7 +4,9 @@ Paired differences: expert draws averaged within label draw, SE over label draws
 Primary: features = "pool", rank = "mean" unless a prediction says otherwise.
 """
 
+import gzip
 import json
+import os
 from collections import defaultdict
 
 import numpy as np
@@ -15,7 +17,8 @@ NS = (0, 5, 20, 100, 500)
 
 
 def load(ds):
-    d = json.load(open(f"results/round5_tierC1x_{ds}.json"))
+    path = f"results/round5_tierC1x_{ds}.json"
+    d = json.load(open(path)) if os.path.exists(path) else json.load(gzip.open(path + ".gz", "rt"))
     rows = d["rows"] if isinstance(d, dict) else d
     tab = defaultdict(list)  # (features, rank, expert, n, label_draw, method) -> lifts over expert draws
     for r in rows:
