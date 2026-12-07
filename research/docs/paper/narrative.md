@@ -13,7 +13,7 @@ best published score, and every method, including the strongest graph model, sco
 pairs, which are most test positives. The information needed for new customers must come from outside the tables. The
 cheapest source is expert knowledge, but the way it is injected matters. We cast injection methods as priors and
 pseudo-data in one Bayesian model. We show, in theory and on real outcomes with simulated experts, that learned-trust
-priors lose little when the expert is wrong, whereas pseudo-labelling [C7.5 pending: crowds out the data]. We also
+priors lose little when the expert is wrong, whereas fixed-trust methods such as pseudo-labelling must choose their trust before seeing any data. We also
 prove that when the prior steers outreach, a wrong belief about an avoided segment is never corrected without
 exploration. Whether real experts hold such information is left to a pre-registered pilot.
 
@@ -23,11 +23,19 @@ exploration. Whether real experts hold such information is left to a pre-registe
    reproduced; 99.8% of its hits are repeats; novel-pair MAP ≈ 0. A failed pre-registered prediction (A1) is
    reported. Kill risk: low. Remaining weakness: the C1 learning curve couldn't test "more data doesn't fix it"
    (candidate recall too low). State the claim without that part, or fix C1.
-2. **How expert knowledge is injected decides whether it is safe.** Learned trust (BO and its mixtures) nests
-   labels-only and stays within ±0.1 of it with wrong experts. Pseudo-labels don't nest it and overwrite the features.
-   *Sanity check:* Tier A exact risk, Props 9.1 and 9.2. *Weak:* Tiers B and C1 (simulated experts; Bank features
-   contaminated). **Decided by C7.5:** if a fairly calibrated, down-weighted PL is also safe, this claim shrinks to
-   "use a prior that nests the baseline", which is a known principle. The paper would then lead with claims 1 and 3.
+2. **How expert knowledge is injected decides whether it is safe** (revised after Tier C1x, 2026-12-06). The original
+   counterexample ("pseudo-labels crowd out the data") **failed when the baseline was made fair** (C7.5). What
+   survives:
+   - Fixed-trust methods (pseudo-labels with a chosen weight, fixed offsets) must choose their trust before seeing
+     data, and no single weight works across n and expert quality.
+   - Learned trust keeps harm ≤ 0.22 lift at every n on four real-outcome datasets.
+   - Pseudo-labels gain more at zero labels because they project the expert onto the features.
+
+   **Candidate method (Amendment 8, pending):** inject that projection as a second learned-trust column. If it keeps
+   the zero-label gain and learned trust's robustness, the claim becomes "projected, learned-trust injection moves the
+   frontier outward", which is a method contribution. *Evidence so far: sanity check (theory) plus weak (simulated
+   experts; Tier C1x).* Caveat: simulated experts add nothing beyond a past-outcome model where there's no shift, so
+   these are Mechanism results only.
 3. **When the prior steers who is contacted, exploration is necessary.** Greedy targeting never corrects a wrong
    belief about an avoided segment (Prop. 1, proven); exploration restores consistency (Prop. 3); Student-t beliefs
    bound the prior's influence (Prop. 4). *Strong as theory; sanity check in simulation* (prediction −0.59 vs observed

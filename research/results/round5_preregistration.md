@@ -520,3 +520,41 @@ with E4 at n = 500 is within ±0.15 of 0.
 5. **Zero-label gains from the PL family exceed BO's on Bank (+2.4 to +2.6 vs +1.07) and Hillstrom (+0.71 to +0.77 vs
    +0.44).** The mechanism (exploration, Bank): PL projects the expert's belief onto the features, which ranks entities
    within a segment (within-job AUROC 0.60–0.645). This motivates Amendment 8.
+
+## Amendment 8 (2026-12-06, BEFORE any run): projected-expert injection (BO+proj)
+
+**Origin (exploration, labelled as such).** Tier C1x and the replication show that pseudo-labels gain more than BO at
+n = 0 because they regress the expert's belief onto the features: within-job AUROC 0.60–0.645 on Bank versus 0.5 for BO.
+A 3 × 4-draw Bank check of the idea below gave n = 0 gains of +1.56 (BO +1.11, PL-cal +1.69) and no crowding out. This
+amendment tests it properly. Simulated experts only: a **Mechanism-level** test.
+
+**Method.** Ĥl = Hc (Hcᵀ Hc + I)⁻¹ Hcᵀ l, where Hc is the centred pool-standardised H of the draw (label-free) and the
+ridge constant is fixed at 1 (not tuned). Ĥl is rescaled to l's SD.
+- **BO+proj:** BO-D with the two columns [l, Ĥl], each with an independent trust prior N(0.5, 0.5²).
+- **BO+proj-MIX:** a 50/50 evidence-weighted mixture of BO+proj and the same model with both trusts N(0, 0.1²).
+- **PROJ (ablation):** BO with the single column Ĥl.
+
+**Design.** Datasets Trial, Bank, Hillstrom. H&M is excluded because every method was within 0.03 of L in C1x (lift
+ceiling 1.21). Pool features, posterior-mean ranking, the Tier C1 pools, label draws and seeds. **30 expert draws** × 10
+label draws. n ∈ {0, 5, 20, 100, 500}. Experts E1, E1sh, E4, E0. Methods L, BO, BO-MIX, BO+proj, BO+proj-MIX, PROJ,
+PL-cal-10, PL-cal-100, PL-cal-1000.
+
+**Metrics** (per method and n; each expert draw's value first averaged over label draws):
+- benefit B = mean[m(E1) − L];
+- placebo-net benefit Bnet = mean[m(E1) − m(E1sh)];
+- harm W = mean[L − m(E4)];
+- tail harm W90 = 90th percentile of L − m(E4) across expert draws;
+- spread across experts = SD of L − m(E4) across expert draws.
+
+SEs are over the 30 expert draws.
+
+**Predictions** (point estimates decide):
+- **A8.1 (gain)** BO+proj's B at n = 0 ≥ BO's B + 0.2, on Bank and Hillstrom.
+- **A8.2 (robustness kept)** BO+proj's W ≤ 0.15 at every n ≥ 20, on all three datasets.
+- **A8.3 (the price, Le Cam)** BO+proj's W at n = 0 exceeds BO's W at n = 0 on at least one of Bank and Hillstrom.
+- **A8.4 (not dominated)** For every dataset and n ∈ {5, 20, 100}, no PL-cal-λ has both B higher by > 0.05 and W lower
+  by > 0.05 than BO+proj.
+- **A8.5 (stability)** At n = 20, BO+proj's spread across experts is ≤ half of PL-cal-1000's, on Bank and Hillstrom.
+- **A8.6 (both columns earn their place)** At n = 0, BO+proj's B ≥ max(BO's B, PROJ's B) − 0.05, on Bank and Hillstrom.
+
+**Decision rule.** If A8.1 or A8.2 fails, BO+proj is not carried forward as a method.
