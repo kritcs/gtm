@@ -20,9 +20,42 @@ Read this first when picking up in a new session. Background: `../CLAUDE.md`, `.
 | **Round 4 graph PC-RFM (v0g)** | `round4_preregistration.md`, `eval_v0g.md` | G3/G4 fail: v0g ignores its graph features; one-hop and PPR label features correlate only ~0.05 with the truth, and **CPR-LP gains nothing from its graph in the simulator either** → no simulated result may be credited to the graph |
 | Pre-registrations | `m2_preregistration.md`, script docstrings | M2 (v1/v2), H4, real_bank, placebo, stress, audit, SBIR |
 
-## Running now (as of 2026-11-26 ~06:45)
+## Goals and stages (2026-12-06; Nanda's three tiers, reviewed weekly)
 
-- Nothing. Round 4 is fully scored (`results/round4_preregistration.md`); Colab session stopped.
+- **Goal (months):** show on real data that an expert's injected belief adds value on new outcomes beyond the tables,
+  without crowding out the data (claims 3 and 4, with claim 2 as the explanation).
+- **Sub-goal (next ~2 weeks):** find out fast whether the project is doomed: red-team Tier C1 (Amendment 7), then an
+  Existence pilot with real elicited beliefs.
+- **Objectives (days):**
+  1. Highlights doc, prediction log and these goals. Done.
+  2. Tier C1x: past-outcome baselines, mean ranking, fixed features, a fair PL. Codex is running it.
+  3. Why do shuffled experts gain? Mostly answered: the variance effect plus Bank's exploded features. C1x confirms or
+     refutes.
+  4. Blind re-implementation of the PL harm. Codex is running it.
+  5. 150-word narrative, draft abstract and section titles: `docs/paper/narrative.md`.
+  6. Existence pilot design. Needs Peem to say who the experts are.
+
+**Stage of each claim:**
+
+| Claim | Stage | Why |
+|---|---|---|
+| Gap | exploration | C1 isn't measurable yet (candidate recall of novel positives is too low) |
+| Mechanism | understanding | sound in the Gaussian model; real-data evidence is under red-team |
+| Robustness | understanding | its main counterexample (PL) may be a strawman; C7.5 decides |
+| Existence | ideation | zero real beliefs |
+
+**Rules:** exploration means cheap checks, a line in the prediction log and an entry in the highlights doc, with no
+formal pre-registration. Pre-register only when we can say what result would decide the question. The lockbox is
+for the very end. Before each Codex run, write down what we expect to learn. If 4 hours pass without running any code,
+do a quick experiment.
+
+**Weekly review questions:** What is my goal? What took the most time? What blocked me? What mistakes did I make, and
+how do I avoid repeating them? What am I confused about? Am I missing something?
+
+## Running now (as of 2026-12-06)
+
+- Codex: Tier C1x (`docs/brief-codex-tierC1x.md`) and the blind PL replication (`docs/brief-codex-replicate-pl.md`),
+  in parallel.
 - Public mirror of `research/`: https://github.com/PeemCS/founder-priors-RDL. Its history was rewritten on
   2026-11-26 to drop Claude co-author trailers, so it no longer shares commit IDs with `git subtree split`. To
   sync: clone the mirror, then for each new commit touching `research/`, apply

@@ -1,0 +1,27 @@
+# Prediction log
+
+One line before each run or check: what I expect and why. Fill in the outcome afterwards. Formal predictions with
+hold/fail rules stay in the pre-registrations; this log is for calibrating intuition, including informal guesses.
+(Nanda, "Research taste": make explicit predictions, review accuracy, reflect on what you missed.)
+
+## Calibration so far (formal predictions, round 5)
+
+| Tier | Held | Failed | Note |
+|---|---|---|---|
+| A | P1, P2a | P14 | P14 was mis-specified (it assumed wrong means useless) |
+| P11 | — | P11 | n = 0 was unreachable as specified |
+| B | P4, P7, P12, P13 | P3, P5, P6, P8, P9, P10, P14, P14′ | 4 of 12 held |
+| C1 (real) | P4 on 3 of 4, P7 on 2 of 4 | P3, P6 everywhere | |
+
+Lesson: about a third of Claude's formal predictions held, and several failures meant the question was badly posed. Treat
+this domain as still in **exploration**: prefer cheap checks before formal predictions.
+
+## Log
+
+| Date | Who | About to run | Prediction and why | Outcome | Hit? |
+|---|---|---|---|---|---|
+| 2026-12-06 | Claude | Toy: shared vs per-segment trust | Per-segment wins on a half-right expert at medium n | Nearly identical at n ≤ 20; per-segment only slightly ahead at n = 100 | Partly |
+| 2026-12-06 | Claude | Bank n = 0: L ranked by p, mean, variance | L's 3.58 comes from variance, not the mean | By variance 3.58, by mean 0.90 | Yes |
+| 2026-12-06 | Claude | Bank feature magnitudes | Some test columns are far outside the train scale | `pdays` 999 SD, `euribor3m` 83 SD | Yes |
+| 2026-12-06 | Claude | Tier C1x | See Amendment 7, C7.1–C7.6. Informal: C7.5 holds on Hillstrom but is shaky on Bank, because once features are fixed, a down-weighted calibrated PL with a wrong expert may cost < 0.3 | | |
+| 2026-12-06 | Claude | Blind PL replication | L at n = 0 reproduces 3.58 closely (deterministic, same features); PL harm reproduces within 0.5 | | |
