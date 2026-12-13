@@ -19,6 +19,11 @@ the critique of where the project stands, and the next steps.
 8. `07-lessons-and-tacit-knowledge.md`: artifacts and mistakes found the hard way (do not repeat them)
 9. `08-file-map.md`: where everything lives in the repo
 10. `09-glossary.md`: every internal abbreviation (BO, E1sh, PL-cal-λ, C7.5…)
+11. `reference/README.md`: Neel Nanda's four research-process posts + paper checklist (full text, local only) and
+    the exploratory scratch scripts recovered from Claude's session
+
+**Sign-ins:** you have no credentials. When Colab or GitHub needs authorisation, stop and ask Peem to sign in
+(details in `06-tooling-and-infrastructure.md`).
 
 Then the project's own living documents (these are the sources of truth; this handoff summarises them):
 

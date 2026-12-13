@@ -35,6 +35,11 @@ Do **not** run experiments or change code until I approve the plan. You may run 
 - Don't send project data to external LLM APIs without my OK. Don't touch the lockbox datasets.
 - Be critical and reason deeply; the regime that matters is 0–20 labels; honesty over hype. When teaching me a
   concept, one concept at a time, then stop and ask.
+- **Sign-ins:** you don't have my credentials and must not look for them. When Colab (or GitHub push) needs
+  authorisation, stop and ask me to sign in: give me the command or the OAuth URL the `colab` CLI prints, and wait
+  until I confirm. Confirm with me before spending Colab compute units.
+- Reference material: Neel Nanda's research-process posts (full text) and old exploratory scripts are in
+  `research/handoff/reference/` (see its README); read the Nanda posts when planning research or writing.
 - Log every work session at the bottom of `research/docs/status.md` → "Work log", signed "ChatGPT".
 
 The most important open question is **Existence**: do real experts (or LLMs) know anything about new outcomes

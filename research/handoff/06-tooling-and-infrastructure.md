@@ -14,6 +14,20 @@
 - Data: `research/data/` (gitignored): `raw/` (UCI Bank, Hillstrom; paths in `fprior/real_bank.py`),
   `relbench/` (via the relbench package cache), `interim/` (SBIR). Never commit data.
 
+## Sign-ins: ask Peem, never work around them
+
+The agent does **not** have Peem's credentials and must not look for them (no keychain extraction, no copying tokens).
+When a sign-in is needed, **stop and ask Peem to sign in**, giving him the exact command to run:
+
+- **Colab:** run `export SSL_CERT_FILE=$(.venv/bin/python -c "import certifi; print(certifi.where())"); .venv/bin/colab sessions`
+  from `research/`. If it isn't authorised, the CLI prints an OAuth URL: **give Peem that URL (or ask him to run the
+  command in his own terminal), and wait for him to finish signing in in the browser** before launching anything.
+  Auth can also expire mid-run (always pass `< /dev/null` in scripts so it fails fast instead of hanging), so check
+  `colab sessions` before long jobs and ask Peem to re-authorise if needed.
+- **GitHub push** (kritcs/gtm and the mirror PeemCS/founder-priors-RDL): if `git push` asks for credentials or is
+  rejected, ask Peem to sign in (e.g. `gh auth login` after installing `gh`, or his usual credential helper).
+- **Anything costing money** (Colab compute units, paid APIs): confirm with Peem before starting.
+
 ## Google Colab (via the `colab` CLI)
 
 ```bash
