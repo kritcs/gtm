@@ -1,5 +1,8 @@
 # Agent instructions (Codex and other agents)
 
+> **Lead-agent handoff (2026-12-13):** if you are taking over as the lead research agent, start with
+> `handoff/00-START-HERE.md` (full transfer of state, results, rules and next steps).
+
 This folder is a research project. Read, in order: `CLAUDE.md` (project rules and thesis — they apply to every
 agent, not just Claude), `docs/status.md` (current state), and your task brief (e.g. `docs/handoff-codex.md`).
 
