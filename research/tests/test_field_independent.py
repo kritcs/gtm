@@ -56,3 +56,13 @@ class IndependentTest(TestCase):
         for bad in ("", first * 2, "s,a,x,20,0,1,0", "s,a,x,-1,0,0,0", first + "t,b,y,0,0,0,0"):
             with self.assertRaises(ValueError):
                 evaluate(StringIO(head + bad))
+
+    def test_both_retail_sources(self):
+        from scripts.field_independent import by_source
+        head = "source,date,product,K0,R0,K1,R1\n"
+        a, b = "a,d,item,1,0,1,0\n", "b,d,item,1,1,1,1\n"
+        self.assertEqual(list(by_source(StringIO(head+a+b))),
+                         [evaluate(StringIO(head+s)) for s in (a,b)])
+        for bad in ("", a+b+a, a+"b", a+"a,d,item,0,0,0,1"):
+            with self.assertRaises(ValueError):
+                list(by_source(StringIO(head+bad)))

@@ -342,3 +342,37 @@ keeps singleton decisions unchanged, both averaged over all launches. Missing ma
 - Five synthetic tests passed, including all 441 pooled count pairs and explicit enumeration of four-launch derangements.
   The first grid run caught a factor of two in the split tie identity, corrected before any empirical scoring.
   Rerun with `.venv/bin/python -B -m unittest discover -s tests -p test_field_independent.py`.
+
+## Scoring (written after the run) • 37–38 and first attempt at 39, b6a1c1e
+
+### 37 • A historical default still misses at least one hurdle
+
+F1, F2 and F3 predict nonpositive increments against history, fixed and matched respectively. A tick means the prediction held. Every source failed the advance rule. Condition the matched exchange on date and the number of early hits. Denominators are all decisions, including singletons whose actions stay fixed.
+
+| Source | Ties / n | Agree / disagree | Changed from history | Follow | History | Best fixed | Matched | F1 / F2 / F3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Tower |692 / 728|1 / 4|23|20|23|23|21.462|✓ ✓ ✓|
+| Nearby |683 / 728|5 / 3|31|25|23|23|25.053|✗ ✗ ✓|
+| Movies 1M |5,583 / 6,879|128 / 111|626|485|457|504|475.541|✗ ✓ ✗|
+| Movies 100K |710 / 955|7 / 23|92|52|57|82|59.543|✓ ✓ ✓|
+
+The two retail alternatives use the same launches. Registration 33 used a ridge fallback. With historical ties the nearby gain of two hits is fully reproduced by exchanging choices with another product with the same early volume. In MovieLens 1M, targeting improves on both the lagging historical policy and the matched control but loses 19 to replacing everywhere. These are different diagnostics and can lead to opposite judgments.
+
+The 1M and 100K releases had 2,268 and 503 unique films. Retaining first appearances gives respective increases of +9 and −8 above history, −26 and −10 above fixed, −.04 and −5.65 above matched. Retail has no repeated products. Leaving out each date with later policies frozen cleared the three hurdles on 0/3, 0/3, 0/24 and 0/5 deletions in table order. Replaying from scratch cleared them on 0/3, 1/3, 0/24 and 0/5. Full per-date and deletion results are emitted by the registered command.
+
+### 38 • The favorable sensitivity depends on one account
+
+O1 and O2 hold for each source. The six files reconciled with exactly twenty distinct accounts on each side and no overlaps between sides on a decision. The two lists **together** have forty members. For each source we count the intersection of these sets across pairs of decisions made on the same date.
+
+| Source | Mean shared / 40 | Distinct people | Late hits / people | T | T range after deletion | Fair gain | Fair range after deletion |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Tower|.575|12,429|40 / 39|−4|−5 to −2|−5|−5.5 to −4|
+|Nearby|.323|15,109|40 / 40|2|0 to 4|−2|−3.5 to −1|
+|Movies 1M|21.264|2,293|1,006 / 219|30|22 to 36|14|−10 to 17.5|
+|Movies 100K|20.583|583|141 / 40|−16|−17 to −9|−19.5|−22.5 to −10|
+
+**One** of 2,293 single-person outcome deletions erased the positive fair-tie comparison in 1M. All single deletions preserved the positive sign of T there. The fixed reference is recomputed each time. Removing a person's recorded hits from lists chosen with their history intact measures sensitivity to that person's outcomes. It says nothing about what a refitted policy would do. The script emits the full concentration table, excluding identifiers.
+
+### 39 • Input stop and amendment before any independent scores
+
+The first invocation stopped on “duplicate launch” before emitting any independent scores. The evaluator expects one source per input. Retail stores two designs in one file and intentionally shares product-date keys. Registration 39 defines the key as the triple including source. The CLI now partitions by source before calling the unchanged single-source evaluator. A regression test admits the two designs and still rejects true duplicates. Retry on the same files with the same predictions, tolerances and denominators. The [report CLI](../scripts/field_report.py) also accepts multiple sources for external users.

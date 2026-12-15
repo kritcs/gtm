@@ -67,3 +67,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Field 35–36 | Earlier MovieLens release and exact synthetic verification of split identities. | Pending | Replication and theory |
 | 2026-12-15 | ChatGPT | Field 35–36 scored | MovieLens 100K, K on ties. | 35 P1/3/4/5 hold, P2 fails. Late −12 vs fixed. Split +1.096 vs matched but −2.229 vs fixed. 36 finite checks pass. | Stop both policies. Conditional theorem only. |
 | 2026-12-15 | ChatGPT | Field 37–39 | Chronological fallback, shared accounts and exact independent arithmetic on four reused panels. | Pending | See results/field_sprint.md |
+| 2026-12-15 | ChatGPT | Field 37–39 | Chronological and overlap stress tests. | 37 no source advances. 38 all eight hold. 1M fair tie +14 can become −10 removing one account’s hits. 39 stopped on shared keys before scores. | Separate files by source at input. Retry unchanged audit. |
+| 2026-12-15 | ChatGPT | Beliefs 40 | Expect five thousand eligible responses and at least five hundred matched pairs each way, Central time fixes anchoring. | Pending | Structure and timestamps only. |

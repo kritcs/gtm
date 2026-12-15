@@ -5,6 +5,7 @@ No directional empirical prediction. Run only after registration.
 """
 import csv
 import json
+from io import StringIO
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
@@ -165,8 +166,30 @@ def evaluate(stream):
                 split=audit(rows, "split"), temporal=audit(rows, "temporal"))
 
 
+def by_source(stream):
+    """Fan out a multi-source CSV without altering the per-source evaluator."""
+    reader = csv.reader(stream, strict=True)
+    header = next(reader, None)
+    if header != "source,date,product,K0,R0,K1,R1".split(","):
+        raise ValueError("unexpected ledger columns")
+    buffers = {}
+    for row in reader:
+        if len(row) != len(header):
+            raise ValueError("malformed ledger row")
+        if row[0] not in buffers:
+            buffers[row[0]] = StringIO()
+            csv.writer(buffers[row[0]]).writerow(header)
+        csv.writer(buffers[row[0]]).writerow(row)
+    if not buffers:
+        raise ValueError("empty file")
+    for buffer in buffers.values():
+        buffer.seek(0)
+        yield evaluate(buffer)
+
+
 if __name__ == "__main__":
     paths = sys.argv[1:] or ["runs/field/" + name + ".csv" for name in ("retail", "movies", "ml100k")]
     for path in paths:
         with Path(path).open(newline="", encoding="utf-8-sig") as f:
-            print(json.dumps(evaluate(f), default=float, sort_keys=True))
+            for result in by_source(f):
+                print(json.dumps(result, default=float, sort_keys=True))
