@@ -40,3 +40,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 12 exploration | T9 neural Wiki point contrast pending GPU approval | T6 T7 T8 held. Synthetic adapter test passed. | Unscored |
 | 2026-12-15 | ChatGPT | Sprint 13 exploration | P12–14 matched early-buyer similarity and equal-size retrieval extensions | Pending. | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 13 scored | See registration 13 | P12–14 held. Similarity adds 139 vs 44 swapped but loses to 341 generic and 404 department. | Exploration |
+| 2026-12-15 | ChatGPT | Sprint 14 exploration | H5 independent score, H6 random tie reference, S6 Stack slot intervention | Pending | Exploration |
