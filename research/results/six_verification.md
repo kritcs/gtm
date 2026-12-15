@@ -33,3 +33,24 @@ Run in a fresh process after 53. HiGHS can retain a thread pool initialized by a
 ```sh
 .venv/bin/python -m scripts.six_width
 ```
+
+## 59 · Scoring (written after the run)
+
+Frozen in `efc6b3a`. **V1–5 hold in this design exercise.** Across 14 dates the largest of the two remaining interval widths is shown in reported purchases per 100 slots. Smaller is better. These are unresolved widths, not gains. The number of checks is per date. Random columns average the within-draw maximum, then average dates.
+
+| Checks | Random missing | Random dispute only | Largest summed weight | Minimize worst width | Dates with enough checks for exact coverage |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 6.23 | 6.23 | 6.23 | 6.23 | 0/14 |
+| 5 | 5.80 | 3.75 | 3.14 | 3.00 | 2/14 |
+| 10 | 5.37 | 1.74 | 1.39 | 1.23 | 6/14 |
+| 20 | 4.50 | .30 | .19 | .15 | 13/14 |
+
+Before routine response, verifying every disputed household requires 40–110 checks per date (median 76.5), so none can be fully covered at 20. Once ordinary reports are available, 46–121 households are missing per date (median 60.5) and the relevant subset is 1–27 (median 11.5). In chronological order the exact verification counts are 12, 16, 7, 18, 11, 3, 1, 10, 14, 8, 13, 7, 27 and 13. At ten checks, even choosing uniformly among disputes captures 87.8% of the possible improvement over uniform missing checks. The computational audit passed throughout, including independent reconstruction of the actual selected sets. The run took 1.91 s with about 225 MB peak and the same pandas precision warning.
+
+**Practical implication.** Make disagreement visible to the evaluation team, keep outcome verification blind to scores and direction, and attempt routine ascertainment on the whole roster first. An outcome absent because the respondent has left may be impossible to recover. These figures do not measure retrieval success, audit cost, random response, a change in yield or reduction of sampling uncertainty.
+
+## The two top-five comparisons in the proposed founder pilot
+
+Let C be the chosen five, B the ordinary model's five, E the exchanged-answer five. Only (C Δ B) ∪ (C Δ E) can affect the two incremental hit counts. This set is contained in C ∪ B ∪ E, so **at most 15 distinct account checks** settle both counts when retrieval succeeds. Disjoint lists attain the bound. An overlapping account appearing on all three lists costs nothing for these differences. This does not settle absolute list quality, forecasts across all twenty, team use, or comparisons against any additional arms.
+
+[The offline planner](../scripts/belief_trace.py) checks a frozen roster and its digest, prioritizes shared disputes before balancing residual counts, and emits a shuffled two-column review queue. Its nested choice is optimal for the maximum remaining width at every fixed budget on the two binary contrasts. Automated synthetic tests checked every prefix against enumeration. An initial test fixture expected two disputed accounts, but the exchanged list added a third. Corrected the synthetic expectation before using the tool. On the original fictional five-startup demonstration, 15 checks across all five rosters would suffice before routine resolution and two afterward. Neither queue was sent to anyone. [Workflow and restrictions](../docs/automatic-pilot.md).

@@ -51,3 +51,7 @@ Use synthetic codes S01 and A01 style. Keep any lookup key separately at the com
 The [company-level planning calculation](../results/belief_sprint.md) uses a deliberately restricted scenario where each company's two top-five lists differ by at most one hit in total. If 20% of companies see a different hit count and the assisted list wins 70% of those, a one-sided exact sign test at .05 has 23.4% power at 50 independent companies and 78.6% at 200, ignoring costs. The expected gross gain is .08 hit per company. Paying the equivalent of .10 hit per batch would exceed that gain. None of these rates has been observed in startups.
 
 Run `.venv/bin/python scripts/belief_planning.py` for the complete sensitivity grid. Use the real distribution of signed differences, costs, missingness and shared company effects to design a subsequent study. Do not treat 100 cards from five companies as 100 independent replications.
+
+## Follow-up implementation · 16 December 2026
+
+The [automatic comparison and verification guide](automatic-pilot.md) now supplies a runnable synthetic rehearsal, including a zero-local-label option using earlier companies, a graph feature ablation, a matched exchange, an operational ranking check, and a blinded dispute queue. The [evidence on missing reports](../results/six_verification.md) motivates tracking every name first and verifying unresolved disagreements separately. The proposed study remains unstarted.
