@@ -101,3 +101,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | Six hours 56 | Single confirmation gate for selective revision vs two controls. | Pending | [Reserved 2024 outcomes](../results/six_confirm.md). |
 | 2026-12-16 KST | ChatGPT | 56 scored | Reserved 2024 period. | C1 and C4 unresolved. C2, C3, C5 and C8 hold. C6 and C7 fail in favorable directions. | [Time check and attribution](../results/six_confirm.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 57 | Independent attendance feasibility, no associations. | Pending | [Source, timing and checks](../results/six_attendance.md). |
+| 2026-12-16 KST | ChatGPT | 57 scored | Matched offers and recorded outcomes. | G1–5 hold, one threshold preference excluded. | [Feasibility](../results/six_attendance.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 58 | Transfer attendance forecasts across time and test matched information. | Pending | Fixed fall to spring and separate descriptive threshold contract. |

@@ -25,3 +25,43 @@ Any unmet criterion fails. Stop the relevant branch on ambiguous exposure, broke
 ```sh
 .venv/bin/python -m scripts.six_gym
 ```
+
+## 57 · Scoring (written after the run)
+
+Registration `a5c3220`. All G1–5 hold. Of 1,292 rows, 1,248 remain after both flags. These include 340 fall, 509 winter and 399 spring. All 413 zero-coded incentives have the control label, all 342 numeric sevens have the perday7 label and the reverse control mismatch count is zero. The two selected arms contain the following records.
+
+| Cohort | Control | With $7 per day | No added information within these arms |
+|---|---:|---:|---|
+| Fall | 105 | 121 | 58 and 53 |
+| Spring | 139 | 136 | 70 and 61 |
+
+Every member of the four cells has complete history, all seven forecasts and a valid attendance count. Every four-week history matches the sum of weekly counts. In the threshold group 122 rows are labeled as receiving the contract, but one does not affirm the initial preference. The joint preference and forecast check passes for 121. Keep those 121 for a descriptive check only. The published treatment field and affirmative preference cannot verify disbursement or the precise number of credited visits. The unidentified case does not enter performance scoring.
+
+## Registration 58 · Does asking about exactly this offer help?
+
+**Single temporal test.** Train only on fall. No winter data in fitting, model selection or scoring. Freeze the spring check as the only later test. The two offers get separate fits. The 131 unassisted spring participants (70 in control, 61 in the daily incentive) are primary. Treat the 144 shown enhanced information as a distinct descriptive transfer diagnostic. All training people in the corresponding arm are eligible, with an indicator for viewing the historical graph. No spring recalibration. Use information available at assignment under the archive's study clock. Individual same-day order between prior-history cutoffs and forecast answers is unverified. This is not an evaluation of the effect of assigning a contract.
+
+**Outcome.** The number of recorded visits in the experimental four weeks. Use a paired squared-error difference for prediction and actual recorded visits per slot at the top floor(N/5) for selection within arm and information condition. Equalize ties via fractional inclusion at the boundary after rounding predictions to ten decimals. At fixed quota, the expected visit count of a tie-uniform list is the sum of visits times their inclusion probabilities. Recompute quota and fractional ties for each single-person deletion. These are retrospective selection decisions with outcomes unchanged.
+
+**Frozen controls.** Use both the prior four-week count and the raw forecast. Model H sees the eight weekly counts, four-week count, 100-day count, 20-week average, square root and zero flag for four-week count, variability across weeks, four-week change and historical graph indicator. One adds just the focal estimate relative to past4. Opposite adds the other main arm's answer in place of that estimate. Other adds the six non-focal daily forecasts relative to past4, and the nearest forecast proxy relative to past4. For the seven-dollar prediction this is linear interpolation of five- and twelve-dollar answers, (5d₅+2d₁₂)/7. For control the proxy is d₁. All adds the focal answer less the proxy. The forecast fields reflect the same person's reports. None identify a first-time membership.
+
+Use the mean of two fixed estimators per learned policy. The first is a training-standardized linear ridge with unpenalized intercept, summed squared loss and penalty 20 on squared slopes. Predict visits minus past4 and add past4 back before clipping to [0,28]. The other predicts visits directly with 250 extremely randomized trees, all features, minimum leaf size 8, seed 58. Stop on a cohort mismatch, absent field, broken calendar or insufficient inputs. No post-test hyperparameter choice.
+
+**Inference limits.** Give the two arms equal weight. Provide fifth percentiles of 5,000 paired participant resamples within the two spring arms (seed 5801), conditional on fixed fall fits. They describe within-spring stability only. One facility and one later wave supply no cluster-level replication. Within exact past4 counts, compute concordance on all outcome-different pairs with ties worth half. Pairs overlap and are never an independent sample.
+
+**Different contract, separate check.** No fit or cross-fitting on the 121 spring threshold cases. Use the previously registered treatment code, initial affirmative preference and reported probability of 12 or more visits under the conditional $80. Score the authors' binary visits ≥12 proxy. Compare with a fixed exchangeable-day persistence forecast, the probability of at least 12 successes in a beta-binomial with 28 trials, a=1+past4 and b=1+28−past4. This transparent comparator ignores the incentive response and clustering by weekday. Compute within information condition and average conditions equally. Do not treat this as a matched independent trial of incentives.
+
+| Prediction | Hold rule, otherwise fail |
+|---|---|
+| A1 One beats history | Unassisted One has positive MSE improvement over H and past4 in each arm and both pooled fifth percentiles positive. |
+| A2 Exact answer may be redundant | Expect the following hurdle to be missed. To clear it, unassisted All must cut MSE by ≥2% vs Other and H separately in the $7 arm, improve both in control and have both pooled gain fifth percentiles strictly positive. A miss is not proof of redundancy. |
+| A3 No robust shortlist gain | Expect One to miss positive per-slot gains vs H and past4 in both arms under every single-person deletion. Report other revisions separately. |
+| A4 Some discrimination inside same history | Threshold raw probability gets equal-condition concordance strictly above .5 with at least 20 informative pairs per group. Otherwise fail on nonpositive advantage, unresolved on insufficient support. |
+| A5 Poor probability calibration | Expect raw threshold Brier to exceed persistence Brier on average. A Brier comparison combines calibration and discrimination. |
+| A6 Implementation | Data audit identical to 57 and primal vs dual ridge predictions within 1e−9 throughout. Stop on mismatch. |
+
+No threshold count extrapolation to the daily-offer task. No claim of a founder's knowledge or an inducement effect. The [analysis script](../scripts/six_attendance.py) always computes both matched conditions, assisted diagnostics and the separate threshold comparison.
+
+```sh
+.venv/bin/python -m scripts.six_attendance
+```
