@@ -29,3 +29,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Exploration, first sprint | T1 low-history repeat advantage, S1/S2 Stack thread intersection and residual MAP, R1/R2 development registry gates. Thresholds in results/sprint48.md before scoring. | | |
 | 2026-12-15 | ChatGPT | Sprint 1 scored, exploration | Sprint 2 S3 <5% two-hop reach, S4 137/137, T2 repeat boost raises overall and hurts new on both validation sets | T1 S1 S2 R1 held, R2 failed. | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 3 exploration | H1 low-ID refill, H2 popularity beats compaction, R3 exact raw reconstruction | S3 S4 held, T2 partial due to legacy array format. | Exploration |
+| 2026-12-15 | ChatGPT | Sprint 4 exploration | Preserve repeat positions and replace default slots H3/H4, Stack recency S5, annual feasibility R4 | H1 H2 R3 held, T2 held after compatibility fix | Exploration |

@@ -66,3 +66,26 @@ UCI T2 directions held, 8,975 events. Wiki parsing stopped on an older NumPy mod
 Given the two-layer default and the customer → transaction → article schema, an unseen article cannot get a positive learned score through this sampler. Unsampled articles have tied default zeros. First saved row ends with IDs 1 and 0. **H1** All 13 previously reported nonrepeat hits have ID <100 and occur with fewer than 12 distinct past purchases. Both necessary. These are diagnostics of tie filling. We do not observe actual logits. **H2** For users with first purchases, a full-catalog seven-day popularity list excluding earlier purchases (ID ascending on frequency ties) beats the compacted saved prefix on first-time purchase MAP@12 ×100. Also report optimistic refill as in S2. A gap relative to compacting alone does not imply superiority over every refill.
 
 **R3** Independently reconstruct both development cohorts including all per-target denominators, labels and degrees from raw index using string timestamps and an independent aggregation. Require exact agreement on saved target sets, candidate counts and event counts. Any discrepancy blocks interpretation pending debugging. Also check the release clock and alias assumptions using historical records only. No lowered utility threshold or testing on withheld targets.
+
+### Scoring (written after the run) • registrations 2 and 3, d5eeb7f
+
+T2 holds with the compatibility fix and unchanged UCI and Stack results. Both datasets use their original validation negatives and the official tie convention. The three columns for new events separate baseline, pure repeat boost, and masking repeats, in sampled MRR units.
+
+| Validation | All plain | All boost | New plain | New boost | New masked either | New events with repeat negatives |
+|---|---:|---:|---:|---:|---:|---:|
+| UCI | .02198 | .15378 | .01686 | .01035 | .01879 | 91.60% |
+| Wiki v2 | .02610 | .62555 | .02517 | .01852 | .02614 | 62.92% |
+
+For low-history new only, UCI .02259 → .02091, Wiki .02773 → .02648. The boost raises every repeat over every new candidate. The within-new ordering cannot change. A diagnostic of the trained count model still needs its missing scores.
+
+H1 and H2 hold. H&M 207,996 positives, 200,170 first purchases for 65,299 users. 6,777 hits overall. All 13 first-time hits have IDs in {1, 6, 8, 9, 10} and history size 0–10. All 201,178 unseen slots have ID below 100. Very consistent with tied defaults. Exact original scores unavailable. First-only MAP@12 ×100 original .000902, compact .002050, optimistic 67.580, masked popularity .91674. Wide bounds caution against inferring hidden ordering. The graph's two-hop constraint is a separate structural argument.
+
+R3 holds with zero differing entries across 823 and 281 market records, including denominators and events. Raw string date processing recovered 42,806 active candidates. The clock coverage check spans 128 months from November 2014 to June 2025. Both implementations use the same registry and its package alias convention. No independent archival date validation yet.
+
+## Registration 4 • after observing low IDs and the 90-day failure
+
+**H3** Keep the saved H&M repeat slots and ranks exactly. Change only previously unseen slots, serving the most frequent articles in the preceding seven days that the user never purchased. Require both overall and first-target MAP@12 ×100 gains >.10 and exactly unchanged repeat-target MAP. **H4** Expect first-target MAP still lower than masking all repeats and using the same popularity list. Record gross gains and losses. This evaluates a list intervention on known outcomes, not the effect of showing it to customers.
+
+**S5** On Stack validation and reused test, after excluding previously commented posts and the author's threads, newest eligible posts first should yield at least one hit on both splits. Report seven-day popularity breaking ties by recency. This checks the existence of a reachable baseline signal beyond the original sampler. No generalization claims or selection of a winner. Use eligible post owners, ascending ID on equal creation times.
+
+**R4** A distinct annual task, 2024-07-01 to 2025-07-01, on the same development prefix partition with the same 5–50, age, 180-day activity, family exclusion and first-normal rules. Chosen after R2 failed to check whether slower software adoption merits further work. This changes both cohort and horizon. Require original R2 gates and >1.0 perfect hits per market as headroom above the .5 improvement of interest. Otherwise stop. Keep R2 failure. If feasible, register historical controls before fitting. Never open July 2026 outcomes.
