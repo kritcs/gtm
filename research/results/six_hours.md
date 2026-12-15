@@ -45,3 +45,13 @@ PYTHONPATH=runs/six/lib .venv/bin/python scripts/six_panel.py > runs/six/structu
 .venv/bin/python scripts/six_panel_check.py > runs/six/other.json
 .venv/bin/python -c 'import json; from pathlib import Path; d=Path("runs/six"); assert json.loads((d/"intake.json").read_text())==json.loads((d/"other.json").read_text())'
 ```
+
+[Registration 50 scoring and subsequent SCE studies](six_purchase.md) include the source attribution, coding, missing-outcome assumptions and all audit rules.
+
+### Freeze receipt 1 · before follow-up
+
+Times in UTC on 15 December. Each hash covers one local frozen JSON snapshot and its policies. Identities and raw records stay local. Hashes cannot authenticate API truth or independently prove local wall time.
+
+|Origin|Sealed|Eligible|Slots|Failed item reads|SHA-256|
+|---|---|---:|---:|---:|---|
+|17:27:00|17:22:41|22|5|0|bb00e45dbfd65e6c3658f142dbceb74d13ad6fc082db259be5048055b335fe92|
