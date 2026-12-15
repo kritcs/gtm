@@ -11,7 +11,7 @@ from sprint_products import outcomes
 DEST = Path('runs/sprint/d16')
 
 
-def pack(date, idx):
+def pack(date, idx, *, train_dates=TRAIN, dest=DEST):
     db, frame = make_pool(date)
     profile = db.execute("""SELECT u,qty,last_day,active_days,items,online,avg_price,recent
                             FROM prof ORDER BY u""").df()
@@ -41,11 +41,11 @@ def pack(date, idx):
                   row=np.searchsorted(users,hist.u).astype('int32'),cnt=hist.cnt.to_numpy(dtype='int32'),
                   early=early,pool=pool)
     assert np.isfinite(packet['user']).all() and np.isfinite(target).all()
-    if date in TRAIN:
+    if date in train_dates:
         y = outcomes(db,frame).sort_values(['j','u'])
         packet['label'] = np.stack([np.searchsorted(js,y.j),np.searchsorted(users,y.u)]).astype('int32')
-    np.savez_compressed(DEST/f'p{idx}.npz',**packet)
-    np.savez(DEST/f'local{idx}.npz',u=users,j=js)
+    np.savez_compressed(dest/f'p{idx}.npz',**packet)
+    np.savez(dest/f'local{idx}.npz',u=users,j=js)
     print(date,len(js),len(users),pool.shape[1],packet['label'].shape[1] if 'label' in packet else 'unlabelled')
     db.close()
 

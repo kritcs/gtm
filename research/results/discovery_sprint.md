@@ -33,3 +33,32 @@ Development only. Predict downstream customers for the same early product codes.
 5. Local packet preparation and local evaluation. Only indexed features, training positives, eligibility and old pool indices go to a separate GPU. No protected outcomes, free text, customer identifiers, paid API or external LLM. Project cap 20 compute units across this sprint. Do not launch overlapping runtimes. Save prediction arrays outside git. No parameter search, record failures and technical retries.
 
 Run discovery_pack.py, transfer only p0.npz through p4.npz and discovery_gpu.py into a new working directory. Run the latter on an approved GPU. Return out2.npz through out4.npz to runs/sprint/d16. Run discovery_score.py on the local frozen history environment.
+
+### Scoring (written after the run) • 35c5c1e
+
+**D1 holds. D2, D3 and D4 fail.** All eligibility and existing per-product hit count checks passed. Each expansion adds 364,000 candidate positions across 728 products. Units are counts of product–buyer pairs. The following table fixes the old ranking model.
+
+| Source | Extra positives available | Changed top-100 positions | Entering hits | Displaced hits | Final hits |
+|---|---:|---:|---:|---:|---:|
+| Original |0|0|0|0|341|
+| Activity |341|3650|25|21|345|
+| Department |404|8714|38|33|346|
+| Two-tower |517|4926|33|35|339|
+
+Direct two-tower serving produced 221 hits. Seeds 17,29,43 gave 194,199,242 direct hits and 481,505,540 incremental retrieval hits. Learned expansion vs unchanged had 20 product wins and 24 losses, paired mean −.00275 with product-only 95% bootstrap interval [−.02335,.01786]. Versus activity −.00824 [−.02747,.00962], versus department −.00962 [−.03022,.01099]. Do not infer harm or equivalence from the point loss. The incremental count of 517 is the number reachable, not the number scored in the top 100.
+
+| 2020 period | Direct | New retrieved | Original | Activity | Department | Two-tower extension |
+|---|---:|---:|---:|---:|---:|---:|
+| February |71|153|98|101|99|97|
+| March |106|237|141|142|139|137|
+| May |44|127|102|102|108|105|
+
+T4 reported 1.32 units/hour. Model wall time 22.18 s, peak allocated GPU 4.37 GB. A second SSH status check hit a concurrent-connection limit, so we used file transfer to retrieve logs. Three predictions verified locally before terminating the runtime. No runtime failure or rerun.
+
+## Registration 17 • is candidate distribution mismatch the problem?
+
+The old scorer never trained on the expanded pool. Fit new scorers using the same two historical launch periods with an extension of 500 candidates per product selected using only older periods. Score the identical 728 products and reuse the identical evaluation candidates from registration 16. Do not reselect GPU models.
+
+* Rolling training. Same tower settings and seeds. Train on 2019-11-01 launches to retrieve for December, and November plus December to retrieve for January. November has a truncated 55-day observed shopping history. Every 28-day outcome window used in retrieval training closes before the next origin. In particular the December retrieval predictions do not use December outcomes. The second December packet includes the labels for January retriever training. The prediction call receives features only.
+* D5. With original 20 features, fitting on expanded historical sets gives >339 hits on expanded pools. D6. Adding source flag and log(1+rank in added set) with zero for original candidates exceeds both D5 and 346 hits, the best prior extension result. D7. The source-aware scorer beats itself when restricting it to the original pool, i.e. allowing its additional candidates increases hits. Point predictions pooled with identical historical boosting settings and three seeds, period counts and product-only intervals. This separates changing the training population from changing the candidates at inference.
+* Run discovery_rolling.py prepare locally, then retrieve on GPU with discovery_gpu.py, p5 from d17, p0 from d16, and stripped p1 from d17. Copy out0/out1 to d17 and run discovery_match.py locally. Earlier index keys remain local. Do not access the reserved half.

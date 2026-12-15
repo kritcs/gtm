@@ -44,3 +44,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 14 scored | Independent score, tie baseline, Stack | H5 held, H6 failed (13 > 12.61), S6 held by 2 hits. | Exploration |
 | 2026-12-15 | ChatGPT | Discovery 15 exploration | O1 >80% of attainable missing hits outside, O2 reranking gain >=.5, O3 >half no rerank gain | See results/discovery_sprint.md | Reused |
 | 2026-12-15 | ChatGPT | Discovery 16 exploration | D1–D4 learned retrieval vs equal expansions and downstream conversion | O1–O3 held. See results/discovery_sprint.md | Reused development |
+| 2026-12-15 | ChatGPT | Discovery 17 exploration | D5–D7 expanded training and source-aware ablation | D1 held, D2–4 failed. 517 additional positives, 33 gains, 35 losses. | Development |
