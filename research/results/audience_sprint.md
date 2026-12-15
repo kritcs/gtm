@@ -70,3 +70,27 @@ From research/ run each command with OMP_NUM_THREADS=2. Outputs under runs/next/
     .venv/bin/python -m pytest -q tests/test_early_forecast.py
     .venv/bin/python scripts/early_forecast.py audit
     .venv/bin/python scripts/early_forecast.py score
+
+## Registration 25 • independent arithmetic check
+
+The primary analyses were already registered and launched. The verifier was written separately from the input schemas before consulting any new scores. Its new computation is the exact distribution under a specified independent-error model.
+
+Analyze each input separately, keeping d17 sources separate. One decision per distinct date and product within a source. Use all rows, including ties. For d17 use old and offer, for audience use old and alternative. No filtering on auto, auto_switch, matched or control. Check nonnegative integral hit counts, unique keys, old − lost = new − entering ≥ 0 (W entering, L lost), and d17 indicators discordant = 1[W+L>0], gain_possible = 1[W>0].
+
+Let U sum positive new-minus-old differences and D sum magnitudes of negative differences. Predict signed switch gain U−D, perfect gain U over keeping and min(U,D) over the better pooled fixed choice. At 70% correctness expect 0.7U−0.3D over keeping and min(U,D)−0.3(U+D) over fixed. Strict gain in expectation requires min(U,D)>0.3(U+D). Units are total hits. Report all products and unequal counts. Repeat by date and also subtract the sum of within-date fixed maxima as a diagnostic. Check additive totals across dates.
+
+For each correctness probability p in {0.6,0.7,0.8}, start with all mass at zero loss from perfect. Each unequal decision with gap g retains fraction p at current loss and shifts the rest up by g. Ties have zero effect. Use exact integer masses before division. Strict victory over pooled fixed requires loss below min(U,D), excluding equality. Check normalization, expected loss, and full distribution against exhaustive synthetic examples. This probability concerns answer randomness conditional on fixed outcomes.
+
+Hold only if all internal checks pass and shared primary counts and gains agree with the separate analysis within 1e−10 absolute error. Flag and explain discrepancies. No claim that gains will be positive.
+
+From research/ run synthetic validation with
+
+```sh
+OMP_NUM_THREADS=2 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -p no:cacheprovider -q tests/test_independent_bundle.py
+```
+
+After the lead commits registration and authorizes scoring, the proposed command is
+
+```sh
+OMP_NUM_THREADS=2 .venv/bin/python scripts/independent_bundle.py runs/sprint/d17/pairs.csv runs/next/audience.csv
+```
