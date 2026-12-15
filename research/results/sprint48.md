@@ -255,3 +255,9 @@ S6 transfer the slot intervention to Stack. Replace only positions whose posts c
 ### Registration 14 implementation note
 
 The first attempt hit an entirely post-cutoff Parquet batch. The range check tried to take a minimum of zero rows. Skip empty batches after the time filter, leaving all eligible records and thresholds unchanged. No comparison was scored on this attempt.
+
+### Scoring (written after the run) • registration 14, b4e0640
+
+H5 holds. Independent implementation agrees on the original and repaired overall hits 6,777 and 7,888, first hits 13 and 1,124 and all four MAP values to the required tolerance. H6 **fails**. The uniform historical-catalog reference has mean 7.2344 and SD 2.6894. Its two-SD upper threshold is 12.61, below 13. The low-ID behavior is consistent with a deterministic tie break, but not equivalent to sampling uniformly over historically observed items. This comparison does not establish the scoring path of an individual hit.
+
+S6 holds with a very small gain. Replacing 48,937 structurally unreachable Stack slots by the latest eligible posts outside the two-hop set increased total hits 269 to 271 and MAP@100 ×100 from 13.38235 to 13.39015. Repeat-comment hits remained 132 and repeat MAP 31.76672. Large H&M gains did not transfer in magnitude. Reproduce with scripts/sprint_audit.py.

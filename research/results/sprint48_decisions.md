@@ -66,3 +66,7 @@ The stronger fixed list scored .451 on the reduced query roster. Even picking th
 **Next decisive comparison.** Give history, a generic semantic representation, a real expert and matched wrong advice the same number of extra candidate slots. Use a common reranker and freeze the rules before revealing future outcomes. Show incremental retrieval, top-100 gains, entrants and displaced buyers. Test a fixed trust schedule and the zero-feedback replay before advocating a learned controller. If advice adds no useful candidates or cannot beat ordinary department history with adequate precision, retire that source for this task.
 
 The needed external source is still open. A prospective founder study with protected, randomized evaluation is the direct test of tacit private knowledge. Public historical controls can show how easily a weaker experiment would fool us.
+
+## Independent check and limits
+
+A second implementation recovered all four H&M hit counts and MAP values. The original 13 first hits slightly exceeded the preregistered upper threshold of 12.61 for a uniform historical-catalog fill. We cannot call those slots uniform random recommendations. The low-ID pattern points toward a deterministic tie rule. On Stack the analogous intervention changed 48,937 unreachable slots and recovered only two extra hits. Fixing eligibility makes discovery possible. The method that fills those slots still needs domain-specific evidence.
