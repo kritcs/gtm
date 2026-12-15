@@ -95,3 +95,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 54a | Repeat with literal probability cap and stored ties. | Pending | Preserve all original gates. |
 | 2026-12-16 KST | ChatGPT | 54a scored | A1–3 hold. T5 still fails. | Weight falls under exchange but does not beat static probabilities. | [Correction](../results/six_transfer.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 55 | Compare fixed predictor mixture against hindsight, switched weights and free refitting. | Pending | Equal stress conditions, reused development data only. |
+| 2026-12-16 KST | ChatGPT | Six hours 55 scored | Distinguishes stress conditions but loses to fixed weighting. | J2, J3, J5–7 hold. J1 and J4 fail. | [Paired evidence protocol](../results/six_transfer.md). |
+| 2026-12-16 KST | ChatGPT | 55b | Decompose movement and resampling cost, one prespecified half step. | Pending | Final development variant. |

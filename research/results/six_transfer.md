@@ -130,3 +130,45 @@ All other cases fail their respective prediction. Do not claim robust improvemen
 ```sh
 .venv/bin/python -m scripts.six_mix
 ```
+
+## 55 · Scoring (written after the run)
+
+Registered in `a525075`. **J1 fails.** The primary mixture gets observed Brier .1027108. A constant hindsight weight of .56419 gives .1026283. The measured gain is −.0000825, block fifth percentile −.0005500. Even an equal blend improves by .0000485 over the proposed adaptation. The improvement over always using F is .0014824, but the damage tests matter.
+
+| Stress condition | Mean w | Observed Brier | Gain over always B | Gain over always F | Gain over 50/50 |
+|---|---:|---:|---:|---:|---:|
+| Correct assignment | .61574 | .099824 | +.005427 | −.001394 | −.000033 |
+| Exchanged assignment | .37119 | .105598 | −.000347 | +.004359 | −.000065 |
+
+**J2 holds.** Correctly assigning weights instead of exchanging them gains .0017466, or .0004810 against sharing the mean. Fifth percentiles are .0014337 and .0003685. These are algebraically linked controls, not independent confirmations. The assignment comparison is informative even though it fails to show a reason to deploy. **J3 holds under its conservative rule.** Relative to the equal blend, known net is −.73 per 100, and the averaged bounds are [−3.02,+2.51]. Separate conditions have [−3.05,+.79] and [−3.00,+4.23]. Averaging bounds may obscure cancellations across conditions, so these do not identify the exact pooled range. Floating point evaluation of the mixture may also break near ties. We infer no ranking benefit.
+
+| Support design | Product likelihood Brier | Count-conditioned Brier |
+|---|---:|---:|
+| Divergence | .102711 | .102556 |
+| Uniform | .102588 | .102564 |
+| Gap | .102759 | .102537 |
+| High | .102682 | .102539 |
+
+**J4 fails.** Primary minus uniform in gains is −.0001228. Gains vs Gap and High are +.0000485 and −.0000284. **J5 holds by the mean rule.** Conditioning gains .0001547 over the primary. No variant clears the hindsight control on the block diagnostic. **J6 holds.** Primary gains .005802 over refitting, fifth percentile .004776. Gains at 5, 10 and 20 labels are .008986, .005333 and .003087, while gains over a half blend are +.000022, −.000114 and −.000053. No case for calling this a useful improvement over a cheap baseline. **J7 holds.** Maximum absolute quadratic discrepancy 1.11 × 10⁻¹⁶. Runtime 15.29 s, peak 272 MB.
+
+## Registration 55b · Why did a discriminating weight lose?
+
+One final development diagnostic. No grid or choice of a best weight. Repeat only 55's fixed primary design. For a single date, category, condition and budget, let u=w−.5. Set H to observed Brier of B minus F and D to the observed mean of (F−B)². Let μ and v be the mean and population variance of u across the 100 support draws. By expanding the square, the observed gain over a fixed half blend is exactly
+
+    μ H − D μ² − D v.
+
+The first term measures whether average moves point toward the better endpoint. The second charges for the size of that average move. The third isolates the cost of variation across support draws. The mean-weight risk is a diagnostic relying on many support draws, not a predictor available from one small sample. This is a retrospective identity, independent of the likelihood assumptions.
+
+Fix a single practical rule in advance. Take **half the step** toward the fitted mixture, using .5+.5u. This halves the directional term and quarters both costs. No other multiplier will be tried. Evaluate Brier exactly. For this new rule only, round decision probabilities to twelve decimals before hash ties and compute an additional sharp pooled yield range by combining signed inclusion weights across both conditions, all positive budgets and all draws for each binary outcome before taking signs. Keep condition-specific bounds separate. Earlier results stand.
+
+| Prediction | Hold criterion, otherwise fail |
+|---|---|
+| H1 Useful direction, expensive moves | Aggregate directional term strictly between zero and aggregate total cost. |
+| H2 Support-draw variation erases the gain | Mean-weight gain positive and full gain nonpositive. |
+| H3 Half step improves over constant half | Mean Brier gain positive with positive block fifth percentile. Record hindsight and both conditions separately. |
+| H4 No certified shortlist benefit | Pooled sharp lower endpoint vs constant half at most zero. |
+| H5 Replay | Independently recompute 55 primary weights from realized label probability ratios. Mean weights, losses and identities agree to 1e−10 in every cell. Stop on discrepancies. |
+
+```sh
+.venv/bin/python -m scripts.six_half
+```
