@@ -49,3 +49,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Discovery 19 exploration | E4–6 week-one audits, weeks 2–4 choice and count-only ceiling | E1 and E3 failed, E2 held. | Development |
 | 2026-12-15 | ChatGPT | Discovery 19 scored | Reproduced all development comparisons. E4–6 held. At twenty, 3.87 and 4.77 actionable switches across 728, no net improvement. | No expert evidence. | Development |
 | 2026-12-15 | ChatGPT | Discovery 20 exploration | F1–3 last-slot pairing feasibility and 60% sensitivity | Pending. Reuses aggregate results. | Development |
+| 2026-12-15 | ChatGPT | Discovery 20 scored | F1 and F2 held. F3 failed. Among 14,560 comparisons only 78 tower or 89 nearby outcomes differed. | Skip H&M manual choice pilot. | Development |

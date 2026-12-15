@@ -156,3 +156,16 @@ Write W for entrant-only first purchases within 28 days and L for incumbent-only
 * F3. At 60% symmetric accuracy predicted net is nonpositive for tower offers and positive for nearby ranks. Undefined break-even means the corresponding direction fails.
 
 Run scripts/discovery_pairs.py. These rank pairs approximate a last-slot choice. Card quality, matching calipers, independent clusters and human judgment are outside this screen.
+
+### Scoring (written after the run) • 13dbb25
+
+**F1 and F2 hold. F3 fails.** All 728 earlier comparisons reproduced. Each design asks 14,560 questions and keeps 80 original slots fixed. The last twenty incumbents generated 40 hits. The two designs share the same incumbents.
+
+| Offers | W | L | Different outcomes | Products with any difference | Products with a possible gain | Perfect extra hits per product | Break-even | Expected extra hits at 60% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tower |40|38|78 (0.54%)|67|38|.0549|48.72%|8.8|
+| Ranks 101–120 |49|40|89 (0.61%)|75|43|.0673|44.94%|13.4|
+
+Tower W/L by date were 10/17, 16/13 and 14/8. Nearby ranks gave 8/18, 21/13 and 20/9. Two tower pairs had purchases on both sides. Always replacing gains 2 or 9 hits respectively, which is why performance against keeping alone is insufficient. The 60% sensitivity is positive for both and measures gain against keeping. It assumes equal accuracy in both directions among discordant cases. It says nothing about whether a practitioner could reach that level, what they would do on ties or how many changes a matched placebo would make.
+
+**Decision.** Skip manual elicitation on these retail pairs. Even perfect judgment would improve at most 40 or 49 of 14,560 slot decisions. For a future partner, run the same feasibility screen on earlier launches before requesting expert time. Check the relative cost of an override and a missed opportunity, how many independent units contribute wins and whether more frequent endpoints answer the same business question. The paired workflow is available for a better setting. The reserved products remain untouched.
