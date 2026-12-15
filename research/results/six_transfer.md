@@ -172,3 +172,11 @@ Fix a single practical rule in advance. Take **half the step** toward the fitted
 ```sh
 .venv/bin/python -m scripts.six_half
 ```
+
+## 55b · Scoring (written after the run)
+
+Commit `8b4c941`. **H1 holds.** The average directional benefit is .00071179. The cost of the mean move is .00072228, and the cost of varying the move across support samples is .00003804. The net gain is −.00004853. **H2 fails.** Even replacing the fitted weight with its mean across 100 draws would lose .00001050. Simply stabilizing the weight does not resolve overreaction here.
+
+**H3 fails.** The fixed half step gains .00016581 on average over the half blend. The least favorable wave deletion remains positive at .00012469, but the block fifth percentile is −.00004072. Against the best hindsight constant the gain is .00013186 with fifth percentile −.00013275. With correct inputs the half step beats the equal blend by .00019625 but still loses .00116490 to always using F. With exchanged inputs it gains .00013538 over the equal blend but loses .00014663 to always using B.
+
+**H4 holds.** The sharp pooled range per 100 slots is [−1.25,+.48], with a −.66 known contribution. Correct-input averaged bounds [−1.38,−.13] lie entirely below zero, even though observed Brier improves. Exchanged-input bounds are [−1.12,+1.10]. **H5 holds.** Replay error at most 3.34 × 10⁻¹⁶. 7.76 s and approximately 270 MB. No more development variants.
