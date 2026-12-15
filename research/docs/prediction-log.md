@@ -72,3 +72,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | 40 intake | Numeric timestamps assumed from README. | Parse stopped on calendar strings. | Correct format only and retry unchanged. |
 | 2026-12-15 | ChatGPT | 39–40 retries | Agreement and belief eligibility. | 75 numerical checks agree. 40 all six hold. 23,373 pairs. Every answer shares a user timestamp with another record. | Archive replay only. |
 | 2026-12-15 | ChatGPT | Beliefs 41–42 | Exact labels expected. Forecast content should improve log loss, top-one and within-person swapping, unlikely to clear within-film or same-batch. | Pending | All five and full criteria in results/belief_sprint.md |
+| 2026-12-15 | ChatGPT | 41–42 scored | Exact match. | 42 D1–4 fail, D5 holds. 74 hits in 16,301, three gains and three losses, 15 hits apiece. | Full claim stops. |
+| 2026-12-15 | ChatGPT | 43–45 | Expect lower conditional star errors, stability ranges crossing zero, small top-one coverage and an equal-width failure. | Pending | Positive control and diagnostics only. |

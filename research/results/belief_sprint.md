@@ -58,3 +58,69 @@ mkdir -p runs/field
 .venv/bin/python scripts/belief_verify.py --labels > runs/field/belief_verify.json
 .venv/bin/python scripts/belief_forward.py
 ```
+
+
+## Scoring (written after the run) • 41–42, 50574d2
+
+### 41 • All 23,373 keys and labels reconciled
+
+The separate time and label implementations agreed exactly, including row digest, denominators, distinct users and films by origin and all 13 monthly incidence counts. The first four cohorts contained 11, 5, 5 and 4 hits, only 25 positive labels for the first fit. Test cohorts follow below. The code review found no prediction input using later ratings under the archive interpretation. The seen-report clock check can include keys that also occur as unseen reports. It is a timing diagnostic and never enters the model. The swap code receives no labels. Its input is programmatically restricted, although the driver has computed losses already. These checks cannot determine when a person actually submitted an answer.
+
+### 42 • Answers changed choices and produced no net gain
+
+**D1, D2, D3, D4 fail. D5 holds. Stop the full claim.** Both models selected 15 later records over 1,971 decisions from 1,618 people. They differed 447 times, gaining three hits and losing three. The best one-per-month selection with full foresight could capture 53. The original score differences alone imply that perfect selection between the two models' top choices could capture only 18. Of 16,301 eligible records, 74 had an event from 58 users on 73 films. The test pool spans 2,239 people and 4,066 films. The pooled mean log loss increased from .0265362 to .0265746. Small changes in these rare outcomes could materially alter the comparison.
+
+Gain is baseline minus augmented log loss, multiplied by 1,000, positive for improvement. Choices allow one film per person and month with at least two eligible movies. The graph model includes the archived platform prediction. The cohort analyses repeat all decisions in each subset. They do not change the primary result.
+
+| Origin or subset | Eligible | Events | Log gain | Choices | Changed | Graph | + answer | Gained / lost | Platform | Stars | Perfect |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|Pooled|16301|74|-0.0384|1971|447|15|15|3 / 3|14|15|53|
+|2023-08-01|2376|15|-1.1209|285|64|2|3|1 / 0|2|3|12|
+|2023-09-01|2023|11|1.4101|223|43|2|2|0 / 0|1|2|7|
+|2023-10-01|1648|15|-2.7063|203|55|2|3|1 / 0|2|3|10|
+|2023-11-01|1787|2|0.2562|204|46|1|1|0 / 0|1|0|1|
+|2023-12-01|1764|5|-0.0623|208|42|1|0|0 / 1|1|1|4|
+|2024-01-01|1466|6|0.0719|207|43|2|1|0 / 1|2|2|4|
+|2024-02-01|2104|6|0.8391|261|50|2|2|0 / 0|1|2|5|
+|2024-03-01|1565|7|0.1353|194|61|2|1|0 / 1|2|1|6|
+|2024-04-01|1568|7|0.7746|186|43|1|2|1 / 0|2|1|4|
+|0 previous|11252|41|0.3603|1369|306|10|9|1 / 2|10|9|30|
+|1-20 previous|2747|20|-1.4394|426|91|3|4|1 / 0|3|5|10|
+|21+ previous|2302|13|-0.3151|176|50|2|2|1 / 1|1|1|13|
+|≥7 days|13022|60|0.0597|1559|355|13|14|3 / 2|12|13|45|
+
+Dropping one user, film or month with fixed predictions gave minimum **total** log gains of −1.849, −1.535 and −3.478 nats respectively. Keeping answers at least seven days old gives one extra hit and positive log gain. The no-prior-response group improves log loss but loses a hit. No subset substitutes for the pooled analysis.
+
+| Exact match in addition to origin, source and exposure | Pairs | Users | Hits | Unequal outcomes | Log gain over graph / 1k | Log gain over swaps / 1k |
+|---|---:|---:|---:|---:|---:|---:|
+|user|3727|956|29|25|-0.3131|-0.3220|
+|movie|1035|1004|4|4|0.3816|1.7004|
+|slate|1803|813|14|14|-0.9415|-0.4720|
+
+The only favorable content contrast fixed the film, and just four pairs had unequal outcomes. Only the within-user and same-batch comparisons had ten or more, and both signs were unfavorable. Correctly assigning the response did not meet the registered criteria. This is limited evidence about this policy on respondents, with very low event support even for thousands of answers. The full command emits aggregate outputs including frozen influence checks. Runtime 15.86 seconds and peak RSS 2.03 GB for the forward script.
+
+## Registration 43 • Do answers predict stars on the very same cases?
+
+**Follow-up after 42.** The incidence results and literature are known, as are the early labels from the original fits. Prospective star errors on this selected subset have not been examined here. This is a positive control for measurement, closely related to [Chen et al.](https://arxiv.org/pdf/2611.06696). It cannot rescue the failed edge-prediction gate.
+
+Replay 41–42 and verify equal keys and probabilities to 1e−10. For the original 74 later events use the first valid rating in the same horizon, stopping on conflicting simultaneous first values. V1 predicts strictly lower mean squared error for own expected stars than the logged platform estimate on rows with an in-range platform score. Report excluded count. V2 predicts strictly smaller squared error with own expected stars than the partner's expected stars on later rated members of the original within-person matched pairs. Both partners need not have been rated. V3 predicts that adding own stars and confidence improves mean squared error from a small rolling ridge baseline. Score unavailable with no comparisons. For the fixed control to succeed require V1–V3, at least ten rated within-person comparisons, positive V1 after each single person, film and month deletion, and positive V1 among records at least seven days old.
+
+For V3 use the same rolling cohorts with completed follow-up, restricted to rated pairs. Fit standardized ridge with intercept, penalty 10, clip to [.5,5]. Baseline uses platform estimate, graph neighbor estimate and shrunk user and film means. Add raw expected stars and certainty. Report errors, wins, losses, ties, dates, direct comparison with the graph star estimate and the additional swap diagnostics. Express squared errors in star². No inference about the unseen star value on nonraters. Report dates even for poor results.
+
+## Registration 44 • Fixed-score sampling stability
+
+Earlier pooled results known. Recompute 42's log and top-one contrasts from saved predictions. Draw 10,000 paired bootstrap samples over whole people, then over whole months, seed 20261215. Pool numerators and denominators before division. Include singleton-only users for log loss, counting undefined ratios and excluding them from percentiles. U1 predicts both 2.5 to 97.5 percentile ranges for log gain per thousand records include zero. U2 predicts the same for hit gain per thousand multi-film decisions. Hold iff stated, unavailable if either range missing. Neither axis addresses all dependencies or refits the model. No nominal confidence or significance claims.
+
+## Registration 45 • How much can a perfect gate ever fix?
+
+Post-result diagnostic on frozen 42 forecasts. A gate must select among available actions. The best unrestricted one-slot choice gets 53, versus 15 from the graph policy. The graph and augmented proposals together have 18 available hits, known from the gains in 42. Check all three totals and the two direct choices. For all 1,971 multi-candidate person-months, count how many have any subsequent hit among the first L proposals per policy, with L in 1,2,4,8. Keep all zero outcomes and original tie orders. Report graph, augmented, both, and all four policies (adding platform and own stars). Include graph plus each direct choice separately at L=1. Compare the graph prefix with the same per-decision number of unique films and the larger nominal 2L and 4L clipped to available films. This asks whether diversity adds reach beyond simply considering more movies.
+
+H1 holds iff the union of four top choices leaves more than 19 of the 38 remaining recoverable hits unavailable. H2 holds iff at least one of four widths has no strictly positive coverage increment for the two-model union over the graph prefix of exactly the same unique width in each decision. Neither result authorizes changing any earlier gate. The perfect reranker still sees the future.
+
+After commit, run from research/ with the same thread limits and private output directory. These follow-ups use 42's original frozen rows.
+
+```sh
+.venv/bin/python scripts/belief_value.py
+.venv/bin/python scripts/belief_uncertainty.py > runs/field/belief_uncertainty.json
+.venv/bin/python scripts/belief_support.py
+```
