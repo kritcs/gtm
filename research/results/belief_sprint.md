@@ -124,3 +124,93 @@ After commit, run from research/ with the same thread limits and private output 
 .venv/bin/python scripts/belief_uncertainty.py > runs/field/belief_uncertainty.json
 .venv/bin/python scripts/belief_support.py
 ```
+
+## Scoring (written after the run) • 43–45, 8468ade
+
+### 43 • People predicted their own stars better on movies they subsequently rated
+
+**V1, V2 and V3 hold. The conditional positive control passes.** All 42 probabilities reproduced within tolerance and all 74 ratings had an in-range platform score. Differences below are reductions in mean squared star error, positive for better forecasts. The left-hand method is listed first. A win means strictly lower error on one record.
+
+| Comparison | Rated rows | Left MSE | Right MSE | Reduction | Left / right MAE | Wins / losses / ties |
+|---|---:|---:|---:|---:|---:|---:|
+|Own vs platform|74|0.936|1.397|0.461|0.642 / 0.864|51 / 23 / 0|
+|Own vs graph neighbors|74|0.936|1.193|0.258|0.642 / 0.790|44 / 30 / 0|
+|Ridge with vs without answers|74|0.819|1.078|0.259|0.629 / 0.798|51 / 23 / 0|
+|Own vs platform, ≥7 days|60|0.883|1.341|0.457|0.617 / 0.823|41 / 19 / 0|
+|Own vs user swap|29|1.216|1.759|0.543|0.707 / 0.897|14 / 9 / 6|
+|Own vs movie swap|4|0.375|1.562|1.188|0.500 / 0.875|2 / 2 / 0|
+|Own vs slate swap|14|0.839|1.411|0.571|0.679 / 0.893|8 / 5 / 1|
+
+The smallest **total** platform-minus-own squared error improvements after removing any one user, film and month were 27.21, 25.44 and 19.08 star² respectively. The within-person control spans only 21 people. The within-film subset has four ratings. The following are the full chronological results. The held-out dates are the same as for the event model. Conditional ridge uses only older rated outcomes.
+
+| Origin | Past rated | Rated here | Direct reduction vs platform | Ridge reduction adding answer |
+|---|---:|---:|---:|---:|
+|2023-08-01|25|15|0.508|0.178|
+|2023-09-01|40|11|-0.567|-0.277|
+|2023-10-01|51|15|0.238|0.397|
+|2023-11-01|66|2|0.061|0.056|
+|2023-12-01|68|5|3.007|1.495|
+|2024-01-01|73|6|0.529|0.280|
+|2024-02-01|79|6|0.207|0.098|
+|2024-03-01|85|7|1.183|0.471|
+|2024-04-01|92|7|0.187|0.059|
+
+**Interpretation.** The positive control agrees with the prior literature on predicting a person's own stars. The data support a narrower comparison of endpoints. On this archive, the very same responses reduced rating error in the selected rated subset and failed to improve the tested policy's pooled choice of which films would be rated. Errors on the other 16,227 pairs are unobserved for the star target. These analyses have different populations and loss functions, so neither an interaction test nor a proof of no effect follows. Timing, consistency with one's earlier answer and selective rating remain alternative explanations.
+
+### 44 • Fixed-forecast sensitivity spans both directions
+
+U1 and U2 hold. All 10,000 draws per axis had defined denominators. Recalculation reproduced the 16,301 rows, 74 events, 447 changes, three gains and three losses. Changed choices involved 416 people across nine months. The six nonzero hit differences came from six people and six separate months.
+
+| Resampling block | Blocks | Log gain range / 1,000 rows | Hit gain range / 1,000 decisions |
+|---|---:|---:|---:|
+| Person |2,239|−.663 to .476|−2.513 to 2.524|
+| Month |9|−.851 to .665|−2.588 to 2.421|
+
+These are descriptive 2.5th and 97.5th percentiles for fixed forecasts. Nine periods, overlapping training sets, repeated users and common films limit inference. A tie in captured records does not establish equivalence.
+
+### 45 • Much of the lost opportunity is outside the two proposals
+
+H1 and H2 hold. Even choosing perfectly among the four single recommendations misses 27 of 38 recoverable hits. At one proposal each, combining the graph and augmented lists reaches three more hits than the graph's first choice. Taking the same number of unique movies from the graph alone reaches **four** more. Matching the candidate budget changes the interpretation.
+
+A hit here means at least one future record appears anywhere in the shortlist for that person-month. Every row has 1,971 decisions. A perfect chooser can take at most one hit from each list. Gained and lost compare coverage against the graph prefix with exactly the same unique width on each decision. P is the graph policy, A adds the answer. All includes those plus raw platform score and self-forecast.
+
+| L | Proposals | Slots | Mean width | Reachable hits | Same-width P | Gained / lost | Net |
+|---:|---|---:|---:|---:|---:|---:|---:|
+|1|p|1,971|1.00|15|15|0 / 0|0|
+|1|a|1,971|1.00|15|15|3 / 3|0|
+|1|p+a|2,418|1.23|18|19|0 / 1|-1|
+|1|all|4,255|2.16|26|27|3 / 4|-1|
+|1|p@2L|3,942|2.00|26|26|0 / 0|0|
+|1|p@4L|6,756|3.43|30|30|0 / 0|0|
+|1|stars|1,971|1.00|15|15|8 / 8|0|
+|1|p+stars|3,221|1.63|23|26|2 / 5|-3|
+|1|system|1,971|1.00|14|15|5 / 6|-1|
+|1|p+system|3,115|1.58|20|23|2 / 5|-3|
+|2|p|3,942|2.00|26|26|0 / 0|0|
+|2|a|3,942|2.00|23|26|0 / 3|-3|
+|2|p+a|4,486|2.28|26|26|0 / 0|0|
+|2|all|6,691|3.39|33|30|4 / 1|3|
+|2|p@2L|6,756|3.43|30|30|0 / 0|0|
+|2|p@4L|9,953|5.05|36|36|0 / 0|0|
+|4|p|6,756|3.43|30|30|0 / 0|0|
+|4|a|6,756|3.43|27|30|0 / 3|-3|
+|4|p+a|7,203|3.65|30|31|0 / 1|-1|
+|4|all|9,381|4.76|43|37|8 / 2|6|
+|4|p@2L|9,953|5.05|36|36|0 / 0|0|
+|4|p@4L|12,320|6.25|47|47|0 / 0|0|
+|8|p|9,953|5.05|36|36|0 / 0|0|
+|8|a|9,953|5.05|37|36|3 / 2|1|
+|8|p+a|10,287|5.22|39|38|1 / 0|1|
+|8|all|11,871|6.02|46|46|2 / 2|0|
+|8|p@2L|12,320|6.25|47|47|0 / 0|0|
+|8|p@4L|13,927|7.07|52|52|0 / 0|0|
+
+At L=4 the four-source set reaches 43 versus 37 at matched width, the largest observed favorable margin. There are multiple widths, sources and ties. This cannot establish which source helped, or whether a practical chooser could identify the six additional cases. The next diagnostic is explicitly motivated by this result.
+
+## Registration 46 • Does the favorable width survive two cheaper controls?
+
+Development ablation after seeing 45. The motivating L=4 was selected after looking. Keep all 1,971 decisions and all four widths, allow at most one hit, and change no learned forecast. For the human star ranking integrate uniformly over **all** ties at the inclusion boundary, keeping other tie orders fixed. Use the exact hypergeometric distribution of how many of the tied movies fall outside the already included set. For each possible count compute the chance of at least one hit, and compare alternatives of the very same realized width. Reproduce lexical tie totals before interpretation.
+
+A1 predicts no positive expected gain at L=4 over a machine-only set. Take the graph and raw platform lists at L, then fill to the full union's per-decision size with earlier-ranked unselected films from the graph model. Both models have access to the responding candidate set and graph policy's historical features include past answers. “Machine-only” withholds current expected stars and confidence as direct ranking features. A2 predicts no positive gain at L=4 over retaining graph, augmented and platform lists, then drawing as many new films as the direct star ranking contributed uniformly without replacement among remaining candidates. Each holds iff its expected gain is nonpositive. This second control still uses the forecast through A and matches the number of distinct additions. Both controls condition on the realized width from all four scores. These are decomposition diagnostics, not independently deployable policies. Do not advance a model from these results.
+
+Run `.venv/bin/python scripts/belief_diversity.py` after registration. A synthetic test compares every expected value with literal enumeration on small panels.
