@@ -104,3 +104,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 57 scored | Matched offers and recorded outcomes. | G1–5 hold, one threshold preference excluded. | [Feasibility](../results/six_attendance.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 58 | Transfer attendance forecasts across time and test matched information. | Pending | Fixed fall to spring and separate descriptive threshold contract. |
 | 2026-12-16 KST | ChatGPT | 58a | JSON writer rejected a NumPy integer after fitting. | No scores read. | Repeat with scalar conversion only. |
+| 2026-12-16 KST | ChatGPT | 58 scored | History plus one answer improves prediction, exact offer adds little after six others. | A1–4, A6 hold, A5 fails. | [Matched spring offers](../results/six_attendance.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 59 | Is the disagreement set small enough to verify? | Pending | [No label values used](../results/six_verification.md). |

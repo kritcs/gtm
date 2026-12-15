@@ -69,3 +69,29 @@ No threshold count extrapolation to the daily-offer task. No claim of a founder'
 ### 58a · Implementation failure before reading scores
 
 The execution at `7ca8b25` reached report serialization and stopped with TypeError because a NumPy int64 is not a JSON scalar. The function had returned after fitting, but no score file or metric appeared. Keep every input, design, seed, prediction and gate. Convert NumPy scalar outputs to Python values only when encoding aggregate JSON and rerun. Check this with a synthetic integer and a nonfinite value, which must still fail.
+
+## 58 · Scoring (written after the run)
+
+After the reporting fix `91421d2`, the identical analysis completed in 3.51 s with about 226 MB peak. Each entry below uses the spring participants who received no added information. MSE units are visits squared. Per-slot values are visits, not proportions or causal gains.
+
+| Rule | Control MSE | $7 MSE | Visits per control slot | Visits per $7 slot |
+|---|---:|---:|---:|---:|
+| Raw forecast | 59.91 | 96.59 | 12.82 | 18.75 |
+| Previous four weeks | 13.16 | 117.39 | 14.71 | 15.83 |
+| H history model | 12.92 | 63.21 | 14.00 | 14.33 |
+| One exact answer + H | 12.21 | 58.89 | 14.57 | 15.75 |
+| Opposite answer + H | 12.46 | 62.18 | 14.57 | 15.83 |
+| Other six answers + H | 11.73 | 56.17 | 14.57 | 16.33 |
+| All answers + H | 11.65 | 55.76 | 14.57 | 16.33 |
+
+**A1 holds.** One improves MSE over H by .70 and 4.32, averaging 2.513 with bootstrap fifth percentile .321. Mean gains vs past4 and Opposite are 29.726 and 1.774, fifth percentiles 15.116 and .054. Mean absolute errors for H, One, Other and All are 2.899, 2.882, 2.818 and 2.813 under control and 6.425, 6.336, 6.178 and 6.116 under the $7 incentive.
+
+**A2 holds as a prediction of a missed hurdle.** All improves over Other by .078 and .406 visits squared, only about 0.7% in each arm. Equal-arm improvement .242 with fifth percentile −.270. All over H improves by 4.357, fifth percentile 1.445. A useful first answer can coexist with little evidence that another adjacent offer question is worth asking. This does not measure the effect of actually shortening the questionnaire.
+
+**A3 holds.** The lists have 14 and 12 slots. One improves visits per slot over H by .994 on average but loses .113 to past4. Worst single-person deletion gains over H are zero in both arms, and against past4 they are −.487 and −1.50. All vs Other changes visit yield by zero in both arms. That is a statement about totals, not identical membership. Raw vs past4 has mean MSE gain −12.977 but +.512 visits per slot. Within exactly matched past4 groups, raw forecasts have concordance .519 over 157 outcome-different pairs and .601 over 114. The same people can appear repeatedly.
+
+**Enhanced-information sensitivity.** With 69 and 75 spring participants, H vs One MSE is 14.019 vs 13.598 in control and 51.864 vs 50.009 at $7. Equal-arm improvement 1.138 with fifth percentile −.655. All vs Other worsens MSE by .310 and loses .467 visits per slot. One loses .072 visits per slot to H on average. A changed intervention and small sample preclude an inference about prompting.
+
+**A4 holds narrowly. A5 fails.** Of 61 unassisted and 60 assisted threshold participants, 33 and 35 meet the recorded proxy. Within equal past4, concordances are .636 across 59 informative pairs and .425 across 60, mean .530. The sign reverses with information condition. Raw vs persistence Brier is .273 vs .357 and .328 vs .405. Yet at twelve slots each, raw expected success rates are .750 and .625, below .833 in each persistence list. Fractional ties explain noninteger expected totals. The persistence model omits incentives and is not a strong calibrated competitor.
+
+**A6 holds.** The structural audit reproduced and the largest ridge discrepancy was 3.20 × 10⁻¹⁴. All outcomes come from one facility with one later wave. We have evidence on participants forecasting their own behavior. No independent expert has yet forecast another person's first purchase.
