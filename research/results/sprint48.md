@@ -107,3 +107,11 @@ The product-level question differs from the original task. These are first obser
 ### Implementation note before P1/P2 scoring
 
 The first execution at 10cc559 confirmed 268 historical days and 28 outcome dates but stopped at a DuckDB unfinished result before the outcomes join. Drain singleton queries with fetchall. Added a synthetic join test, no prediction change.
+
+### Scoring (written after the run) • registration 5, 8192b9c
+
+P1 **fails** on the number of products. June 1 returned only 161, of which 151 were nonempty with 5,114 adoptions from 388,001 active customers. Perfect top-100 mean 26.441. Median 15, maximum 446. P2 holds, random .00819 hits per list. This is a product-sample constraint unlike the 90-day Rust ceiling. No fitting or selecting models on this cohort.
+
+## Registration 6 • earlier launch panel
+
+P3 requires the original P1 gates pooled over Feb 1, Mar 15 and May 1, 2020. Three non-overlapping 30-day launch windows and non-overlapping 28-day horizons, all before the first screen. Require zero duplicate products across these windows. Report each period and the pooled numbers. No removal of empty markets. This is a new population and earlier outcomes are part of the historical database. Never count periods as independent repetitions of the same customers. If passed, assess pre-specified historical scores, including matched product swaps, as development only. No learned expert.

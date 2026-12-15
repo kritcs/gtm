@@ -31,3 +31,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 3 exploration | H1 low-ID refill, H2 popularity beats compaction, R3 exact raw reconstruction | S3 S4 held, T2 partial due to legacy array format. | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 4 exploration | Preserve repeat positions and replace default slots H3/H4, Stack recency S5, annual feasibility R4 | H1 H2 R3 held, T2 held after compatibility fix | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 5 exploration | P1 product-level event density, P2 expected random hits below .10 | H3 H4 S5 hold, R4 fails, Rust stopped | Exploration |
+| 2026-12-15 | ChatGPT | Sprint 6 exploration | P3 early product screen on three disjoint older launch cohorts | P1 missed minimum product count, P2 held | Exploration |
