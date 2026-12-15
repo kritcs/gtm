@@ -112,3 +112,35 @@ Compute exact expectation over audits using a hypergeometric count per side. Giv
 * E6. At twenty, even the privileged count-only chooser gains less than .05 per product over the better fixed choice for each model.
 
 Predictions concern realistic delay in offline replay. No contact intervention or real expert. With the same data, finding a successful alternative rule afterwards would be exploratory. Run scripts/discovery_delay.py.
+
+### Scoring (written after the run) • 18c3ecd
+
+**E4, E5 and E6 hold.** All 728 full-window product comparisons reproduced. The table reports expected **totals over 728 products**, including fractional numbers of switches because we integrate over every possible audit. Each performance column is relative to keeping the original pool on the same remaining accounts. Always expanding loses in all six pooled rows, so keeping that pool is the better fixed choice.
+
+| Refit | Budget | Labels | Actionable switches | Always expand | Switch rule | Privileged chooser |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain |0|0|0|−6|0|21|
+| Plain |5|2,098|1.06|−6.61|−.17|17.92|
+| Plain |20|7,772|3.87|−4.68|−.46|11.10|
+| Source-aware |0|0|0|−34|0|32|
+| Source-aware |5|2,466|1.26|−32.30|−.38|30.11|
+| Source-aware |20|10,726|4.77|−26.18|−1.03|24.06|
+
+Plain entrant and displaced first purchases were 10 and 8 early, 27 and 33 late. Source-aware counts were 20 and 32 early, 48 and 82 late. At twenty the switch rule changed later hits by +.19, −.90, +.25 across dates for plain, +.30, −1.40, +.06 for source-aware. One period drives the negative direction. The count-only ceiling per launch was .0153 and .0331. Auditing removes options, so comparing those ceilings across budgets mixes information with lost opportunities. These are design expectations on a fixed development panel. They say little about higher-frequency responses, different policies, a real founder, or the effect of contacting someone.
+
+## What to claim after this sprint
+
+**Lead with the test of advice.** For each proposed change record who leaves the list. Ask whether an expert can identify replacements that improve on the strongest unassisted choices, including the same text and a fit trained on the enlarged pool. The easiest empirical trap here was the 18-hit improvement after refitting. Keeping the original pool recovered 22. The second trap was to treat the number of extra positives as attainable by our fitted ranker.
+
+**Put per-launch learned trust on hold for this endpoint.** One week of purchases reveals too little in these paired alternatives. Start with a time-stamped, zero-feedback choice. If that works, test pooled learning across earlier launches and score later launches. Keep a separate sample outside the two frozen lists if evaluating discovery or either policy's absolute utility. Disagreement-only sampling gives zero support elsewhere.
+
+### Novelty and competing explanations
+
+This is a targeted check of adjacent work, supplemental to the earlier literature review. It cannot establish priority.
+
+* [MetaHeac](https://nlp.csai.tsinghua.edu.cn/~xrb/publications/KDD-2021_MetaHeac.pdf) already expands audiences from seed users. A product-to-customer prediction direction or a small seed set is a weak novelty claim. Its experts are learned components. An ex ante human belief needs independent measurement.
+* [Huang et al.](https://arxiv.org/abs/2206.14649) directly address cooperation between retrieval and ranking. [Dong et al.](https://arxiv.org/abs/2606.29947) diagnose retrieval bottlenecks under realistic cold-start candidate generation. A missed candidate count or ranker mismatch alone will not distinguish this work.
+* [ContextGNN](https://arxiv.org/abs/2411.19513) combines local pair information with global scoring. [Subbaraman et al.](https://arxiv.org/abs/2511.21989) use selected histories and generated users to help new items. The small tower here cannot rule out stronger relational or semantic competitors. A history gap is a reason to run these controls, not evidence that the information is absent.
+* [Sawade et al.](https://proceedings.neurips.cc/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) study active model comparison under a labeling budget. [Kossen et al.](https://proceedings.mlr.press/v139/kossen21a.html) develop active testing with bias correction. The sampling idea has prior art. The value here is measuring how many delayed decisions could actually change in this setting.
+
+The narrow open question is whether independently recorded, target-specific advice earns its slot against a competitive table-plus-text baseline and an equal number of matched replacements. A positive result would support incremental decision value in that domain. Establishing that the source contains information unavailable to any model, or that contacting a prospect causes a purchase, would require different evidence. See the [prospective protocol](../docs/paired-advice-pilot.md).
