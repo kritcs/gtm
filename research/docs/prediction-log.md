@@ -78,3 +78,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | 46 | Expect width-four opportunity to disappear versus machine backfill and random extra movies, each scored separately. | Pending | Post-selection attribution. |
 | 2026-12-15 UTC | ChatGPT | 46 scored | Selected width held up to controls. | Both predictions fail. 40.97 above 38.37 and 37.95. | Coverage and hindsight only. |
 | 2026-12-15 UTC | ChatGPT | 47 | Reserve one of four slots for the forecast. Predict positive but few informative decisions, independent agreement. | Pending | Last check, close even on failure. |
+| 2026-12-16 KST | ChatGPT | 47 scored | Registered slot and independent implementation. | F1/3/4/5 hold. F2 fails. 31 vs 30 graph, 32 platform. Three changed hits. | Stop all tuning on the development panel. |

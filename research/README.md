@@ -17,6 +17,12 @@ Rule-based tools encode those beliefs but never learn; ML learns but cannot use 
 All experiments are pre-registered before they run (`results/*preregistration*.md`), and failures are reported as
 failures.
 
+## December 2026 field tests
+
+[Two-page research brief](docs/field-brief.pdf) · [Decision and limitations](docs/field-decision.md) · [Runnable pilot](docs/belief-pilot.md)
+
+In a replay of archived self-forecasts, expected stars improved rating accuracy on 74 later records. Adding those answers to the graph policy changed 447 choices, gaining three hits and losing three. Whether a founder can predict other people’s actions remains open. The [paired-list evaluator](scripts/field_report.py) checks how much gain is available before learning to trust advice.
+
 ## Results so far
 
 | Finding | Evidence |
@@ -28,7 +34,7 @@ failures.
 | **Fine-tuning on real outcomes.** +0.61 lift in-domain; no transfer across businesses (the size–rate relation flips sign between datasets) | `results/finetune_preregistration.md` |
 | **Negative: the account graph.** A graph-aware PC-RFM ignores its graph features; with ≤ 20 customers even the exact Bayesian model gains nothing from the simulated graph unless it is strong and smooth | `results/round4_preregistration.md`, `results/diag_graph_regime.md` |
 
-Next: a prospective cohort of 40–50 real founders (`docs/cohort/`).
+The [earlier cohort plan](docs/cohort/) is a larger option after a [small prospective feasibility check](docs/belief-pilot.md).
 
 ## Layout
 

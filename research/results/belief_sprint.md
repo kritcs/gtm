@@ -240,3 +240,27 @@ At K=4, F1–3 predict the expected-stars slot captures strictly more total reco
 .venv/bin/python scripts/belief_fixed_audit.py > runs/field/belief_fixed_audit.json
 .venv/bin/python scripts/belief_fixed.py > runs/field/belief_fixed.json
 ```
+
+### Scoring (written after the run) • 47, 2bb8470
+
+**Stop.** F1, F3, F4 and F5 hold. F2 fails. With four total slots, choosing the last by expected stars captures 31 ratings versus 30 by graph and 32 by platform score. The 561 replacements gained two ratings and displaced one. After omitting a single person or month, the smallest increment over graph was zero. Gains over platform reached −2 on a deletion. Only three decisions had unequal last-slot outcomes against graph. All 1,971 decisions remain in each row.
+
+| K | Slots | More films than slots | Graph | Augmented last | Own stars last | Platform last | Uniform expected hits | Changed | Gained / displaced |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|1,971|1,971|15|15|17|15|8.306|963|7 / 5|
+|2|3,942|1,541|26|24|24|22|21.175|813|2 / 4|
+|4|6,756|1,058|30|29|31|32|30.112|561|2 / 1|
+|8|9,953|433|36|35|38|37|35.642|280|4 / 2|
+
+All four deterministic rules have identical counts for total hits and person-months with at least one hit within each rule. Expected covered counts for uniform choices are 8.306, 21.132, 30.031 and 35.497. Direct forecasts at K=1 gain two compared with registration 42's lexical ties when ties instead favor the graph. Both additional hits above graph are in August. The table below shows every monthly contrast between own stars and graph on this development replay.
+
+| K | Aug | Sep | Oct | Nov | Dec | Jan | Feb | Mar | Apr |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|1|2|0|0|0|0|0|0|0|0|
+|2|-1|1|-3|0|0|1|0|0|0|
+|4|0|0|-1|0|1|1|0|0|0|
+|8|0|0|0|0|1|1|0|1|-1|
+
+An independent implementation using standard-library CSV parsing reproduced all registered counts, including decisions and capacities. Uniform totals agreed within 10⁻⁹. The primary parser warned that pandas plans to remove its float_precision argument. The run completed and the independent parser agrees. Equally wide shortlists, the actually deployed choice and its opportunity ceiling answer different questions. This closes the proposed MovieLens shortlist tests.
+
+See the [decision memo](../docs/field-decision.md), [two-page brief](../docs/field-brief.pdf) and [prospective protocol](../docs/belief-pilot.md). The latter is a proposal with synthetic tests only.
