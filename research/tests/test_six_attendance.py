@@ -39,3 +39,11 @@ def test_threshold_is_a_fixed_score():
     out=binary(tab)
     assert sum(d["n"] for d in out.values())==121
     assert all(d["exact"]["score"]==.5 for d in out.values())
+
+
+def test_output_format():
+    import json
+    from scripts.six_attendance import as_json
+    assert json.loads(as_json(dict(count=np.int64(7),p=np.float32(.5)))) == dict(count=7,p=.5)
+    with pytest.raises(ValueError):
+        as_json(dict(bad=np.nan))

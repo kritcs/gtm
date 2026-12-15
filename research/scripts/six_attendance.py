@@ -157,7 +157,12 @@ def run(df):
     return out
 
 
+def as_json(result):
+    """58a. Preserve NumPy scalar counts in the aggregate report."""
+    return json.dumps(result,indent=2,allow_nan=False,default=np.generic.item)
+
+
 if __name__=="__main__":
     os.umask(0o077)
     result=run(read())
-    (OUT/"attendance.json").write_text(json.dumps(result,indent=2,allow_nan=False))
+    (OUT/"attendance.json").write_text(as_json(result))

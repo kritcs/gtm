@@ -65,3 +65,7 @@ No threshold count extrapolation to the daily-offer task. No claim of a founder'
 ```sh
 .venv/bin/python -m scripts.six_attendance
 ```
+
+### 58a · Implementation failure before reading scores
+
+The execution at `7ca8b25` reached report serialization and stopped with TypeError because a NumPy int64 is not a JSON scalar. The function had returned after fitting, but no score file or metric appeared. Keep every input, design, seed, prediction and gate. Convert NumPy scalar outputs to Python values only when encoding aggregate JSON and rerun. Check this with a synthetic integer and a nonfinite value, which must still fail.
