@@ -261,3 +261,26 @@ The first attempt hit an entirely post-cutoff Parquet batch. The range check tri
 H5 holds. Independent implementation agrees on the original and repaired overall hits 6,777 and 7,888, first hits 13 and 1,124 and all four MAP values to the required tolerance. H6 **fails**. The uniform historical-catalog reference has mean 7.2344 and SD 2.6894. Its two-SD upper threshold is 12.61, below 13. The low-ID behavior is consistent with a deterministic tie break, but not equivalent to sampling uniformly over historically observed items. This comparison does not establish the scoring path of an individual hit.
 
 S6 holds with a very small gain. Replacing 48,937 structurally unreachable Stack slots by the latest eligible posts outside the two-hop set increased total hits 269 to 271 and MAP@100 ×100 from 13.38235 to 13.39015. Repeat-comment hits remained 132 and repeat MAP 31.76672. Large H&M gains did not transfer in magnitude. Reproduce with scripts/sprint_audit.py.
+
+### Scoring (written after the run) • registration 12, T9
+
+**T9 fails.** The scratch model selected epoch 26 of 31. The pair-feature model selected epoch 2 of 7. On 21,621 Wiki validation events after excluding the 2,000 used for selection, overall MRR rose from .49277 to .81554, and repeat MRR from .53489 to .89319. Results for first links run the other way.
+
+| First links | n | Scratch | Counts | Scratch masked | Counts masked | D | M | D/2−M |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Excluding selection |1,975|.07386|.04312|.08034|.05187|.03073|.02848|−.01311|
+| All validation |2,168|.07632|.04403|.08285|.05330|.03229|.02955|−.01341|
+
+Removing previously linked alternatives from the very same scores closes 7.35% of the primary decline, far short of half. The feature counts are zero between genuinely new pairs on this bipartite graph. Different training trajectories, scoring weights and checkpoint selection can still alter their relative order. These are separate fits. This does not establish which mechanism caused the decline.
+
+Both arms used the [original code](https://github.com/jwei11/tg-jepa/tree/42a4b8ffc3f63e5ed58d530475c8df66c9864778), seed 17, T4 and py-tgb 2.3.0. The first setup stopped before training due to a missing extraction directory. The retry verified the Wiki archive hash and completed. Matching candidate digest 09f41bac9a0aa1a70f9069a79ba966c36594d47c7ab6fe06e5c57ad2ed84adb2. Selection masks, first-event labels and reconstructed reciprocal ranks checked. Test scoring skipped in both. One seed on reused validation, no fresh confirmation. Call sprint_neural.py scratch and counts with the same output folder and --source pointing to the pinned checkout on PYTHONPATH, then compare on that folder.
+
+## Registration 21 • matched training duration
+
+A follow-up suggested by T9's epoch mismatch on this same development split. No new seed or outcome set. Complete the two missing cells on Wiki, scratch at 2 and counts at 26. Use the exact fixed epoch even if the best checkpoint differs. Change epochs and patience only, retain the original validation calls, score the actual last state, and keep all T9 settings and checks. The best_epoch field still describes the best checkpoint on the selection subset. An additional fixed_epoch field identifies the state evaluated. Use the original T9 counts at 2 and scratch at 26. Check identical candidate, selection and first masks. Report any early trajectory drift between runs. This test can isolate a duration mismatch in the comparison, but cannot match all sources of optimization variance or prove causality.
+
+* T10. At matched epoch 2 the primary unmasked first-link gap (scratch minus counts) is smaller than half the T9 gap of .03073354.
+* T11. At matched epoch 26 the primary unmasked first-link gap remains positive but below half the T9 gap.
+* T12. Counts at 26 remain above scratch at 26 on repeat MRR and improve on counts at 2 on first-link MRR, both excluding selection.
+
+For each arm run scripts/sprint_neural.py into a fresh root with --fixed-epoch 2 for scratch and --fixed-epoch 26 for counts. Run scripts/discovery_epochs.py on the T9 and fresh roots. No extra epochs, threshold adjustments or test scoring.

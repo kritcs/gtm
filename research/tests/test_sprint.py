@@ -51,3 +51,18 @@ def test_tg_fixture(tmp_path):
     for arm in ['scratch','counts']:
         run(Path(src),tmp_path/arm,arm,fixture=True)
     compare(tmp_path)
+
+
+def test_tg_fixed(tmp_path):
+    import os
+    import json
+    from pathlib import Path
+    import pytest
+    from scripts.sprint_neural import run
+    src = os.environ.get('TG_SOURCE')
+    if not src:
+        pytest.skip('needs original TG source')
+    run(Path(src),tmp_path/'counts','counts',fixture=True,fixed_epoch=2)
+    log=json.loads((tmp_path/'counts'/'metrics.json').read_text())
+    assert log['epochs_run']==log['val']['fixed_epoch']==2
+    assert log['test']=={'skipped':True}
