@@ -22,7 +22,7 @@ def zero_probability(total, hits, n):
     return comb(total-hits,n) / comb(total,n)
 
 
-def build(date):
+def make_pool(date):
     db = context(date)
     r = roster(db)
     db.register('markets',r)
@@ -57,6 +57,11 @@ def build(date):
        c AS (SELECT j,u FROM specs JOIN ttop USING(typ) ANTI JOIN early USING(j,u)
           QUALIFY row_number() OVER(PARTITION BY j ORDER BY q DESC,last_d DESC,qty DESC,u)<=500)
        SELECT * FROM a UNION SELECT * FROM b UNION SELECT * FROM c""")
+    return db,r
+
+
+def build(date):
+    db,r = make_pool(date)
     x = db.execute("""SELECT j,u,qty,last_day,active_days,items,online,recent,
        coalesce(b.q,0) dep_qty,coalesce(b.last_d,-61) dep_recent,
        coalesce(c.q,0) type_qty,coalesce(c.last_d,-61) type_recent,coalesce(e.q,0) color_qty,
