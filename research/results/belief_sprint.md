@@ -17,3 +17,7 @@
 Run `.venv/bin/python scripts/belief_panel.py` after commit. See tests/test_belief_panel.py for synthetic checks. The accompanying graph feature library uses synthetic tests only in this step.
 
 Pre-run clarification. As Chen et al. flag invalid rating codes, only actual half-star ratings from 0.5 to 5 qualify as ratings for this and subsequent screens. Count excluded rows.
+
+### Scoring (written after the run) • 40 input stop at 8c30887
+
+The first run stopped before any counts or decisions. Contrary to the README's seconds description, the belief timestamp was a date string. A format-only check on the first two timestamps per file found calendar strings with second precision in beliefs and ratings, ten digits in recommendations. Amendment before retry. Parse those two files strictly as naive year-month-day hour-minute-second strings, expressed as seconds from 1970, then apply the registered Central clock adjustment to ratings. Preserve the original treatment of recommendations and all predictions.

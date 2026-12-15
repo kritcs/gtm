@@ -69,3 +69,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Field 37–39 | Chronological fallback, shared accounts and exact independent arithmetic on four reused panels. | Pending | See results/field_sprint.md |
 | 2026-12-15 | ChatGPT | Field 37–39 | Chronological and overlap stress tests. | 37 no source advances. 38 all eight hold. 1M fair tie +14 can become −10 removing one account’s hits. 39 stopped on shared keys before scores. | Separate files by source at input. Retry unchanged audit. |
 | 2026-12-15 | ChatGPT | Beliefs 40 | Expect five thousand eligible responses and at least five hundred matched pairs each way, Central time fixes anchoring. | Pending | Structure and timestamps only. |
+| 2026-12-15 | ChatGPT | 40 intake | Numeric timestamps assumed from README. | Parse stopped on calendar strings. | Correct format only and retry unchanged. |

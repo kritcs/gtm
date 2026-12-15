@@ -34,3 +34,8 @@ def test_alignment():
     r = pd.DataFrame(dict(u=['a','b'],i=['x','y'],t=t,r=[3,4]))
     assert anchors(b,r)['n']==1
     assert anchors(b,r)['aligned']==1
+
+
+def test_clock_strings():
+    from scripts.belief_panel import clock_seconds
+    assert clock_seconds(pd.Series(['1970-01-01 00:00:01'])).item()==1

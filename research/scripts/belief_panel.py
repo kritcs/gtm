@@ -43,6 +43,11 @@ def verify():
                 raise ValueError(f'different releases for {n}')
 
 
+def clock_seconds(column):
+    naive = pd.to_datetime(column, format='%Y-%m-%d %H:%M:%S', errors='raise')
+    return (naive-pd.Timestamp('1970-01-01')).dt.total_seconds()
+
+
 def read(name):
     verify()
     if name not in NAMES:
@@ -54,6 +59,8 @@ def read(name):
     df = df.rename(columns={'userId':'u','movieId':'i','tstamp':'t',
         'rating':'r','userPredictRating':'stars','userCertainty':'sure',
         'systemPredictRating':'system','predictedRating':'shown','isSeen':'seen','userElicitRating':'reported'})
+    if name in NAMES[:2]:
+        df['t'] = clock_seconds(df['t'])
     for c in set(df)-set(PAIR):
         df[c] = pd.to_numeric(df[c], errors='raise')
     if df[PAIR+['t']].isna().any().any() or not np.isfinite(df.t).all() or not df.t.between(0,2e9).all():
