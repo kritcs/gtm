@@ -29,13 +29,14 @@ def load(root, ds):
             data = pd.read_csv(f, skiprows=1,header=None,usecols=[0,1,2]).to_numpy().astype('int64')
         with z.open(next(x for x in z.namelist() if 'val_ns' in x)) as f:
             negs = ArraysOnly(f).load()
-    data[:,1] += data[:,0].max()+1
+    offset = int(data[:,0].max())+1  # official ID mapping only
+    data[:,1] += offset
     with np.load(root/ds/'A_scratch/seed5/groups_val.npz') as f:
         ids, times, new = (f[x] for x in ['event_idx','t','new'])
     assert np.array_equal(data[ids,2],times) and np.all(np.diff(ids)==1)
     data = data[:ids[-1]+1]
     assert np.all(np.diff(data[:,2])>=0) and data[ids[0]-1,2]<times[0]
-    return data,negs,ids[0],new
+    return data,negs,ids[0],new,offset
 
 
 def fit(rows):
@@ -56,9 +57,8 @@ def ranks(scores, use):
 
 
 def score(root, ds):
-    data, negs, boundary, new = load(root,ds)
-    mx = int(data[:,1].max())+1
-    off = int(data[:,0].max())+1
+    data, negs, boundary, new, off = load(root,ds)
+    mx = 1+max(int(data[:,1].max()),max(int(np.max(v)) for v in negs.values()))
     # Disjoint sides imply N(src) and N(dst) cannot intersect.
     assert np.min(data[:,1])>=off
     freq, last, first = np.zeros((3,mx),dtype='int64')
