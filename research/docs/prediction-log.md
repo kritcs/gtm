@@ -61,3 +61,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Audience 29 | N1 and N2 exchangeable allocation sensitivity, earlier totals known. | Pending | Development |
 | 2026-12-15 | ChatGPT | Audience 28–29 scored and 30 proposed | I1 and I3 failed, I2 held. N1–2 held on both sources. S1–3 test negative identifier parsing without changing any scores. | Pending | Development audit |
 | 2026-12-15 | ChatGPT | Audience 30 scored | S1–3 held. Accepting signed forecast IDs resolves all 83 selected flags with zero changes to probabilities. | No change to original conclusions. | Archive audit |
+| 2026-12-15 | ChatGPT | Field 31 | X1–4 cross-person transfer using finite-population expectations on two retail designs and MovieLens | Pending | Development |
+| 2026-12-15 | ChatGPT | Field 32–34 | C1–4 time-ordered equal-input questions, R1–3 two-window retail, M1–3 first recorded ratings. Frozen before scoring. | Pending | Development |
