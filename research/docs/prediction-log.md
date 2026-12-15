@@ -37,3 +37,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 9 exploration | P9 replay, P10 two-choice feedback bound below .1 and P11 oracle headroom >=.1 | P6–8 held. | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 10 exploration | T3 disjoint neighbors, T4 joint boost, T5 competition explains >half loss in learned count control | P9 P10 held, P11 failed | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 11 exploration | T6 frozen beats joint on all draws, T7 Wiki ambiguous, T8 UCI negative | T3 T4 held, T5 failed on UCI. | Exploration |
+| 2026-12-15 | ChatGPT | Sprint 12 exploration | T9 neural Wiki point contrast pending GPU approval | T6 T7 T8 held. Synthetic adapter test passed. | Unscored |

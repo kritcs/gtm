@@ -28,3 +28,26 @@ def test_dev_outcomes_exclude_prior_and_inactive():
     db.execute('CREATE TABLE active AS SELECT * FROM (VALUES (2),(4),(5)) v(u)')
     assert outcomes(db, pd.DataFrame({'j':[10]})).values.tolist() == [[10,4]]
     db.close()
+
+
+def test_repeat_mask_with_timestamps_ties_and_padding():
+    import numpy as np
+    from scripts.sprint_neural import first_times, masked_rows
+    times = first_times([1,1,1,1],[5,6,7,6],[2,3,4,5])
+    result = masked_rows([1],np.array([[7,5,6,8,9]]),[4],np.array([[2.,3.,2.,2.,np.nan]]),
+                         np.array([[True,True,True,False]]),times)
+    assert result==[(1/3,1/1.5,.5,1.5,1)]
+
+
+def test_tg_fixture(tmp_path):
+    """Optional integration check with the separately supplied TG-JEPA package."""
+    import os
+    from pathlib import Path
+    import pytest
+    from scripts.sprint_neural import run, compare
+    src = os.environ.get('TG_SOURCE')
+    if not src:
+        pytest.skip('requires TG_SOURCE and the CS224W package on PYTHONPATH')
+    for arm in ['scratch','counts']:
+        run(Path(src),tmp_path/arm,arm,fixture=True)
+    compare(tmp_path)

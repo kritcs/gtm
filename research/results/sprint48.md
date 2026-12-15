@@ -188,3 +188,37 @@ UCI D=.05248, M=.04662, D/2−M=−.02037. Wiki D=.01816, M=.00799, D/2−M=.001
 ## Registration 11 • robustness on reused validation data
 
 Re-run the unchanged T3–T5 learner, exposing per-event values. Vary training negative selection with seeds 20261215, 71, 102, 499, 2207. Exclude original TG validation checkpoint-selection rows, identical masks across count models, and report both original and restricted results. This restricted subset is already part of earlier full validation. T6 requires frozen+pair strictly above joint on both overall and first MRR for every draw on both datasets after exclusion. T7 predicts the Wiki interval for D/2−M includes zero. T8 predicts UCI upper endpoint below zero. For intervals average seed contributions first and resample 20 contiguous roughly equal event-count blocks with timestamps kept together, 5,000 samples, percentile 95%. Approximate time sensitivity only, neither independent markets nor a fresh confirmation.
+
+### Scoring (written after the run) • registration 11, fbcc4e0
+
+T6, T7, T8 hold. Full validation T3/T4 hold on every training draw. T5 fails jointly every time. Excluding original checkpoint selection events, frozen+pair minus joint remained positive for every seed on both metrics. Entries are seed means with approximate time-block intervals. Margin is D/2−M.
+
+| Dataset | Overall difference | First difference | First decline D | Majority margin |
+|---|---:|---:|---:|---:|
+| UCI | .02722 [.02423,.03018] | .01753 [.01467,.02071] | .05249 [.04327,.06313] | −.02034 [−.02598,−.01550] |
+| Wiki | .00726 [.00574,.00894] | .00772 [.00426,.01122] | .01722 [.01230,.02253] | .00097 [−.00272,.00436] |
+
+This result favors preserving the base ordering on new pairs in the cheap model. It does not identify effects in TG-JEPA. T5 on Wiki has insufficient precision for the stronger majority statement. A third possibility is altered calibration from negative sampling. A new design should separate it from joint parameter updates.
+
+## Registration 12 • optional neural comparison, unscored
+
+T9, conditional on authorized GPU compute. External TG-JEPA checkout 42a4b8ffc3f63e5ed58d530475c8df66c9864778. Wiki v2 scratch vs scratch with counts, common seed 17, original default training, full validation with original checkpoint-selection subset excluded as primary. Report all validation secondarily. D and M defined as in T5. Require D>0 and D/2−M>0 for the point prediction. This is a single-seed diagnostic on reused validation. Test scoring disabled. The external standard loader may materialize official negatives for both splits. Capture the paired full and masked ranks from identical forward passes, verify candidate order, tie counts, masks, full MRR and group labels. Abort on disagreement. A missing arm or interrupted training means unscored. Keep intermediates local to authorized environments. A synthetic CPU test of both adapters passed before real runs. No Colab launch or units authorized by this registration.
+
+## Reproduction notes
+
+Run with OMP_NUM_THREADS=2 and OPENBLAS_NUM_THREADS=2 from research. Use the supplied data under ignored data/relbench and the original prediction CSVs in runs/idgnn_hm and runs/idgnn_ext. Stack postHistory is the [RelBench v1 file](https://huggingface.co/datasets/stanford-star/relbench-v1/tree/main/rel-stack/db) under data/sprint (verified SHA256 ceb2680328d30b2e5ce57572dcc659446556450481fadab4e6384a35979ec8ec). The H&M and Stack CSV hashes are 4712a48594ae98c40813bea56edb3e76093f1c4a7b881786545e6412e4a24c62 and c06acaf38e886308e9f3388ecbf6ca54a3612f8091fd06a242ec449970b686e7. Rust source is the [pinned index snapshot](https://github.com/rust-lang/crates.io-index/tree/81e0afe5c6c301bc3e04a7e91923e632bb06dd7b). [TGB archive links](https://github.com/shenyangHuang/TGB/blob/main/tgb/utils/info.py) correspond to tgbl-uci.zip and tgbl-wiki-v2.zip in data/sprint. Only validation negatives are read by the local count checks. Hashes in sprint_counts.py. TG_RUN_ROOT below contains tgbl-uci and tgbl-wiki-v2 from the existing CS224W runs, including A_scratch and B_jepa_ft seeds 5 through 9. No external datasets or CS224W sources included here.
+
+```bash
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+mkdir -p runs/sprint
+for name in ranks paths counts stability; do
+  .venv/bin/python "scripts/sprint_$name.py" "$TG_RUN_ROOT" || exit 1
+done
+.venv/bin/python scripts/sprint_registry.py extract
+.venv/bin/python scripts/sprint_registry.py score
+for name in recheck annual hm repair products panel controls transfer feedback; do
+  .venv/bin/python "scripts/sprint_$name.py" || exit 1
+done
+```
+
+Synthetic-only adapter check with the external source tree available uses TG_SOURCE and PYTHONPATH set to that tree and pytest tests/test_sprint.py. The GPU script expects the same PYTHONPATH, a fresh output directory per arm, the arm name scratch or counts, a common output root and --source pointing to the external tree. After both arms finish, compare followed by the output root reads only the rank summaries.
