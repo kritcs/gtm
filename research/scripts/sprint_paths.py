@@ -69,6 +69,7 @@ def stack():
 
 class ArraysOnly(pickle.Unpickler):
     def find_class(self, module, name):
+        module = module.replace('numpy.core.', 'numpy._core.')
         if (module, name) in {('numpy','dtype'),('numpy._core.multiarray','scalar'),
                              ('numpy._core.numeric','_frombuffer')}:
             return super().find_class(module, name)
