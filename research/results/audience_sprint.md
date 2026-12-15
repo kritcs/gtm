@@ -288,3 +288,24 @@ Both N1 and N2 hold for each source. The learned retrieval comparison produced 3
 ## Registration 30 • forecast identifier spelling
 
 Post-audit diagnostic. Keep 28 as scored. Compare the identical replay with forecast IDs accepted as optional minus followed by ASCII digits, canonicalized with integer conversion. User IDs, raw spellings in the collision key, selected responses and all other checks remain unchanged. S1 predicts more than 48 jointly stable rows, S2 predicts no changed panel probabilities on 131, S3 predicts fewer than 1% unparsable forecast IDs in each of the four files. Score independently. No new exclusion-based performance tests. Run `.venv/bin/python scripts/forecast_signed.py`. A spelling change alone cannot certify identity.
+
+## Scoring (written after the run) • 30, 0f4a66a
+
+S1, S2 and S3 hold. Accepting negative forecast IDs raised the number of jointly stable matched rows from 48 to all 131, with zero changes to forecasts or donor matches. The count of forecast-ID values outside the signed format was 2/308,232, 2/435,624, 8/713,820 and 7/1,685,784 across the four files. The original I1 failure is documented above. The additional replay locates the selected flags in the unsigned spelling assumption. Other rows still have repeated identifiers under the audit key. This does not validate prompt versions, onset or participant identity. Strict future-window coverage remains zero. No outcomes were rescored to change a decision.
+
+## Review and handoff
+
+See the [first decision memo](../docs/audience-checkpoint.md) for the main result, costs and remaining tests and the [prior-art challenge](../docs/audience-related-work.md) for six adjacent lines of work. The 12 assignments covered type preference, archived forecasting, grouping, independent exact calculations, illustration cards, a timing review, partner feasibility, automatic selectors, precision simulation, chronology replay, prior work and adversarial review. Each implementation was reviewed and registered by the lead before decisive scoring.
+
+**Run details.** From research use OMP_NUM_THREADS=2, OPENBLAS_NUM_THREADS=1 and VECLIB_MAXIMUM_THREADS=1. The new scripts consume the ignored D16/17 files described in [discovery_sprint.md](discovery_sprint.md). Create runs/next before redirecting outputs. All inputs and per-launch outputs stay outside git. Reproduce registration 23's additional calculations with the mapping below. The auto column in audience.csv counts hits. Only auto_switch carries the binary action.
+
+```python
+import pandas as pd
+from scripts.bundle_ceiling import screen
+x = pd.read_csv("runs/next/audience.csv")
+rows = x[["date", "product", "lost", "entering", "auto_switch"]].rename(
+    columns={"lost": "old", "entering": "offer", "auto_switch": "auto"})
+print(screen(rows.assign(source="preference")))
+```
+
+For registration 24 the score command writes the audit as well. Redirections for the two replays should use separate files so that the original remains available. Pandas warned about set_index verify_integrity in registered validation. All comparisons completed. Maximum observed retail scoring process RSS was about 1.88 GB locally.

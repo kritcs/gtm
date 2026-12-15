@@ -60,3 +60,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Audience 26–27 scored and 28 registered | B1 and B3 held, B2 failed twice. P1–3 held. I1–3 test reconstruction, family and year sensitivity. | Pending integrity check | Development |
 | 2026-12-15 | ChatGPT | Audience 29 | N1 and N2 exchangeable allocation sensitivity, earlier totals known. | Pending | Development |
 | 2026-12-15 | ChatGPT | Audience 28–29 scored and 30 proposed | I1 and I3 failed, I2 held. N1–2 held on both sources. S1–3 test negative identifier parsing without changing any scores. | Pending | Development audit |
+| 2026-12-15 | ChatGPT | Audience 30 scored | S1–3 held. Accepting signed forecast IDs resolves all 83 selected flags with zero changes to probabilities. | No change to original conclusions. | Archive audit |
