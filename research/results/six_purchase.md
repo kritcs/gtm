@@ -102,3 +102,41 @@ Show descriptive absolute-pessimism and bit controls even on failure. The indepe
 .venv/bin/python scripts/six_update_check.py runs/six/revision_dev.csv >runs/six/revision_dev_check.json
 .venv/bin/python -m scripts.six_compare_update revision_dev
 ```
+
+## 52 · Scoring (written after the run)
+
+Registered in `0540adc`. The rows below use equal weights over 84 wave-category decisions. The two comparison lists always have the same size. A known contribution is not a complete-case rate.
+
+| Revision vs B | Slots changed | Known net per 100 | Worst to best net per 100 | Fifth percentile of lower bound |
+|---|---:|---:|---:|---:|
+| Individual | 16.68% | +4.28 | +1.57 to +7.01 | +.87 |
+| Simple | 15.38% | +4.17 | +1.49 to +6.92 | +.65 |
+| Same number as Individual, chosen by F | 16.68% | +4.05 | +1.32 to +7.01 | +.56 |
+| Full replacement under F | 67.16% | +9.26 | −2.76 to +21.71 | −5.39 |
+| Rank everyone by L | 68.52% | +8.84 | −3.37 to +21.42 | −6.17 |
+| Simple using exchanged input | 15.95% | −.44 | −3.47 to +2.51 | −4.11 |
+| Simple using the bit | 7.39% | +1.97 | +.70 to +3.18 | −.10 |
+
+**U1 holds in development.** Individual and Simple made 413 and 386 changes. They left the whole list untouched in 7 and 18 of 84 cells. Even the least favorable single-wave deletions had lower endpoints of +1.36 and +1.28 per 100. Relative to H the ranges are [+1.70,+9.86] and [+1.84,+9.89]. Both methods sacrifice known net hits to reduce exposure to missing outcomes.
+
+**U2 holds.** Individual vs Simple spans −1.29 to +1.46 and vs the equal-count rule spans −.85 to +1.10 per 100. Individual vs F spans −14.71 to +4.33 and vs ranking by L spans −14.44 to +4.97. Individual response predictions have Brier .14796 vs .14782 with a single historical rate. A smaller amount of change explains much of what we can certify. We have no basis to prefer predicting each person's return.
+
+**U3 holds.** When the incumbent already ranks by raw probabilities the two updates change just one and two selections in total. Their ranges are [−.031,0] and [−.065,0] per 100. There is no evidence to replace Raw. **U4 holds narrowly.** Simple vs the same algorithm with the matched answer gives [+.29,+9.07] per 100, fifth percentile −.82, worst single-wave deletion −.04. This is sensitive to the time sample. Simple vs the bit is [−.06,+4.59]. **U5 holds.** Six empty-cell counts match, all 30 metrics within 8.89 × 10⁻¹⁶. Runtime 9.45 s, peak about 280 MB. pandas warns that the explicit CSV round-trip precision parameter is deprecated. We retained it for consistent numeric input and checked the export independently.
+
+**Interpretation.** This demonstrates how a robust gain *relative to B* can coexist with unresolved value for a larger change. It does not prove the conservative rule realizes more actual hits than F. Development results generated this idea. A richer incumbent and an unopened period are the next hurdles.
+
+## Registration 53 · Stronger household controls
+
+**Development only.** Freeze 51–52 again on identical rows and outcomes but expand all learned models' history. Use earlier entry data and preceding questions from the same interview. No future demographic fill. Headers were checked without opening respondent values for the added controls. [Core questionnaire pp. 27–35](https://www.newyorkfed.org/medialibrary/interactives/sce/sce/downloads/data/frbny-sce-survey-core-module-public-questionnaire.pdf#page=27) · [spending questionnaire p. 1](https://www.newyorkfed.org/medialibrary/media/research/microeconomics/interactive/downloads/sce_household-spending-questionnaire.pdf#page=1).
+
+Use the earliest strictly earlier core response only. Add Q32 integer age 18–100 grouped in decades, Q36 education flags for 1–2, 3–4, 5–8 or 9, Q43 housing flags 1, 2 or 3, Q47 income band 1–11, count of all strictly earlier core months, plus origin spending change QSP1 sign (1 positive, 2 negative) times log(1+QSP2) for finite nonnegative magnitudes. Unknown, absent or out-of-range values become zero with explicit missing flags by block. Do not use a supplement completion day inferred from a core day. Keep all interviews and features private.
+
+W1 holds only if all prior-core links succeed and each of four demographic blocks and combined growth is valid for at least 70% of the combined training and evaluation rosters. Stop on failure, repeated keys, bad pins or different row order. W2 holds if expanded B has lower mean observed Brier than original B. W3 holds if F beats expanded B on observed Brier with a positive fifth percentile. W4 holds if Simple's mean lower endpoint vs expanded B and its block fifth percentile are positive with at least 5% change. Fail W4 if mean upper is nonpositive or change below 5%, else unresolved. W5 holds if Simple vs Raw has nonpositive mean lower endpoint. W6 requires both replay checks from 51 and 52. Other predictions fail if not met. Report controls including swap, one bit and Individual as diagnostics, using the same mean and missingness bounds as before. Stronger inputs are not guaranteed to improve a fixed algorithm.
+
+```sh
+PYTHONPATH=runs/six/lib .venv/bin/python -m scripts.six_wide
+.venv/bin/python scripts/six_policy_replay.py runs/six/wide_dev.csv >runs/six/wide_check_dev.json
+.venv/bin/python -m scripts.six_compare wide_dev wide_check_dev
+.venv/bin/python scripts/six_update_check.py runs/six/wide_revision_dev.csv >runs/six/wide_revision_dev_check.json
+.venv/bin/python -m scripts.six_compare_update wide_revision_dev
+```

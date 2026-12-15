@@ -103,8 +103,12 @@ def select(u, score):
 def history(f):
     w = f.wave.to_numpy()
     b = f[[f"b{k}" for k in range(9)]].to_numpy()
-    return np.c_[b, b[:, :6].sum(axis=1), f.age.to_numpy(),
+    x = np.c_[b, b[:, :6].sum(axis=1), f.age.to_numpy(),
                  w % 100 == 4, w % 100 == 8, (w // 100 - 2016) * 12 + w % 100]
+    # 53 only. Keep the original 51 design unchanged in the absence of additions.
+    if "extra0" in f:
+        return np.c_[x, f[[f"extra{i}" for i in range(16)]].to_numpy()]
+    return x
 
 
 def context(f, c):
@@ -201,8 +205,10 @@ def summarize(cells, diag):
     return out
 
 
-def run(rows, start, end, prefix):
+def run(rows, start, end, prefix, augment=None):
     df, flow = roster(rows, end)
+    if augment is not None:
+        df = augment(df)
     test = sorted(w for w in flow if w >= start)
     if test != [plus(start, 4*i) for i in range((month(end)-month(start))//4)]:
         raise ValueError("calendar")

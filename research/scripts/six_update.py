@@ -102,9 +102,11 @@ def summarize(cells):
     return summary
 
 
-def run(rows, end, prefix, dest):
+def run(rows, end, prefix, dest, augment=None):
     """Align saved forecasts, including every non-returner. Use earlier outcomes only."""
     panel, _ = roster(rows, end)
+    if augment is not None:
+        panel = augment(panel)
     prev = pd.read_csv(OUT / f"{prefix}.csv", float_precision="round_trip")
     cells, audit = [], []
     for (w, c), part in prev.groupby(["wave","cat"]):
