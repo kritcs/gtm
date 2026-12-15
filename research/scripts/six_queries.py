@@ -42,7 +42,7 @@ def queries(u, b, d, method, seeds=100, k=20, probability=None):
         raise ValueError("expected aligned finite logit vectors")
     if seeds < 1 or not 0 <= k <= len(u):
         raise ValueError("need positive seed count and enough people for the budget")
-    if method not in ("uniform", "uncertainty", "gap", "high"):
+    if method not in ("uniform", "uncertainty", "gap", "high", "js"):
         raise ValueError("unknown query method")
 
     pos = u.argsort()
@@ -70,6 +70,13 @@ def queries(u, b, d, method, seeds=100, k=20, probability=None):
         x = np.column_stack((np.ones(n), b, d))
         v = p * (1 - p)
         inv = np.tile(np.eye(3), (seeds, 1, 1))
+    elif method == "js":
+        from scipy.special import xlogy
+        q = expit(b)
+        def entropy(x):
+            return -xlogy(x,x)-xlogy(1-x,1-x)
+        gains = entropy(.5*(p+q)) - .5*(entropy(p)+entropy(q))
+        score = np.broadcast_to(gains, rank.shape)
     else:
         score = np.broadcast_to(abs(d) if method == "gap" else p, rank.shape)
 

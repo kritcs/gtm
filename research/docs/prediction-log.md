@@ -93,3 +93,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | Six hours 54 | Direct question, zero target supervision, tiny-label adaptation and active support design. | Pending | [Protocol](../results/six_transfer.md), no reserved outcomes. |
 | 2026-12-16 KST | ChatGPT | Six hours 54 | T1–3 and T7 hold. Local scores missed the stated cap and exact ties can drift. | Initial T4, T6 hold and T5 fails, subject to correction. | [Original results](../results/six_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 54a | Repeat with literal probability cap and stored ties. | Pending | Preserve all original gates. |
+| 2026-12-16 KST | ChatGPT | 54a scored | A1–3 hold. T5 still fails. | Weight falls under exchange but does not beat static probabilities. | [Correction](../results/six_transfer.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 55 | Compare fixed predictor mixture against hindsight, switched weights and free refitting. | Pending | Equal stress conditions, reused development data only. |

@@ -78,3 +78,55 @@ A1 expect identical zero-label cells, A2 unchanged decisions on T4–6 and A3 fr
 ```sh
 .venv/bin/python -m scripts.six_transfer_amend
 ```
+
+## 54a · Scoring (written after the corrected run)
+
+Commit `f57008b`. **A1–3 hold.** Every zero-label cell is identical. T1–3 and T7 still hold, T4 and T6 hold, T5 fails. The correction did not resolve the poor performance of the local refit. The run took 23.68 s and peaked at approximately 291 MB. No convergence stop.
+
+| Uniform labels | No purchases | Correct mean w | Exchanged mean w | Free vs static observed Brier gain, correct | Same gain, exchanged |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 53.63% | .995 | .889 | −.011768 | −.009803 |
+| 10 | 29.94% | .983 | .782 | −.008693 | −.004987 |
+| 20 | 10.17% | .963 | .634 | −.005949 | −.000788 |
+
+Each budget uses 8,400 correlated support draws with the same uniform labels in both assignments. Exactly one all-positive five-draw and none at larger budgets. At 5, 10 and 20 labels, exchanged mean w among all-negative supports was .968, .954 and .942, and among mixed supports .797, .709 and .599. Correct mean w was .983, .975 and .967 among all-negative supports, 1.009, .987 and .963 among mixed. The free baseline slope was negative on at most .18% of draws in either assignment at any budget. Negative weights on d occurred on .63%, 1.12% and 1.89% for correct and 1.36%, 3.95% and 8.80% for exchanged. A falling coefficient is insufficient evidence of a useful update.
+
+| Free vs comparator, equal positive budgets | Correct Brier gain | Correct hits range per 100 | Exchanged Brier gain | Exchanged hits range per 100 |
+|---|---:|---:|---:|---:|
+| Fixed w=1 | −.001289 | −1.63 to +.75 | +.002075 | −1.48 to +2.84 |
+| Fixed w=0 | +.003737 | −3.82 to +23.90 | −.004178 | −12.73 to +10.46 |
+| Common recalibration | −.002709 | −2.18 to +2.19 | +.000290 | −2.18 to +3.86 |
+| Static transferred forecast | −.008803 | −2.22 to +2.16 | −.005193 | −2.13 to +3.88 |
+| Correctly assigned Raw | +.013188 | −3.58 to +2.10 | +.005273 | −25.95 to +2.11 |
+
+Information sampling vs uniform, Gap and High has correct observed Brier gains of −.000574, −.001057 and −.001952. Its lower endpoints per 100 are −3.29, −1.74 and −2.33. Under exchange the gains are +.002437, −.000847 and −.001038 with lower endpoints −4.32, −2.94 and −4.40. The design is determined before answers and does not adapt to their values. The shared exploration schedule and repeated people matter for uncertainty. No active sampling claim.
+
+## Registration 55 · Freeze both predictors and learn which to use
+
+**Follow-up driven by 54.** Use the very same 14 dates, six categories, eligibility, source masks, responder support, four-way role split, 100 nested draws and corrected F and B models. No access to later outcomes. Change the learning task. Each support sample now supplies one scalar weight for two frozen probability forecasts. Give equal weight to two paired conditions, correctly assigned inputs and deliberately exchanged inputs. The algorithm never sees the condition label. A 50/50 stress test says nothing about the prevalence of unreliable advisers.
+
+**Two models.** A prior of one half on F and one half on B gives weight w = sigmoid(log L(F)−log L(B)), then predict B+w(F−B). Primary likelihood is a product of independent Bernoulli probabilities for the observed support labels. The alternative conditions on the number m of positive labels. For each model with logits z, subtract the log of the sum of exp(sum of logits) over every m-subset from the sum of logits at the observed positives. The code uses a log-space recurrence. Any common shift in log odds cancels. All-positive or all-negative support returns w=.5. This removes an intercept from the evidence calculation only. Both models can be misspecified and dependent survey responses can undermine the likelihood interpretation.
+
+**Sampling.** Primary sampling prioritizes the Bernoulli Jensen–Shannon divergence H((F+B)/2)−(H(F)+H(B))/2, with H binary entropy in nats. This is the expected one-observation information about an equally likely model index under the two-model assumption. The score remains fixed. Use the same 25% exploration, hash order, Gap, High and uniform controls as 54. Freeze an entire order before looking at any labels, including for count-conditioned likelihood. Fit every model at 5, 10 and 20 labels. Compare the same queried labels to the corrected free logistic fit.
+
+**What the controls distinguish.** Let M=mean((Y−B)(F−B)) and D=mean((F−B)²) on observed test outcomes in one condition. Squared loss of the mixture is R(B)−2wM+w²D. Average M and D equally over conditions, categories and dates. The best single hindsight weight is their ratio clipped to [0,1], or zero if D=0. This benchmark has privileged test labels and is never deployed. Re-optimize it within every resampled block sequence. Also compare swapping the two fitted weights across paired conditions and sharing their mean in both. These controls preserve the task-specific average weight. A win over the shared mean requires useful assignment despite additional variation. Neither paired control can be run in a single real-world deployment.
+
+**Scoring.** Primary method is unconditioned likelihood and divergence sampling. Use the 54 rules for pairing and weighting, with equal weight to both conditions. Report each condition, average each positive budget separately then equally, and bound the changes in the selected list relative to the fixed half blend. Averaging separately attained bounds across conditions and budgets is conservative because the underlying reports coincide. The block fifth percentiles are stability summaries on reused development data. Keep every combination in the private audit.
+
+| Prediction | Hold rule |
+|---|---|
+| J1 Local evidence improves over all fixed weights | Mean observed Brier gain vs hindsight optimum and block fifth percentile both positive. |
+| J2 Assignment matters | Same two criteria vs each of swapping fitted weights and sharing their mean. |
+| J3 Ranking remains uncertain | Mean lower endpoint vs half blend nonpositive. |
+| J4 Divergence sampling beats uniform at the same uniform prior | Positive mean and fifth percentile Brier gains. Also report Gap and High. |
+| J5 Conditioning protects against shifts | Count-conditioned vs primary Brier gain strictly positive in the mean. |
+| J6 One weight beats free refitting | Positive mean and fifth percentile observed Brier gains over free on the same support. |
+| J7 Arithmetic | Max error of direct Brier vs the quadratic identity ≤1e−10 in all cells. Stop on failure. |
+
+All other cases fail their respective prediction. Do not claim robust improvement in decisions without a positive lower endpoint in each condition and persistence in the reserved time check. Record any harm to either condition relative to always using B or F.
+
+**Precedents.** [Hoeting et al., equations 1–3](https://www.stat.colostate.edu/~jah/papers/statsci.pdf#page=2) give Bayesian model averaging. [Reid and Tibshirani, equation 1.2](https://arxiv.org/pdf/1405.3344#page=2) derive conditional logistic likelihood. [Houlsby et al., equation 2](https://arxiv.org/pdf/1112.5745#page=3) give information-based acquisition. [EXNEX, abstract](https://doi.org/10.1002/pst.1730) mixes exchangeable and nonexchangeable components. Here even B borrows source data. The ingredients have clear predecessors. The test targets reliance with limited labels.
+
+```sh
+.venv/bin/python -m scripts.six_mix
+```
