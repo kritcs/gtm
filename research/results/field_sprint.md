@@ -376,3 +376,16 @@ O1 and O2 hold for each source. The six files reconciled with exactly twenty dis
 ### 39 • Input stop and amendment before any independent scores
 
 The first invocation stopped on “duplicate launch” before emitting any independent scores. The evaluator expects one source per input. Retail stores two designs in one file and intentionally shares product-date keys. Registration 39 defines the key as the triple including source. The CLI now partitions by source before calling the unchanged single-source evaluator. A regression test admits the two designs and still rejects true duplicates. Retry on the same files with the same predictions, tolerances and denominators. The [report CLI](../scripts/field_report.py) also accepts multiple sources for external users.
+
+### Scoring (written after the run) • 39 retry after 8c30887
+
+All four sources agree, all dates have peers, no singletons in the date-only exchange. The independent rational calculation matched all 75 comparisons in [the reconciliation script](../scripts/field_reconcile.py) to within 1.4 × 10⁻¹⁷ per decision. This includes 14 checks each on tower, nearby and 1M and 33 on 100K across both designs. The input correction left every per-source calculation unchanged. This tests the arithmetic conditional on the panels. Unknown exposures, overlapping people and measurement timing remain limitations.
+
+From research/ save the standard outputs of field_split.py, field_replication.py and field_fallback.py in runs/field/split.out, runs/field/replication.out and runs/field/fallback.json respectively. Then run the following.
+
+```sh
+.venv/bin/python scripts/field_independent.py > runs/field/independent.jsonl
+.venv/bin/python scripts/field_reconcile.py
+.venv/bin/python scripts/field_report.py --example > runs/field/example.csv
+.venv/bin/python scripts/field_report.py runs/field/example.csv
+```
