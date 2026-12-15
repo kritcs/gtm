@@ -228,3 +228,20 @@ Synthetic-only adapter check with the external source tree available uses TG_SOU
 P12 predicts 500 additional candidate slots selected by similarity to the target product's early customers recover more previously missed buyers than using its matched partner's early customers. P13 predicts this rule still loses to 500 more department-ranked candidates. P14 predicts the union of the original and both correct-history expansions recovers <10% of all positives. Require point thresholds pooled and report period-specific results. These are retrieval counts before any reranking, never utility in the first 100. P4 matching retained with the same weak-opponent caveat. Also report a generic activity extension and product-pair-only bootstrap diagnostics. No article text or private facts.
 
 Use P6's original pool factored out without changing its query. Check exact per-product candidate-hit and label counts against the recorded transfer run. Exclude this pool and prior buyers in each arm. For each product sum unit-normalized TF-IDF vectors of distinct product codes each buyer purchased strictly before their first target purchase within the 60-day history. Omit same-day purchases. Rank eligible accounts by dot product of their normalized 60-day vector with that sum. Each code has weight 1 + log((1 + active accounts)/(1 + distinct buyers)). Use ascending account ID to break ties. Fill unused slots by activity for all arms. Keep empty profiles. Checks whether actual early-buyer histories add signal under identical extra capacity.
+
+### Scoring (written after the run) • registration 13, 24fbef1
+
+P12, P13 and P14 hold. Reproduced exact per-product label and candidate-hit counts. Each arm adds 500 distinct slots per target to the same original retrieval pool, independently. Numbers are additional positives retrieved. They are not top-100 hits.
+
+| Period | Correct early buyers | Swapped buyers | Activity | More department | Original plus correct and department |
+|---|---:|---:|---:|---:|---:|
+| February |34|7|88|116|525|
+| March |69|25|167|156|831|
+| May |36|12|86|132|562|
+| All |139|44|341|404|1918|
+
+Early-buyer retrieval minus swapped was +.1305 buyers per product (pair bootstrap .0714 to .1978). Minus activity was −.2775 (−.3723 to −.1841), minus department −.3640 (−.4505 to −.2802). Only one empty target profile. For 725 of 728 products there were enough positive similarities to fill all 500 without fallback. Correct/dept expansions overlap by 4.24 entries per list on average. Their combined union with the original reaches 1,918/36,865 = 5.20%. The swap detects target specificity but not superiority to available alternatives. Run scripts/sprint_retrieve.py after sprint_transfer.py. Peak measured memory across sprint commands was about 1.63 GB for the trained transfer run.
+
+## Decision checkpoint
+
+See [the short report](sprint48_decisions.md) for the implications. No fresh confirmation or experiment on real expert judgments has been conducted. The pending neural comparison requires explicit compute approval.
