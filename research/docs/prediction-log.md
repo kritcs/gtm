@@ -99,3 +99,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 55b | Decompose movement and resampling cost, one prespecified half step. | Pending | Final development variant. |
 | 2026-12-16 KST | ChatGPT | 55b scored | Average movement already excessive. | H1, H4, H5 hold. H2 and H3 fail. | [Decomposition](../results/six_transfer.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 56 | Single confirmation gate for selective revision vs two controls. | Pending | [Reserved 2024 outcomes](../results/six_confirm.md). |
+| 2026-12-16 KST | ChatGPT | 56 scored | Reserved 2024 period. | C1 and C4 unresolved. C2, C3, C5 and C8 hold. C6 and C7 fail in favorable directions. | [Time check and attribution](../results/six_confirm.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 57 | Independent attendance feasibility, no associations. | Pending | [Source, timing and checks](../results/six_attendance.md). |

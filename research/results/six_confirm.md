@@ -30,3 +30,39 @@ The secondary predictions fail if not met unless marked unresolved above. Use fi
 ```sh
 PYTHONPATH=runs/six/lib .venv/bin/python -m scripts.six_confirm
 ```
+
+## 56 · Scoring (written after the run)
+
+Frozen in `009f640`. **C1 unresolved.** All 18 cells ran. The richer lists cover 4,838 eligible person-category pairs from 999 entrants. There are 3,944 observed outcomes including 451 positives and 476 allocated slots. Changing the shortlist promoted 22 known positives and displaced 17. Seventeen promoted outcomes and nine displaced outcomes are unknown. Counting raw slots without equal weighting, the difference could be as low as −4 or as high as +22 hits. The primary averages below weight cells equally, so they differ slightly from dividing totals by 476.
+
+| Individual compared with | Changed | Known net per 100 | Missing-report range per 100 | Worst deletion lower | Empty comparisons |
+|---|---:|---:|---:|---:|---:|
+| Rich B | 16.02% | +1.06 | −.88 to +4.59 | −1.10 | 1 |
+| Matched exchange revision | 21.30% | +2.02 | −.94 to +6.41 | −1.41 | 1 |
+| Simple | 8.89% | −.78 | −2.73 to +2.90 | −2.77 | 2 |
+| Equal-count F revision | 7.63% | −1.27 | −3.02 to +1.99 | −3.18 | 2 |
+| Raw | 60.31% | −2.78 | −17.89 to +10.80 | −18.58 | 0 |
+| Full F | 44.77% | −3.70 | −14.83 to +7.35 | −15.64 | 0 |
+
+| Reference | Dec 2023 range | Apr 2024 range | Aug 2024 range | Empty cells by date |
+|---|---:|---:|---:|---|
+| Rich B | −1.45 to +1.87 | −.75 to +6.03 | −.45 to +5.89 | 1, 0, 0 |
+| Exchange revision | −.51 to +4.82 | −2.32 to +5.45 | 0 to +8.96 | 1, 0, 0 |
+| Simple | −2.65 to +1.26 | −2.69 to +5.46 | −2.84 to +1.99 | 1, 0, 1 |
+| Equal-count F | −2.70 to +.62 | −2.69 to +4.79 | −3.66 to +.56 | 1, 0, 1 |
+| Raw | −18.54 to +15.13 | −16.50 to +8.15 | −18.63 to +9.12 | 0, 0, 0 |
+| Full F | −14.13 to +8.45 | −17.15 to +6.26 | −13.22 to +8.30 | 0, 0, 0 |
+
+Relative to the exchange revision, the totals are 27 promoted and 18 displaced known positives with 21 and 14 unknowns respectively. **C2 holds** as a prediction of insufficient evidence. The primary outcome gives no reason to prefer the response-aware revision. **C3 holds.** Observed Brier for H, B, F, Raw, exchange and Bit is .097819, .097035, .093677, .114242, .100470 and .094633. F's .003358 improvement over B survives every date deletion (minimum .002668). It improves .006792 over exchange. But F−B yield spans −8.23 to +19.43 per 100, and F−Raw spans −5.37 to +5.76. Shelf these list policies pending independent outcomes.
+
+### Secondary transfer and trust
+
+**C4 unresolved.** The separate zero-label test has 1,215 eligible person-category pairs, 1,011 observed reports, 100 positives, 113 slots and 31–67 support people per cell. F gains .007258, .012902, .016814 and .000211 in observed Brier over B, Exchange, Raw and Only respectively. Per 100 slots those bounds are [−14.44,+23.34], [−1.72,+22.68], [−1.11,+1.11] and [−2.22,+1.11]. Simple vs B changes 17.25%, with interval [+.88,+7.24] but a worst deletion lower of −.91. The registered stability requirement matters. Simple vs its exchanged counterpart spans −.74 to +11.65.
+
+**C5 holds.** Free refitting loses .008651 and .006223 observed Brier vs the corresponding frozen score for correct and exchanged inputs. The respective yield intervals are [−1.39,+1.70] and [−1.23,+3.91]. This replicates a specific harm from refitting multiple coefficients with 5–20 outcomes.
+
+**C6 fails in an encouraging direction.** The likelihood mixture beats shared and swapped weights by .000587 and .001690, and this time also beats the best constant (.55389) by .000598 in observed Brier. Overall mixture risk .088476 vs .089075. Its weights average .658 and .492 on correct and exchanged inputs. Gain over the free refit .007016. Under correct assignment always F still wins by .000408, and under exchange always B wins by .001060. Its separate mean ranges against an equal blend are [−.87,+1.39] and [+.75,+2.74] per 100. A modest win in a 50/50 artificial stress test does not describe any real mixture of advisers. The advantage over every constant was absent in development.
+
+**C7 fails, also in a favorable direction on the pooled test.** The half step beats the fixed half blend by .000443 in Brier and has a pooled sharp gain of +.15 to +1.21 per 100 slots. Separate ranges are [−.18,+1.21] with correct answers and [+.48,+1.21] after exchange. With correct answers it still loses .000917 Brier to using F. With exchanged answers it loses .000904 to B. There is no resolved decision advantage under both conditions. The two conditions reuse the same 113 slots. Do not extrapolate this to new advisers or companies.
+
+**C8 holds.** The 38 policy metrics, 30 update metrics and ten primary comparisons agree within 1.12 × 10⁻¹⁶, 4.45 × 10⁻¹⁶ and 2.78 × 10⁻¹⁷ respectively. Maximum local fit check 8.69 × 10⁻¹². Mixture and half-step arithmetic errors at most 3.34 × 10⁻¹⁶. Total runtime 119.60 s, peak about 326 MB. The explicit CSV parsing precision produced the same pandas deprecation warning. No model refits, extra holdout searches or rule changes after seeing these results.

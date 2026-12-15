@@ -55,3 +55,9 @@ Times in UTC on 15 December. Each hash covers one local frozen JSON snapshot and
 |Origin|Sealed|Eligible|Slots|Failed item reads|SHA-256|
 |---|---|---:|---:|---:|---|
 |17:27:00|17:22:41|22|5|0|bb00e45dbfd65e6c3658f142dbceb74d13ad6fc082db259be5048055b335fe92|
+
+### Freeze receipt 2 · before follow-up
+
+|Origin UTC|Sealed UTC|Eligible|Slots|Failed item reads|SHA-256|
+|---|---|---:|---:|---:|---|
+|17:57:00|17:52:47|30|6|0|bff012edc508418555983c7ea5a3f181216bff3476a7548296e87ee4a76dbaab|
