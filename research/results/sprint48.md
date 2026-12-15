@@ -103,3 +103,7 @@ R4 **fails**. 300 development products, 183 prefix families, 35,066 active proje
 Given both Rust failures, ask whether the product-side analogue in an existing dataset even has events. **P1** On H&M, 2020-06-01 exclusive historical cutoff, require >=200 development products, >=25% nonempty and >1.0 oracle mean hits at 100. **P2** Expect uniform random selection <.10 mean hit per 100. Use product_code (combines color variants), even SHA256 first byte of decimal code. First observed in prior 30 days, at least one purchase in prior seven days, 5–50 distinct pre-origin customers. Score next 28 days among customers active in preceding 60 days excluding any earlier purchase of that product. Keep all zero markets and do not require future activity. Only products present in history. Do not expose customer or product records to an external expert. No outcome-trained model until further registration.
 
 The product-level question differs from the original task. These are first observed buyers in a truncated retail history. Grouping assumes stable product metadata. No verified exposure, availability or causal acquisition. This is a testbed for history and control design only. Reused historical data are unsuitable as clean LLM evidence.
+
+### Implementation note before P1/P2 scoring
+
+The first execution at 10cc559 confirmed 268 historical days and 28 outcome dates but stopped at a DuckDB unfinished result before the outcomes join. Drain singleton queries with fetchall. Added a synthetic join test, no prediction change.

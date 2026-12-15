@@ -12,7 +12,7 @@ T = '2020-06-01'
 def context(t=T):
     con = duckdb.connect(config={'threads':2,'memory_limit':'600MB','temp_directory':'runs/sprint/tmp'})
     con.execute("CREATE VIEW styles AS SELECT article_id, product_code j, product_type_no typ, department_no dep, colour_group_code col FROM 'data/relbench/rel-hm/db/article.parquet'")
-    assert con.execute('SELECT count(*)=count(distinct article_id) AND count(*)=count(j) FROM styles').fetchone()[0]
+    assert con.execute('SELECT count(*)=count(distinct article_id) AND count(*)=count(j) FROM styles').fetchall()[0][0]
     con.execute(f"""CREATE VIEW tx AS SELECT t_dat::DATE - DATE '{t}' d,
         customer_id u, article_id i, price, sales_channel_id channel
         FROM 'data/relbench/rel-hm/db/transactions.parquet' WHERE t_dat < DATE '{t}'+28""")
@@ -46,9 +46,9 @@ def outcomes(con, frame):
 def run():
     con = context()
     frame = roster(con)
-    n = con.execute('SELECT count(*) FROM active').fetchone()[0]
-    print('observed history',con.execute('SELECT min(d),max(d),count(distinct d) FROM tx WHERE d<0').fetchone())
-    print('outcome dates',con.execute('SELECT count(distinct d) FROM tx WHERE d>=0').fetchone())
+    n = con.execute('SELECT count(*) FROM active').fetchall()[0][0]
+    print('observed history',con.execute('SELECT min(d),max(d),count(distinct d) FROM tx WHERE d<0').fetchall()[0])
+    print('outcome dates',con.execute('SELECT count(distinct d) FROM tx WHERE d>=0').fetchall()[0])
     if len(frame)==0:
         print('P1 fail no products')
         return
