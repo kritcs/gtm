@@ -94,3 +94,104 @@ After the lead commits registration and authorizes scoring, the proposed command
 ```sh
 OMP_NUM_THREADS=2 .venv/bin/python scripts/independent_bundle.py runs/sprint/d17/pairs.csv runs/next/audience.csv
 ```
+
+## Scoring (written after the run) • 22–25
+
+Registered in 121fcfe and c67427d. Synthetic checks passed. All numbers about ability to choose correctly below are assumptions or upper bounds. **No founder has made a choice.**
+
+### 22 • A single answer retains most of the opportunity
+
+Both alternatives pass all three predictions each. The first 80 recommendations are unchanged. The current final 20 produced 40 purchases across 728 launches. One decision chooses all 20 replacements together. For each alternative the stronger pooled fixed choice happened to be always replacing, which was unknown at launch. The two designs share incumbents and cannot be added together.
+
+| Measure | Learned retrieval | Ranks 101–120 |
+|---|---:|---:|
+| Replacement hits in the 20 slots |42|49|
+| Better / worse / tied launches |34 / 29 / 665|39 / 32 / 657|
+| Sum of improvements G / costs H |34 / 32|44 / 35|
+| Individual oracle over best fixed, 14,560 answers |38|40|
+| Group oracle over best fixed, 728 answers |32|35|
+| Possible hits sacrificed by grouping |6|5|
+| Group oracle gains per 100 answers |4.40|4.81|
+| Break-even symmetric correctness |51.52%|55.70%|
+| Expected gain at 50 / 60 / 70 / 80 / 100% |−1 / 5.6 / 12.2 / 18.8 / 32|−4.5 / 3.4 / 11.3 / 19.2 / 35|
+| At 70%, with mistakes concentrated on largest differences |10.1|5.7|
+| At 70%, relative to same expected switch volume randomized within date |13.11|15.58|
+
+The savings are 13,832 answers or 95%, retaining 84% and 88% of the perfect gain over best fixed. This is per answer, without any evidence about time per answer, transparency or accuracy. At assumed 70% the expected gains per 100 launches were 1.68 and 1.55, with product-only resampling ranges [.41,2.05] and [.22,2.34]. The perfect gain ranges were [2.75,4.36] and [3.16,6.18]. Resampling products misses date shocks and shared accounts.
+
+By February, March and May respectively, G/H were 9/16, 12/9, 13/7 for learned retrieval and 7/17, 18/10, 19/8 for nearby ranks. If we allow a different hindsight fixed action on each date, 70% expected gains fall to 5.2 and 1.3 total. That control uses future information. Its purpose is to expose the importance of between-date variation.
+
+### 23 • Type preference is a poor substitute for choosing well
+
+**A1 holds, A2 fails, A3 holds.** All 728 product baselines matched registration 17 individually. Original 361, expanded 357, preference 333, wrong type 339, automatic chooser 352. Original, preference and automatic counts on the three dates were 112/97/109, 142/134/139 and 107/102/104. The preference rule recovered 12 purchases and displaced 40. It used only 43 outside slots among 14,560 entrants and zero of those were hits. Preference on the original pool alone also gave 333. The historical chooser switched on 186 launches, losing nine to always keeping. Matched random switching within date would lose 7.75 in expectation.
+
+Among 428 same-department comparisons the target preference scored 174 and the wrong type 178. The other 300 scored 159 and 161. G/H by date were 2/17, 5/13 and 3/8. Ten launches benefited, 35 lost and 683 tied. Perfect gain was 10 above keeping. Break-even was 79.17%. Expected gains were −14, −9.2, −4.4, +.4 and +10 across the correctness grid. Concentrating the 30% errors cost 6.5 versus keeping. At assumed 70%, the rule could beat the weak automatic chooser by 4.6 and a matched random rule by 9.36 while still losing 4.4 to keeping. **Beating misplaced advice alone is insufficient.**
+
+### 24 • Archived forecasts are inconclusive
+
+**F1 holds, F2 and F3 fail.** On 131 eligible questions in 71 token-based families with 84 distinct donors, squared errors were .2062 for historical rate, .2162 for text, .2110 for misplaced predictions, .1961 and .1927 for the two early five-person panels. Smaller is better. The 617 questions include 296 excluded by format, 7 by prompt or horizon, 104 by edit markers, 4 unresolved, 7 with short or missing buffers, 64 with insufficient coverage and 4 unmatched.
+
+| Reduction versus | Panel A, paired 95% range | Panel B, paired 95% range |
+|---|---:|---:|
+| Past rate |.0101 [−.0217,.0493]|.0134 [−.0235,.0542]|
+| Text |.0201 [−.0104,.0593]|.0234 [−.0109,.0646]|
+| Misplaced |.0150 [−.0163,.0473]|.0183 [−.0179,.0545]|
+
+The panels differ by .00335 in favor of B with range [−.01558,.02061]. None of the six required lower bounds cleared zero. Zero questions met the exact future-window filter. Its failure is a coverage failure, providing no estimate for that subset. Unversioned wording, public information available before closure, survival until the administrative dates, repeated forecasters and family clustering limit inference. Keep this branch separate from retail.
+
+### 25 • Independent calculations agree
+
+All three pooled comparisons and nine date comparisons agreed within the declared tolerance. The following probabilities condition on these exact lists, outcomes and a hypothetical error process. They are unrelated to uncertainty about whether a real practitioner has the assumed skill.
+
+| Strictly beating best fixed | Independent 60% | Independent 70% | Independent 80% | 70%, shared errors within each date |
+|---|---:|---:|---:|---:|
+| Learned retrieval |88.56%|99.79%|99.9999%|78.4%|
+| Ranks 101–120 |72.74%|98.98%|99.9991%|78.4%|
+| Type preference |.26%|7.16%|50.64%|34.3%|
+
+**Materials.** The [partner checklist](../docs/partner-feasibility.md) is unsent. Generate a ten-card offline illustration with `.venv/bin/python scripts/audience_packet.py --demo`. After registration 23, `--archive` uses only the pre-outcome feature export and static category labels to create local review cards. The latter are subject to hindsight, and statistics can reveal the list source. Neither deck is suitable for collecting evidence.
+
+## Registration 26 • automatic choices on the two surviving alternatives
+
+Development reanalysis only. Freeze before running. Apply B1–B3 separately to each pooled 728-launch source. Dates are descriptive. Keep the top 80 original shoppers. Compare original 81–100 to original 101–120 (nearby) or first 20 extension shoppers (tower). Use descending three-seed plain augmented HGB mean probability and ascending shopper key for ties. Abort on any product discrepancy with D17 pairs, roster overlap, or failure to reproduce 728 launches and original/expanded 361/357 per source.
+
+Use the existing chronological extension and audience_rule.refit. Predict January lists from December only. Fit one standardized ridge per source on January offer minus outgoing first buyers, with intercept and alpha equal to January launch count. Inputs concatenate the two 20-shopper means of all 20 base ranker features and HGB probability. Source is constant per comparison. Freeze selectors, refit HGB on December and January and use for all three later dates. Switch if predicted gain is strictly positive. Also switch on strictly larger summed HGB probabilities, or for all launches if the immediately previous completed cohort gained in total from switching (January first, then February and March). Ties keep. Nearby summed probabilities should always favor keeping or tie by construction.
+
+Report top-100 hit totals for each policy, switches and exact expected totals after uniformly permuting switches within date, preserving counts. Compare pooled policies, never combine date-specific winners. B1 predicts ridge at or below better fixed. B2 predicts the best of keeping, replacing, summed probabilities, previous and ridge equals the better fixed total. B3 predicts strictly positive expected incremental hits over that strongest policy at 70% symmetric weighted accuracy. For sensitivity s and specificity t on the 50/60/70/80/100% grid, report keep hits + sG − (1−t)H − best, where G and H sum positive and absolute negative launch differences. This hypothetical skill curve cannot establish practitioner skill. The best observed policy is an ex post comparator.
+
+From research, synthetic check and then, only after registration, development command
+
+```sh
+OMP_NUM_THREADS=2 .venv/bin/python -m pytest -q tests/test_audience_auto.py
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 .venv/bin/python scripts/audience_auto.py
+```
+
+Each date writes cumulative auto_predictions.csv and auto_nearby_cards.csv / auto_tower_cards.csv under runs/next before reading that date's outcomes. Cards follow audience_packet.read_features, with category codes and launch product key only, no shopper identifiers or outcomes. auto_launches.csv and auto_summary.csv follow all checks. Only synthetic tests run during preparation. Full-run memory unmeasured. One development origin at a time, inherited DuckDB 600 MB limit.
+
+## Registration 27 • precision under assumed accuracy
+
+Written before scoring. This is a sensitivity analysis for zero feedback. The input contains development outcomes, no advice. No estimate of actual human skill or independent partner count follows from this exercise.
+
+**Predictions.** P1 and P2 predict that with 728 tower answers the chance of passing all three comparisons stays below 50% at 60% correctness and below 80% at 70% correctness, respectively, in each dependence model. P3 predicts that at 50% correctness neither joint nor shuffle rejection exceeds 8% in any source, size or dependence model. A single violation fails the corresponding prediction. Flag any individual fixed comparator with rejection above 8% when its population contrast is nonpositive. Treat a flagged cell as unreliable for planning. Thresholds screen for gross miscalibration and are fixed before scoring.
+
+**Design.** Run tower and nearby separately. For each 100, 300, 728 and 1,500 answers generate 4,000 trials from seed family 91372. The same trial draws serve all correctness scenarios. Each independent block draws one historical date with probability proportional to its launch count, then four launches with replacement from that date. This assumes a fixed mix of historical regimes and independent new blocks, even when a product or date recurs. It cannot estimate common future shocks or uncertainty about the original mix. Each answer switches the entire final 20 slots or keeps them. Score d = offer − old = W − L, including zeros. Ignore the slot-level flags when defining useful switches.
+
+- Independent decisions represent N hypothetical businesses with one launch each. Shared errors represent N/4 hypothetical businesses with four launches each. Thus 728 answers correspond to 728 or 182 businesses. Both analyses use N/4 independent blocks because the shuffle couples four answers. The shared case also restricts the shuffle to one business.
+- Draw a uniform variate per launch or a single shared variate per block. Below p choose the policy with more hits, otherwise choose the worse policy. Ties use independent fair coins. Sensitivity and specificity both equal p on non-ties regardless of magnitude. Use 40% as a harmful reversal, 50% as chance, 60% and 70% as scenarios. Shared mistakes are perfectly correlated on non-ties. Real drift or selective errors on large gains could be worse.
+- Early customer counts are context. No early labels are collected, simulated for learning or counted as replications. Even 20 audited labels per business would leave the independent business count unchanged. A later learning study would need separate holdout accounts and a new analysis.
+
+**Test.** For each block with actions a (replace = 1), compute D = sum(d), A = sum(ad), and three differences A, A − D and A − mean(a)D. The last averages all permutations within the block, preserving exact replacement volume and date. It tests advantage over the conditional shuffle mean. If every advantage has positive sample SD and its mean exceeds the one-sided 95th percentile of Student t with N/4 − 1 degrees of freedom times its block standard error, count a detection. The conjunction is an intersection-union test. Its nominal 5% level depends on the component approximations. Sparse blocks can make them inaccurate.
+
+Report all three marginal rejection frequencies and their joint frequency as fractions. Maximum Monte Carlo standard error per cell is 0.00791. At chance the shuffle contrast has mean zero, but one fixed policy can genuinely lose to random choice. For positive and absolute negative hit totals G and H, expected advantages over keep and replace per launch are [p(G+H)−H]/728 and [p(G+H)−G]/728. Apply null checks only to true nulls. A low joint rate at chance can coexist with poor marginal calibration. These simulations do not validate the test for arbitrary populations.
+
+**Decision.** Below 80% joint detection at a proposed accuracy and sample size, treat that design as insufficient under the stated assumptions. Above that threshold still require worthwhile absolute value, independent partner blocks, a strong automatic comparator and credible prospective accuracy before recommending a study.
+
+Run from research after lead registration. The test command uses synthetic fixtures only.
+
+```sh
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
+.venv/bin/python -B -m pytest -q -p no:cacheprovider tests/test_audience_precision.py
+.venv/bin/python scripts/audience_precision.py runs/sprint/d17/pairs.csv
+```
+
+Synthetic checks passed (4 tests). Development scoring left to the lead.
