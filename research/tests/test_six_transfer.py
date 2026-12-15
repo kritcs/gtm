@@ -50,3 +50,16 @@ def test_context_and_aggregation():
     assert aggregate(cells,"z",["foo","bar"])["gain"]["mean"]==2.75
     with pytest.raises(ValueError):
         aggregate(cells[:-1],"z",["foo"])
+
+
+def test_recalibration_does_not_break_ties_and_clips():
+    from scipy.special import logit
+    from scripts.six_transfer import local_score
+    b = logit(np.linspace(.01,.99,10))
+    f = np.full(10,.2)
+    d = logit(f)-b
+    theta = np.array([[0.,1.,1.],[100.,.9,.9],[-200.,.7,.7]])
+    p = local_score(theta,b,d,f,"recal")
+    assert (p[0] == .2).all() and (p[1] == .99).all() and (p[2] == .01).all()
+    q = local_score(theta,b,d,f,"free")
+    assert (q[0] == .2).all() and (q[1] == .99).all() and (q[2] == .01).all()

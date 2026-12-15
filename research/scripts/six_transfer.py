@@ -128,7 +128,16 @@ def zero(test, rate):
     return dict(**stats,results=results)
 
 
-def batch(support, test, signal, method, seeds=SEEDS):
+def local_score(theta,h,g,source,mode):
+    """54a. Avoid constructing tied recalibration inputs by cancellation."""
+    a, s, w = theta.T
+    eta = a[:,None] + w[:,None]*logit(source) + (s-w)[:,None]*h
+    if mode == "recal" and not np.array_equal(w,s):
+        raise ValueError("recalibration needs equal slopes")
+    return expit(eta).clip(.01,.99)
+
+
+def batch(support, test, signal, method, seeds=SEEDS, corrected=False):
     v,t,a = support
     u,y,z = test
     if not np.isfinite(t).all() or len(t)<20 or set(u)&set(v):
@@ -136,7 +145,7 @@ def batch(support, test, signal, method, seeds=SEEDS):
     b, h = logit(a["B"]), logit(z["B"])
     key = "F" if signal=="correct" else "exchange"
     d, g = logit(a[key])-b, logit(z[key])-h
-    idx, chance = queries(v,b,d,method,seeds=seeds,k=20)
+    idx, chance = queries(v,b,d,method,seeds=seeds,k=20,probability=a[key] if corrected else None)
     if not np.all((chance>0)&(chance<=1)):
         raise ValueError("logging")
     static = policy(u,z[key])
@@ -149,9 +158,17 @@ def batch(support, test, signal, method, seeds=SEEDS):
             theta = fit(b[sub],d[sub],y0,name)
             intercept, beta, weight = theta.T
             p = expit(intercept[:,None]+beta[:,None]*h+weight[:,None]*g)
+            if corrected:
+                p = local_score(theta,h,g,z[key],name)
             lists[name] = policy(u,p)
             params[name] = dict(w=float(weight.mean()), neg_w=float((weight<0).mean()),
                                 s=float(beta.mean()), nonpositive_s=float((beta<=0).mean()))
+            if corrected:
+                positives = y0.sum(1)
+                params[name]["negative_s"] = float((beta < 0).mean())
+                for label, group in (("all_zero",positives==0),("all_one",positives==n),
+                                     ("mixed",(positives>0)&(positives<n))):
+                    params[name][label] = dict(count=int(group.sum()), sum_w=float(weight[group].sum()))
         lists["static"] = static
         lists["raw"] = policy(u,z["raw"])
         comparisons = {k:compare(y,lists["free"],ref) for k,ref in lists.items() if k!="free"}
@@ -224,8 +241,9 @@ def check_optimizer(sup):
     return float(max(differences))
 
 
-def run(rows, start, end, name):
-    df,_ = roster(rows,end,needed=tuple(range(6)))
+def run(rows, start, end, name, corrected=False):
+    target_rows = [r for r in rows if role(r[1]) >= 2] if corrected else rows
+    df,_ = roster(target_rows,end,needed=tuple(range(6)))
     df["role"] = df.u.map(role)
     target = df.loc[df.role.eq(3)]
     available = df.loc[df.role.eq(2)]
@@ -250,7 +268,7 @@ def run(rows, start, end, name):
                 sup = predict(models,support_set(w,c),c)
                 d.update(a={},design={},queries={},max_error=check_optimizer(sup))
                 for signal in ROLES:
-                    runs = {k:batch(sup,test,signal,k) for k in METHODS}
+                    runs = {k:batch(sup,test,signal,k,corrected=corrected) for k in METHODS}
                     for n in BUDGETS:
                         active = runs["uncertainty"][n][1]
                         for method in METHODS:

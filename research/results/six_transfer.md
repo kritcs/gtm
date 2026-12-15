@@ -50,3 +50,31 @@ The other combinations and per-budget estimates are prespecified diagnostics. Do
 ```sh
 .venv/bin/python -m scripts.six_transfer
 ```
+
+## 54 · Scoring (written after the run)
+
+Registration `5fde944`. The zero-label analysis is unchanged by the implementation issue below. Across 14 dates and 84 cells there are 6,691 eligible test pairs, 5,528 with observed outcomes, 647 known positives and 635 slots. All dates support every budget, with 44 to 109 usable people per support set. Source fits have 1,149 to 3,472 distinct earlier people, sometimes represented in multiple non-target categories.
+
+| Action vs reference | Observed Brier gain | Known per 100 slots | Missing-report range per 100 | Changed |
+|---|---:|---:|---:|---:|
+| F vs B | .006821 | +11.35 | −4.55 to +24.67 | 73.95% |
+| F vs Exchange | .011526 | +10.91 | −1.53 to +25.69 | 79.91% |
+| F vs Raw | .021992 | −.66 | −3.28 to +1.85 | 12.04% |
+| F vs Only | −.000003 | −.92 | −3.34 to +1.29 | 10.87% |
+| Raw vs B | −.015171 | +12.02 | −3.97 to +25.52 | 74.64% |
+| Simple vs B | — | +4.83 | +1.57 to +8.41 | 17.29% |
+| Simple vs Exchange revision | — | +4.29 | −.90 to +10.21 | 27.71% |
+
+**T1–3 hold in development.** The first three Brier gain fifth percentiles are .00538, .01036 and .01944. Simple's lower endpoint fifth percentile is +.50 per 100. The focal-only model is practically tied on observed Brier. We cannot attribute better selection to combining several questions, to a model over Raw, or to the matched person comparison at zero labels. **T7 holds.** Replacing the hidden fields and removing all nonsource records left every donor roster intact. Maximum discrepancy across 168 independent three-parameter solves was 2.90 × 10⁻¹¹. Runtime 23.07 s, about 281 MB peak.
+
+**Implementation discrepancy after scoring.** The original code capped transferred probabilities but passed uncapped local logistic outputs to scoring. The written protocol calls for caps on all learned arms. Reconstructing tied F probabilities from a baseline and a difference can also disturb exact tie priorities through floating point rounding. A synthetic equal-score example changed the winner. The original positive-label results are retained and superseded for decision purposes. With equal weights for the three positive budgets, initial free vs static observed Brier gains were −.008804 for correct forecasts and −.005194 for exchanged ones. Under correct assignment the respective gains over fixed one, fixed zero, common recalibration and Raw were −.001288, +.003737, −.002704 and +.013188. Information sampling vs uniform, Gap and High gave −.000575, −.001058 and −.001953. Free w fell from .889 at five labels to .634 at twenty with exchanged inputs. T4 and T6 would hold and T5 would fail. All original outputs remain reproducible using the 54 command.
+
+## Amendment 54a · Before correcting the run
+
+Apply the original T1–7 gates and all dates, roles, seeds and query designs unchanged. Clip all local probabilities to [.01,.99] before scoring. Evaluate the local linear predictor as a+w logit(F)+(s−w)b to preserve tied inputs when slopes coincide. Use the stored probability directly in High and local curvature. Keep Raw unchanged. Limit the target roster constructor to roles 2 and 3, treat any convergence warning as an error, and save counts and sums of w for single-class and mixed support. Known support availability may itself be informative and is assumed to cost nothing. These are simulated queries against a historical archive.
+
+A1 expect identical zero-label cells, A2 unchanged decisions on T4–6 and A3 free adaptation still loses to static on observed Brier for both signals. Each holds only as stated. A1 failure stops the corrected interpretation. No new method or revised hypothesis selection.
+
+```sh
+.venv/bin/python -m scripts.six_transfer_amend
+```

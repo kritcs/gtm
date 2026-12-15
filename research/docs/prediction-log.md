@@ -91,3 +91,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | Six hours 53 | More informative incumbent using earlier survey and household fields. | Pending | Continue to reserve 2024. |
 | 2026-12-16 KST | ChatGPT | Six hours 53 scored | Earlier control fields materially strengthen B. | W1–3 and W5–6 hold. W4 unresolved. | [Source and scoring](../results/six_purchase.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 54 | Direct question, zero target supervision, tiny-label adaptation and active support design. | Pending | [Protocol](../results/six_transfer.md), no reserved outcomes. |
+| 2026-12-16 KST | ChatGPT | Six hours 54 | T1–3 and T7 hold. Local scores missed the stated cap and exact ties can drift. | Initial T4, T6 hold and T5 fails, subject to correction. | [Original results](../results/six_transfer.md). |
+| 2026-12-16 KST | ChatGPT | 54a | Repeat with literal probability cap and stored ties. | Pending | Preserve all original gates. |

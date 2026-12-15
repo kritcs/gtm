@@ -26,7 +26,7 @@ def _gain(inv, x, v):
     return v * z[:, -1] ** 2 / (1 + v * leverage)
 
 
-def queries(u, b, d, method, seeds=100, k=20):
+def queries(u, b, d, method, seeds=100, k=20, probability=None):
     """Return input row positions and conditional draw probabilities (seeds, k).
 
     u contains unique person IDs, b baseline logits and d full minus baseline
@@ -61,6 +61,11 @@ def queries(u, b, d, method, seeds=100, k=20):
     idx = np.empty((seeds, k), dtype=np.intp)
     probs = np.empty((seeds, k))
     p = expit(b + d)
+    if probability is not None:
+        direct = np.asarray(probability, dtype=float)
+        if direct.shape != p.shape or not np.allclose(direct[pos],p,atol=1e-12,rtol=0):
+            raise ValueError("inconsistent probability")
+        p = direct[pos]
     if method == "uncertainty":
         x = np.column_stack((np.ones(n), b, d))
         v = p * (1 - p)
