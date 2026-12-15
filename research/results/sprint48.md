@@ -115,3 +115,19 @@ P1 **fails** on the number of products. June 1 returned only 161, of which 151 w
 ## Registration 6 • earlier launch panel
 
 P3 requires the original P1 gates pooled over Feb 1, Mar 15 and May 1, 2020. Three non-overlapping 30-day launch windows and non-overlapping 28-day horizons, all before the first screen. Require zero duplicate products across these windows. Report each period and the pooled numbers. No removal of empty markets. This is a new population and earlier outcomes are part of the historical database. Never count periods as independent repetitions of the same customers. If passed, assess pre-specified historical scores, including matched product swaps, as development only. No learned expert.
+
+### Scoring (written after the run) • registration 6, 478fe19
+
+P3 holds. Same 5–50 rule, no duplicated product codes, 728 products, 36,865 future pairs, 698 nonempty. Oracle 29.391 per 100. Staggered launches can support development. These are still sparse among possible buyers.
+
+| 2020 origin | Products | Active customers | Events | Nonempty | Perfect hits@100 | Expected random |
+|---|---:|---:|---:|---:|---:|---:|
+| Feb 1 |240|379948|10305|240|30.771|.01130|
+| Mar 15 |238|376228|18208|221|34.718|.02034|
+| May 1 |250|362422|8352|237|22.996|.00922|
+
+## Registration 7 • can the proposed swap detect ordinary product information?
+
+P4 holds if a simple department-history baseline beats both generic activity and the same baseline using a partner product's department in pooled mean hits@100. P5 predicts >=25% of matched pairs have the same department or >=80 common selected accounts on average. No guaranteed direction on each period. These are tabular controls. A positive result is not expert evidence.
+
+Within each date, greedy disjoint pairing by debut day, last sale and log buyer count. No category matching in this initial check. A deliberately coarse check, not sufficient as the eventual expert control. Most sold department over historical variants only. Activity ranks by units then recency. Department ranks customers by same-department units, same-department recency then total purchases in 60 days. Use ascending customer ID to break ties, exclude earlier buyers of receiving product. Include empty markets. Report paired 5,000 resample intervals conditional on the matched markets, ignoring repeat customers and period dependence, as diagnostics only.
