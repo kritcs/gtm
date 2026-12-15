@@ -82,3 +82,10 @@ The [three-page brief](../docs/six-hour-brief.pdf) covers the two archived studi
 |---|---|---:|---:|---:|---|
 |18:27:00|18:22:47|37|8|0|3b4daa177e5bededb09b6b38512c186ab654cc223f0a5336817daf38c7dad7cb|
 |18:57:00|18:52:48|28|6|0|5de7708ea23d2dc2a5b300c224355aa7619393f7b58d97b67bfee5904fa24a3f|
+
+### Freeze receipts 5–6 · before their follow-up checks
+
+|Origin UTC|Sealed UTC|Eligible|Slots|Failed item reads|SHA-256|
+|---|---|---:|---:|---:|---|
+|19:27:00|19:22:45|42|9|0|e30c252a663b797c4928725db075f0bbb364618fc7af9484aa6ead9172b5f9d1|
+|19:57:00|19:52:41|24|5|0|90c3b4b9103598497e1aecd189c3339513fba7e0a8c35f8ed27d8bbd9d71effd|
