@@ -38,6 +38,8 @@ def sales():
                  columns=['t_dat','customer_id','article_id']):
         df = batch.to_pandas()
         df = df[df.t_dat<=day]
+        if df.empty:
+            continue
         u, i = df.customer_id.to_numpy(),df.article_id.to_numpy()
         assert u.min()>=0 and i.min()>=0 and i.max()<width
         observed[i] = True

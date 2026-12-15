@@ -251,3 +251,7 @@ See [the short report](sprint48_decisions.md) for the implications. No fresh con
 H5 require exact reproduction of H3 overall and first hits and MAP within .000001 point using streamed Parquet, packed integer keys and a vectorized metric without reusing the original scorer. H6 expect 13 first hits within two standard deviations of random tie filling. Compare to independent per-user uniform draws without replacement over previously transacted articles excluding own history, using exact hypergeometric means and variances for the number of slots each user had. This reference tests magnitude only. The original tie break is deterministic, not a random policy.
 
 S6 transfer the slot intervention to Stack. Replace only positions whose posts cannot be reached within two schema hops at T, with newest eligible posts outside reach. Preserve reachable posts and positions. Require overall MAP@100 ×100 to increase, while repeat-comment MAP and hits remain identical. This extends the earlier exploratory S5 and uses the same test users, no fresh data.
+
+### Registration 14 implementation note
+
+The first attempt hit an entirely post-cutoff Parquet batch. The range check tried to take a minimum of zero rows. Skip empty batches after the time filter, leaving all eligible records and thresholds unchanged. No comparison was scored on this attempt.
