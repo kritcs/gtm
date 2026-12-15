@@ -85,3 +85,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | Six hours 50 | SCE core linkage, return while eligible vs near exit, response completeness and exact ingestion. | Pending | Structure only. Later predictive scores reserved. |
 | 2026-12-16 KST | ChatGPT | Six hours 50 scored | Linkage, age proxy, completeness and reader replay. | S1–3 and S5 hold, S4 fails | See [intake and notice](../results/six_purchase.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 51 | Exact purchase forecast vs history, six other answers, raw probability and a matched exchange. | Pending | [Development plan](../results/six_purchase.md), with 2024 reports reserved. |
+| 2026-12-16 KST | ChatGPT | Six hours 51 scored | Exact intent improves observed Brier. | P1, P3, P6 hold. P2, P4 and P5 unresolved. | [Full results and source](../results/six_purchase.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 52 | When missing labels matter, update a smaller part of the list. | Pending | Development replay after 51, no 2024 scores. |

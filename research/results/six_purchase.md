@@ -48,3 +48,57 @@ Development results inform one later time check, never a post hoc redefinition o
 .venv/bin/python scripts/six_policy_replay.py runs/six/purchase_dev.csv >runs/six/replay_dev.json
 .venv/bin/python -m scripts.six_compare purchase_dev replay_dev
 ```
+
+## 51 · Scoring (written after the run)
+
+Registration `4964667`. Of 6,446 first appearances in 14 evaluation waves, 107 fall outside the panel window, two have an invalid origin checklist and 802 lack complete forecasts. That leaves 5,535 entrants before category-specific exclusions. Next-wave reports are available for 4,523. Another 1,008 are absent and four have an invalid follow-up checklist. Across six recent-nonbuyer sets, 22,012 of 26,918 person-category decisions have known outcomes, with 2,662 reported positives. Every policy allocates 2,657 slots. These are repeated categories per person, never 26,918 independent participants.
+
+| Proposed vs reference | Observed Brier gain | Known net per 100 slots | All-completion range per 100 | Slots changed |
+|---|---:|---:|---:|---:|
+| F vs H | .00665 | +10.95 | −2.30 to +25.87 | 77.8% |
+| F vs B | .00601 | +9.26 | −2.76 to +21.71 | 67.2% |
+| F vs matched exchange | .01136 | +12.14 | −1.17 to +26.42 | 75.2% |
+| F vs Raw | .02302 | −0.08 | −5.13 to +3.90 | 24.1% |
+| F vs Bit | .00255 | +0.72 | −4.40 to +5.68 | 25.9% |
+| Bit vs B | .00346 | +8.53 | −2.19 to +19.86 | 61.0% |
+| Raw vs B | −.01701 | +9.33 | −4.07 to +24.25 | 78.0% |
+
+**P1 holds.** Brier is .10061 with the exact forecast, .10726 with history, .10662 with the other answers, .11197 after matching and exchange, .12363 for Raw and .10316 for Bit. Fifth percentiles for gains over H, B and exchange are .00601, .00541 and .01000. Pairing covers 97.7%, changing the actual value for 63.8%. Better observed forecasting is credible within this cohort.
+
+**P2 unresolved.** All three ranges cross zero. Relative to B there are 12.46 missing promotions and 12.02 missing displacements per 100 slots. Treating all missing outcomes as negatives would show +9.26. Someone taking that point as the guaranteed benefit could be wrong even about the sign.
+
+**P3 holds.** Fifth percentile observed Brier gain over Raw is .02052, but the decision advantage is unidentified. Calibration and context did not establish better selection. **P4 unresolved.** The average high flag rate is 9.1%. The strict 80% retention margin spans −4.98 to +7.49 per 100 slots. **P5 unresolved.** Observed-only crossed product .07728 in fraction-squared units. The full range is −.00354 to +.13106. Each category's controls use forecasts that appear as focal answers in other columns. This is a residual diagnostic on a broader roster.
+
+**P6 holds.** A separate standard-library implementation recovered all five aggregate counts and 38 shared metrics from 84 decision cells. Largest absolute discrepancy 1.11 × 10⁻¹⁶. This checks the decision arithmetic given the scores. It does not validate the inputs, model fitting, block statistics or crossed diagnostic. No time window failed. Primary runtime 33.3 s and peak memory about 251 MB.
+
+## Registration 52 · Can a smaller revision withstand missing reports?
+
+**Development only.** This idea arose after seeing 51's ambiguity. Reuse those cases, predictions, outcomes, training clocks, weighting and block diagnostics. No use of the reserved period. Test decisions relative to three existing lists, B (primary), H and Raw. Treat B as a proxy for an incumbent that already saw the other answers. Every survey participant actually received all questions.
+
+**Decision rule.** R denotes a usable report, Y the later binary report. Given all decision information, let L = Pr(R=1,Y=1) and U = 1−Pr(R=1,Y=0). Missing Y is unrestricted. For any proposed list the least expected gain over a fixed incumbent is the sum of L on promotions minus U on displacements. To attain it, fill all missing insiders with ones and missing outsiders with zeroes. This same joint completion works for every proposed list. It preserves the observed law even if people are dependent. The choice has no effect on reports by assumption.
+
+Consequently score incumbent names by U and all other names by L. Take the top k, keeping incumbents first on ties then the usual hash. This maximizes the lower bound because the subtracted sum of incumbent U is constant. Equivalently promote the largest outsider L against the smallest insider U until the next difference is nonpositive. Randomization cannot beat this deterministic optimum. Ranking everybody by L maximizes a different objective. With one incumbent [0.1, 0.9] and an outsider [0.6, 0.6], the latter policy can lose 0.3 in expectation. The relative rule stays.
+
+**Where guarantees end.** If all estimated endpoints are within ε of the true ones, the error for m moves is at most 2mε/k per slot, including for the chosen list. Requiring every gap to exceed 2ε would suffice for nonnegative conditional expected improvement on that event. We have no such simultaneous error band or stability assumption here. Our fitted scores may be wrong. We evaluate actual worst completions on later reports, holding fitted decisions fixed. This gives a finite-sample result only for those rosters.
+
+**Precedents.** Worst-case improvement over an incumbent under partial identification appears in [Ben-Michael et al., §3](https://imai.sites.fas.harvard.edu/research/files/safe.pdf#page=4). [Guerdan et al., Definition 4.2](https://openreview.net/pdf?id=HrzQZXzrN2#page=4) study direct differences under selective labels. See also [Kallus and Zhou](https://proceedings.neurips.cc/paper/2018/file/3a09a524440d44d7f19870070a5ad42f-Paper.pdf). Sorting is an elementary consequence of this objective. The empirical question is whether the particular revision works with real forecasts and missing reports. We claim no priority for the objective or the sorting rule.
+
+**Policies.** Use the original F model for report probability p among responders. Use all earlier matured eligible rows including nonreturners to predict r, probability of usable follow-up, from the F features and learner. Estimate L=rp and U=1−r(1−p). Call this Individual (code `safe`). Simple uses one common r, the earlier eligible response rate in that category. Then change names only if their predicted purchase probability gap exceeds (1−r)/r. The simple rule is a useful way to avoid a second model. Stop on a response model with insufficient support. Equal capacities and original tie ordering throughout.
+
+Compare dropping all caution (F), maximizing individual L alone, and forcing exactly the same number of changes as Individual using only F ranks. Also run Simple replacing F with the matched exchange or the threshold-bit model. For every policy show relative gain with unknown reports bounded jointly. For direct policy differences recompute bounds on the symmetric difference of the actual lists. Never subtract endpoints for two unrelated worst cases.
+
+| Prediction | Decision |
+|---|---|
+| U1 Individual and Simple both improve over B | Hold if both mean lower endpoints and both lower endpoint block fifth percentiles are positive and each changes ≥5% of slots. Fail for any nonpositive mean upper or below-minimum churn, otherwise unresolved. |
+| U2 Individual will not establish value over simple caution or matching its change count | Hold if neither direct mean lower endpoint is positive. Otherwise fail. This is an evidence threshold, not an equivalence claim. |
+| U3 Individual and Simple will not establish robust superiority over the already informed Raw incumbent | Hold if neither mean lower endpoint is positive. Otherwise fail. No action counts as no improvement. |
+| U4 Simple needs the correct person's forecast | Hold if Simple vs its exchange version using B has a strictly positive mean lower endpoint. Nonpositive upper fails, otherwise unresolved. |
+| U5 Independent exchange replay | Require six pairs of policy vs incumbent aggregate counts exactly and 30 scalar metrics within 1e−10. Stop on disagreement. |
+
+Show descriptive absolute-pessimism and bit controls even on failure. The independent scorer uses the two sorted lists and strict positive prefix. This study cannot change P2's inconclusive result about wholesale replacement.
+
+```sh
+.venv/bin/python -m scripts.six_update
+.venv/bin/python scripts/six_update_check.py runs/six/revision_dev.csv >runs/six/revision_dev_check.json
+.venv/bin/python -m scripts.six_compare_update revision_dev
+```
