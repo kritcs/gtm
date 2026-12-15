@@ -79,3 +79,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 UTC | ChatGPT | 46 scored | Selected width held up to controls. | Both predictions fail. 40.97 above 38.37 and 37.95. | Coverage and hindsight only. |
 | 2026-12-15 UTC | ChatGPT | 47 | Reserve one of four slots for the forecast. Predict positive but few informative decisions, independent agreement. | Pending | Last check, close even on failure. |
 | 2026-12-16 KST | ChatGPT | 47 scored | Registered slot and independent implementation. | F1/3/4/5 hold. F2 fails. 31 vs 30 graph, 32 platform. Three changed hits. | Stop all tuning on the development panel. |
+| 2026-12-16 KST | ChatGPT | 48 | At 50 firms expect poor power with ≤20% informative comparisons. A moderate model at 100 may pass without cost but struggle above cost at 200. | Pending | Exact synthetic fixed-sample planning. |
