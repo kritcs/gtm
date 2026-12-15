@@ -254,3 +254,9 @@ Only the first command after export was exercised here. Six synthetic tests pass
     export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
     .venv/bin/python -B -m pytest -p no:cacheprovider -q tests/test_forecast_integrity.py
     /usr/bin/time -l .venv/bin/python -B scripts/forecast_integrity.py > runs/next/forecast_integrity.json
+
+## Registration 29 • how much opportunity can pure noise produce?
+
+The 22 and 26 scores are known. A reviewer asked whether any panel with sparse purchases would give a valuable perfect chooser. Test this with a deliberately simple reference distribution. Freeze the number of first buyers among the forty distinct accounts of each launch. Reallocate purchases uniformly at random within those forty slots. Generate 50,000 draws, seed 28121, treating launches independently. Preserve zero rows. Recompute the best fixed choice within each draw. Hold the historical actions fixed even where they depended on earlier outcomes. This is a reference for the magnitude of hindsight selection, not an exact test of historical policy performance. Shared buyers, conditional purchase propensities and timing can violate exchangeability.
+
+N1 predicts the observed gain of perfect selection above the pooled best fixed lies inside the central 95% reference interval. N2 predicts that gains of the observed source-specific leaders above the better fixed choice are at most the reference 95th percentile. Use summed scores for tower and previous date for nearby. Report both predictions separately per source. The leaders were chosen using this panel. A high percentile would still require fresh trials. Run `.venv/bin/python scripts/audience_noise.py`.
