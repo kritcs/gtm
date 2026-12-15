@@ -76,3 +76,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | 43–45 | Expect lower conditional star errors, stability ranges crossing zero, small top-one coverage and an equal-width failure. | Pending | Positive control and diagnostics only. |
 | 2026-12-15 | ChatGPT | 43–45 scored | Better star prediction conditional on rating. | V1–3, U1–2, H1–2 hold. 74 conditional errors, 29 matched within person. Gate over two choices limited to +3. | Separate endpoints. Width four looks favorable for all sources. |
 | 2026-12-15 | ChatGPT | 46 | Expect width-four opportunity to disappear versus machine backfill and random extra movies, each scored separately. | Pending | Post-selection attribution. |
+| 2026-12-15 UTC | ChatGPT | 46 scored | Selected width held up to controls. | Both predictions fail. 40.97 above 38.37 and 37.95. | Coverage and hindsight only. |
+| 2026-12-15 UTC | ChatGPT | 47 | Reserve one of four slots for the forecast. Predict positive but few informative decisions, independent agreement. | Pending | Last check, close even on failure. |

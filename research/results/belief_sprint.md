@@ -214,3 +214,29 @@ Development ablation after seeing 45. The motivating L=4 was selected after look
 A1 predicts no positive expected gain at L=4 over a machine-only set. Take the graph and raw platform lists at L, then fill to the full union's per-decision size with earlier-ranked unselected films from the graph model. Both models have access to the responding candidate set and graph policy's historical features include past answers. “Machine-only” withholds current expected stars and confidence as direct ranking features. A2 predicts no positive gain at L=4 over retaining graph, augmented and platform lists, then drawing as many new films as the direct star ranking contributed uniformly without replacement among remaining candidates. Each holds iff its expected gain is nonpositive. This second control still uses the forecast through A and matches the number of distinct additions. Both controls condition on the realized width from all four scores. These are decomposition diagnostics, not independently deployable policies. Do not advance a model from these results.
 
 Run `.venv/bin/python scripts/belief_diversity.py` after registration. A synthetic test compares every expected value with literal enumeration on small panels.
+
+### Scoring (written after the run) • 46, 8d8160e
+
+**Both predictions fail.** At the selected width four, the four-source union still covered 2.60 more decisions than graph and platform with graph backfill and 3.01 more than replacing the unique additions from direct stars at random. These comparisons integrate boundary ties exactly. Replacing the observed 43-hit ceiling by its expectation over ties gives 40.97. This diminishes, without removing, the descriptive difference.
+
+| L | Decisions tied at boundary | Fixed lexical / backfill | Expected slots | All sources | Graph + platform filled | Other three + random fill |
+|---|---:|---:|---:|---:|---:|---:|
+|1|742|26 / 29|4,243.15|25.70|27.97|24.82|
+|2|711|33 / 31|6,704.41|34.05|31.67|32.48|
+|4|590|43 / 39|9,393.29|40.97|38.37|37.95|
+|8|302|46 / 46|11,878.70|46.67|45.54|44.94|
+
+At width one the full union loses to graph and platform backfill. At width four each source supplies up to four films, producing a variable final width. The matched baselines use that same width and neither measures the value of a self-contained fixed-capacity ranking policy. Carry only the question to the next test.
+
+## Registration 47 • Would a reserved slot work at fixed capacity?
+
+Motivated by 45–46. Same panel, repeatedly examined. Last development test of this shortlist idea. The primary width four is motivated by the preceding descriptive difference. Here four is the **total budget**. This question and estimator differ from the preceding per-source width. No fitted weight or reranking after looking at scores. No changes to earlier conclusions.
+
+Retain all 1,971 person-months with at least two candidate films, including cases with no subsequent rating. For total budget K in 1,2,4,8, use the smaller of K and candidate count. Freeze all but the final slot according to graph probability, breaking ties by opaque film ID ascending. Fill the one remaining slot from all unselected films, comparing graph probability, augmented probability, own expected stars, logged platform score and a uniform draw in expectation. Resolve all second-stage ties by graph order. Even K=1 can thus differ from 42 for direct forecasts. Report the number with more candidates than slots, changes, gains and losses over graph, total ratings captured (primary) and person-months with a rating captured. The latter counts at most one and may hide displacement of a second hit.
+
+At K=4, F1–3 predict the expected-stars slot captures strictly more total recorded ratings than the graph, platform and uniform alternatives respectively. F4 predicts fewer than ten hit differences against the graph. F5 requires all deterministic pooled counts and the two uniform expectations to reproduce in an independently written scorer at every width (exact integers, absolute tolerance 10⁻⁹ for expectations). Stop on discrepancies. For further study require F1–3 and F5, at least ten discordances, a strict win over augmented probability and all gains positive against each comparator after every single user and month deletion with fixed predictions. Show all widths and dates versus graph. No practical or causal deployment claim. Do not use other widths to reopen a failure.
+
+```sh
+.venv/bin/python scripts/belief_fixed_audit.py > runs/field/belief_fixed_audit.json
+.venv/bin/python scripts/belief_fixed.py > runs/field/belief_fixed.json
+```
