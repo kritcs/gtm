@@ -75,3 +75,10 @@ The [three-page brief](../docs/six-hour-brief.pdf) covers the two archived studi
 | [59](six_verification.md) | A team can plan checks by the names on which lists disagree. | Outcome-free schedule replay assuming every record can be recovered. |
 
 [Automatic pilot implementation](../docs/automatic-pilot.md) exercises the donor requirement, graph ablation, operator, matched exchange, time locks and blinded verification on fictional data. The primary missing evidence remains a founder forecasting other people's new account actions before independently tracked outcomes. The supplied graph evidence cannot substitute for it.
+
+### Freeze receipts 3–4 · before any follow-up check
+
+|Origin UTC|Sealed UTC|Eligible|Slots|Failed item reads|SHA-256|
+|---|---|---:|---:|---:|---|
+|18:27:00|18:22:47|37|8|0|3b4daa177e5bededb09b6b38512c186ab654cc223f0a5336817daf38c7dad7cb|
+|18:57:00|18:52:48|28|6|0|5de7708ea23d2dc2a5b300c224355aa7619393f7b58d97b67bfee5904fa24a3f|
