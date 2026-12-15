@@ -33,3 +33,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 5 exploration | P1 product-level event density, P2 expected random hits below .10 | H3 H4 S5 hold, R4 fails, Rust stopped | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 6 exploration | P3 early product screen on three disjoint older launch cohorts | P1 missed minimum product count, P2 held | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 7 exploration | P4 correct department beats activity and swaps, P5 quarter interchangeable | P3 held for 728 earlier products | Exploration |
+| 2026-12-15 | ChatGPT | Sprint 8 exploration | Learned history beats two controls, <20% coverage and >90% empty 20-label episodes | P4 held, P5 failed. | Exploration |
