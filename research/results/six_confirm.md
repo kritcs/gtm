@@ -33,11 +33,11 @@ PYTHONPATH=runs/six/lib .venv/bin/python -m scripts.six_confirm
 
 ## 56 · Scoring (written after the run)
 
-Frozen in `009f640`. **C1 unresolved.** All 18 cells ran. The richer lists cover 4,838 eligible person-category pairs from 999 entrants. There are 3,944 observed outcomes including 451 positives and 476 allocated slots. Changing the shortlist promoted 22 known positives and displaced 17. Seventeen promoted outcomes and nine displaced outcomes are unknown. Counting raw slots without equal weighting, the difference could be as low as −4 or as high as +22 hits. The primary averages below weight cells equally, so they differ slightly from dividing totals by 476.
+Frozen in `009f640`. **C1 unresolved.** All 18 cells ran. The richer lists cover 4,838 eligible person-category pairs from 999 entrants. There are 3,944 observed outcomes including 451 positives and 476 allocated slots. The 74 replacements promoted 22 known positives and displaced 17. Seventeen promoted outcomes and nine displaced outcomes are unknown. Counting raw slots without equal weighting, the difference could be as low as −4 or as high as +22 hits. The primary averages below weight cells equally, so they differ slightly from dividing totals by 476.
 
 | Individual compared with | Changed | Known net per 100 | Missing-report range per 100 | Worst deletion lower | Empty comparisons |
 |---|---:|---:|---:|---:|---:|
-| Rich B | 16.02% | +1.06 | −.88 to +4.59 | −1.10 | 1 |
+| Rich B | 16.02% | +1.05 | −.88 to +4.59 | −1.10 | 1 |
 | Matched exchange revision | 21.30% | +2.02 | −.94 to +6.41 | −1.41 | 1 |
 | Simple | 8.89% | −.78 | −2.73 to +2.90 | −2.77 | 2 |
 | Equal-count F revision | 7.63% | −1.27 | −3.02 to +1.99 | −3.18 | 2 |

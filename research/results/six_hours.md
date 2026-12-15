@@ -61,3 +61,17 @@ Times in UTC on 15 December. Each hash covers one local frozen JSON snapshot and
 |Origin UTC|Sealed UTC|Eligible|Slots|Failed item reads|SHA-256|
 |---|---|---:|---:|---:|---|
 |17:57:00|17:52:47|30|6|0|bff012edc508418555983c7ea5a3f181216bff3476a7548296e87ee4a76dbaab|
+
+## Evidence collected alongside the live test
+
+The [three-page brief](../docs/six-hour-brief.pdf) covers the two archived studies and the next founder decision. The future public-graph test above is a separate behavioral comparison.
+
+| Study | What changed | Evidence |
+|---|---|---|
+| [50–53](six_purchase.md) | An exact question improves aggregate probability accuracy in development. A smaller list change closes some of the uncertainty from missing outcomes. | Household self-reports, development dates only. |
+| [54–55b](six_transfer.md) | A fitted weight distinguishes paired stress conditions yet loses narrowly to a fixed blend. Free local fitting fares worse. | Training-label restrictions simulated across six familiar categories. |
+| [56](six_confirm.md) | Probability improvement transfers to 2024. The headline shortlist criterion is unresolved. | Three pre-reserved later dates in the same survey. |
+| [57–58](six_attendance.md) | The exact offer adds little over nearby hypothetical offers. A single forecast improves error over recorded history. | Recorded visits to one facility in the following semester. |
+| [59](six_verification.md) | A team can plan checks by the names on which lists disagree. | Outcome-free schedule replay assuming every record can be recovered. |
+
+[Automatic pilot implementation](../docs/automatic-pilot.md) exercises the donor requirement, graph ablation, operator, matched exchange, time locks and blinded verification on fictional data. The primary missing evidence remains a founder forecasting other people's new account actions before independently tracked outcomes. The supplied graph evidence cannot substitute for it.
