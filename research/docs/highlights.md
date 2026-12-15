@@ -84,3 +84,5 @@ Progress check: has anything been added here recently? (Habit from Nanda's resea
   pairs (82–93% of positives) are scored ≈ 0 by everything. *Tested.*
 - **Shuffled founders helped PC-RFM by ~0.3 lift** (round 4 placebo), so its edge was better few-label learning,
   not trust. *Tested.*
+
+- **Exploration 2026-12-15** Every Stack ID-GNN residual novel hit was own-thread (130/130). Outside those threads, zero of 1,069 appeared in the original top 100. Masked refill remains unidentified. Low-history repeat and new validation MRR differ by >.2 on both TG datasets. Rust 90-day feasibility failed even for a perfect ranking. See results/sprint48.md.

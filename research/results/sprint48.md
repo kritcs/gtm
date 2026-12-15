@@ -10,3 +10,47 @@ Before scoring. Exploratory development only. The existing RelBench results info
 4. **R2** Predict >=200 eligible targets, >=100 distinct target prefixes, >=25% markets with an event, and macro mean min(positive count,100) >0.5 in the family-excluded screen, all required, otherwise fail. Include only markets with >=200 candidates. Report all four gates individually. A pass supports work on development baselines only. If the oracle cannot reach 0.5 extra hits over a baseline the corresponding useful-effect claim is impossible on this cohort. No significance or confirmatory power from raw target count. Retain primary and sensitivity results regardless of direction.
 
 Reproduction commands and scorers in scripts/sprint_*.py. Inspect schemas, filenames and availability only before registration. The downloaded snapshot contains a later period. Filter it at ingestion before any graph computation. Reserve a separate, as yet unexamined family partition for confirmation using a deterministic SHA256 first-byte parity split on the prefix (even = development). R2 counts development targets only. Candidate histories shared across markets are permitted. Do not use labels from held-out target markets for evaluation or tuning.
+
+### Scoring (written after the run) • registration 1, 47a46a5
+
+T1 holds. Saved full validation, five aligned training seeds 5–9. Rows list events and mean sampled reciprocal rank. Validation informed model selection. The source has fewer than five prior events for low history. Official TGB loader separates source and destination IDs. Do not infer real-world reverse links from these IDs.
+
+| Dataset and stratum | Events | Scratch | JEPA |
+|---|---:|---:|---:|
+| Wiki low new | 1,157 | .08356 | .07800 |
+| Wiki low repeat | 1,193 | .37548 | .48308 |
+| Wiki higher new | 1,011 | .05934 | .06577 |
+| Wiki higher repeat | 20,260 | .54334 | .61045 |
+| UCI low new | 528 | .05346 | .05546 |
+| UCI low repeat | 214 | .25575 | .25641 |
+| UCI higher new | 2,817 | .08663 | .08817 |
+| UCI higher repeat | 5,416 | .28024 | .28476 |
+
+Scratch low repeat minus new by seed was .2803, .2917, .3450, .2518, .2908 on Wiki and .2125, .2043, .1855, .1972, .2119 on UCI. The saved ranks do not include per-candidate scores for the count ablation. Its masking prediction remains **unscored**. No new generalization claim from these contrasts.
+
+S1 and S2 hold. Source rows and known hit intersection below. The original column is slice MAP@100 ×100, conditional on users with at least one such target. Lower is the compacted prefix without refilling. Upper fills every freed slot optimally using the remaining relevant items. For first and residual novel remove earlier comment pairs, also remove own threads for outside rows. These are conservative bounds for a frozen complete ranking consistent with this prefix, not a retrained or resampled recommender.
+
+| Stack slice | Users | Positives | Own | Hits | Own hits | Original | Lower | Upper |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| All |758|1517|384|269|245|13.382|13.382|13.382|
+| First comment |684|1294|213|137|137|9.671|10.383|11.806|
+| Residual novel |681|1273|204|130|130|9.498|10.181|11.599|
+| Residual novel outside own |575|1069|0|0|0|0|0|16.166|
+| First comment outside own |575|1081|0|0|0|0|0|16.181|
+
+All 1,069 residual outside targets were existing posts. Zero on the original list does not identify the new-only ranking. The manifest also permits new users. Registration 2 checks their impact and the candidate graph.
+
+R1 holds. All 4,076,154 version rows in the pinned archive carried a usable timestamp. Compressed SHA256 b1eac84dd91b706d0516179482d9da351c7ba9dd9dc751d6450e8f75b477a737. This measures completeness of timestamps within a surviving snapshot, not their validity. 42,806 active candidate packages. 11,445 development targets before degree filtering.
+
+| Rust screen | Markets | Prefixes | Candidate range | Adoptions | Nonempty | Perfect hits/list |
+|---|---:|---:|---:|---:|---:|---:|
+| All cross-package |823|367|42761–42805|184|104 (12.64%)|.224|
+| Exclude same prefix |281|211|42597–42805|116|59 (21.00%)|.413|
+
+R2 **fails**. Counts and prefix diversity pass, prevalence and ceiling fail. The number of eligible targets changes because degree is recomputed. Even against zero hits the proposed .5 improvement cannot be achieved on either development cohort. Stop the 90-day model comparison. No moving the threshold. Reproduce with scripts/sprint_registry.py extract then score on the pinned codeload archive at data/sprint/index.tar.gz, and scripts/sprint_ranks.py with the original TG runs_colab directory.
+
+## Registration 2 • after seeing registration 1
+
+**S3** For eligible Stack users created by T, predict <5% of first comments outside own threads reachable using the full two-hop schema at T. Count authored posts, parents, children, past comment, vote and edit paths. Siblings alone require three hops. Include all edges through T with no fanout or time-order truncation. This is an upper bound on destinations reached by the two-layer sampler under this schema, not an upper bound on arbitrary zero-score tie hits. Check both existing users and all users. **S4** Independent root and join implementation must reproduce all 137/137 own-thread first hits. Report discrepancies before interpretation.
+
+**T2** On both full validation sets, historical destination frequency with a fixed lexicographic repeat boost will raise overall sampled MRR and lower new-event MRR versus plain frequency. Both signs required on both sets. Process strictly earlier times, use official validation negatives and average rank for ties, compare event times and groups against saved arrays. Since within-new order is identical by design this tests sufficiency of competition in a controlled example, not whether it explains the trained model. Direction chosen after the published ablation. No training. Source for graph assumptions [reference implementation](https://github.com/snap-stanford/relbench/blob/7c46ce971286841f4c341478d52ed1c18d8b5f0d/examples/idgnn_recommendation.py). Prior log line 163 agrees. Exact original checkout and arguments not preserved here.
