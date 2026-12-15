@@ -9,3 +9,27 @@
 * O3. More than half of products have no reranking gain available.
 
 Report the loss to the 100-slot cap separately. Report exact gains under perfect ranking from previously evaluated expansions. These are upper limits for those sets. They cannot identify the effect of adding candidates with the real scorer fixed. Resolve that by freezing a common historical scorer, changing only the extra candidates, then recording actual entrants and displaced hits. No protected targets or new outcomes. Run scripts/discovery_oracle.py using prior transfer and retrieval outputs.
+
+### Scoring (written after the run) • f0d8daa
+
+O1, O2 and O3 hold. Of 36,865 first buyers, the 100-slot limit excludes 15,468 even with perfect foresight. Of 21,397 attainable hits, 341 are served, 1,041 available but poorly ordered and 20,015 missing from the original set. The outside share of the 21,056 missed attainable hits is 95.06%. Perfectly ordering the current set gains 1.430 hits per product. That gain is zero on 370 of 728 products, including 314 with no retrieved positives and 30 with no buyers at all.
+
+| Origin 2020 | Served | Recoverable inside | Outside after cap | Lost to cap |
+|---|---:|---:|---:|---:|
+| Feb 1 |98|277|7010|2920|
+| Mar 15 |141|469|7653|9945|
+| May 1 |102|295|5352|2603|
+
+The most previously evaluated extensions could add at 100 under perfect ordering was .191 per product for early-buyer similarity, .060 swapped, .555 department, .468 generic and .736 combined similarity plus department. These are additional gains above perfectly ordering the current set. None estimates realized utility with a trained scorer.
+
+## Registration 16 • first GPU experiment, 15 December
+
+Development only. Predict downstream customers for the same early product codes. No newly revealed outcomes at prediction. H&M source purchases and a historical product-code crosswalk only. Reuse training origins Dec 1 and Jan 1. Exactly the same 728 development launches in February, March and May. Do not select by results. Disjoint by first observed launch windows, not by customer. Prior activity labels for one period can become history at the next after resolution.
+
+1. D1. A two-tower retriever adds >404 previously missed positives across 500 fresh slots per product (therefore beats both 341 activity and 404 department). D2. Its direct full-catalog top 100 gets >341 total hits, the historical ensemble's point result.
+2. D3. When the same original scorer orders the original pool plus exactly 500 fresh candidates, the learned extension beats all of unchanged, activity expansion, and department expansion in pooled hits. D4. Its net increase over unchanged exceeds 10% of its added positives (require positive denominator).
+3. Train two 96-hidden, 32-output SiLU towers with a raw inner product. Encode customer counts by department, type and color in three separate 256-bin hashes plus seven purchase features. Hash collisions are a limitation. Use modal observed descriptors and six sale summaries for a product. Each positive competes with 64 uniform active draws with replacement, masking historical customers and known training positives. Train 24 passes, AdamW .002, 512 examples per batch, seeds 17, 29, 43. No early stopping, primary ensemble averages logits, show individual retrieval and direct counts. Tied GPU scores follow torch topk behavior.
+4. Use the same historical boosted scorer fitted as before on the original candidate distribution. No expansion-specific tuning. Compare top-100 net and displaced hits and users entering. Verify every baseline per product before interpreting changes. Report periods separately and product-only paired resampling as sensitivity ignoring shared customers. A retriever could supply positives the old scorer cannot recognize. Avoid inferring an absence of signal if D1 holds and D3 fails.
+5. Local packet preparation and local evaluation. Only indexed features, training positives, eligibility and old pool indices go to a separate GPU. No protected outcomes, free text, customer identifiers, paid API or external LLM. Project cap 20 compute units across this sprint. Do not launch overlapping runtimes. Save prediction arrays outside git. No parameter search, record failures and technical retries.
+
+Run discovery_pack.py, transfer only p0.npz through p4.npz and discovery_gpu.py into a new working directory. Run the latter on an approved GPU. Return out2.npz through out4.npz to runs/sprint/d16. Run discovery_score.py on the local frozen history environment.

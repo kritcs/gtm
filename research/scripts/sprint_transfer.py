@@ -60,9 +60,8 @@ def make_pool(date):
     return db,r
 
 
-def build(date):
-    db,r = make_pool(date)
-    x = db.execute("""SELECT j,u,qty,last_day,active_days,items,online,recent,
+def pool_features(db):
+    return db.execute("""SELECT j,u,qty,last_day,active_days,items,online,recent,
        coalesce(b.q,0) dep_qty,coalesce(b.last_d,-61) dep_recent,
        coalesce(c.q,0) type_qty,coalesce(c.last_d,-61) type_recent,coalesce(e.q,0) color_qty,
        coalesce(b.q,0)/qty dep_frac,coalesce(c.q,0)/qty type_frac,
@@ -70,6 +69,11 @@ def build(date):
        FROM pool JOIN specs USING(j) JOIN prof USING(u)
        LEFT JOIN by_dep b USING(u,dep) LEFT JOIN by_typ c USING(u,typ)
        LEFT JOIN by_col e USING(u,col) ORDER BY j,u""").df()
+
+
+def build(date):
+    db,r = make_pool(date)
+    x = pool_features(db)
     assert len(r)==x.j.nunique() and not x.duplicated(['j','u']).any()
     assert x.groupby('j').size().between(500,1500).all()
     assert db.execute('SELECT count(*) FROM pool JOIN early USING(j,u)').fetchall()[0][0]==0
