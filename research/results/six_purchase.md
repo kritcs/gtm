@@ -140,3 +140,25 @@ PYTHONPATH=runs/six/lib .venv/bin/python -m scripts.six_wide
 .venv/bin/python scripts/six_update_check.py runs/six/wide_revision_dev.csv >runs/six/wide_revision_dev_check.json
 .venv/bin/python -m scripts.six_compare_update wide_revision_dev
 ```
+
+## 53 · Scoring (written after the run)
+
+Registered in `852c89f`. **W1 holds.** All 9,623 combined eligible entrants link to earlier core records. Valid entry fields number 9,620 each for age, education and housing and 9,542 for income. Growth is valid for 9,617. Two reported ages fall outside our rule. The analysis retains missing flags.
+
+**W2 and W3 hold.** Richer B lowers observed Brier from .10662 to .10529. Richer H, F, matched exchange, Bit and Raw score .10558, .10036, .11009, .10235 and .12363. F gains .00493 over B with fifth percentile .00438. F's range relative to Raw is −5.71 to +5.14 per 100. The incremental probability result survives a stronger baseline.
+
+| Revision vs richer B | Changed | Known net per 100 | Worst to best per 100 | Fifth percentile of lower |
+|---|---:|---:|---:|---:|
+| Full F | 60.74% | +7.55 | −3.64 to +19.19 | −5.69 |
+| Individual | 14.35% | +2.96 | +1.42 to +5.31 | +.69 |
+| Simple | 11.21% | +2.74 | +.21 to +4.80 | −.47 |
+| Same change count as Individual by F rank | 14.35% | +3.39 | +.75 to +5.90 | −.13 |
+| Rank by L | 62.04% | +7.69 | −4.62 to +18.44 | −6.61 |
+| Simple with exchanged answer | 11.94% | −.81 | −3.26 to +1.68 | −3.83 |
+| Simple with the bit | 4.14% | +.70 | −.10 to +1.31 | −.54 |
+
+**W4 unresolved.** The simpler revision now has a positive lower endpoint but misses the time stability gate. Its worst wave deletion is −.03 per 100. Simple vs its exchange version spans −.24 to +6.82. Individual's own lower endpoint is more stable (least favorable deletion +.98). Its model predicts follow-up with Brier .14205 vs .14782 using a constant. Yet the direct Individual vs Simple range still includes zero [−.51,+2.24], as does Individual vs matched change count [−1.27,+1.35]. Individual vs F spans −13.92 to +5.11. **W5 holds.** Simple vs Raw changes .76% and spans −.13 to +.29. Avoid asserting any ranking advantage over an informed incumbent.
+
+**W6 holds.** Same 84 cells and 2,657 slots. Replay errors at most 2.23 × 10⁻¹⁶ and 8.89 × 10⁻¹⁶. Primary execution took 148.02 s and about 311 MB peak. A local console preview terminated on a closed pipe after its requested first lines. Both completed JSON reports and the replay results were already on disk. No data rerun.
+
+The individual-response result here is a diagnostic chosen for further evaluation after observing development outcomes. Both revisions will travel to the reserved dates. Neither has earned a method superiority claim.
