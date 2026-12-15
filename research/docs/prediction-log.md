@@ -51,3 +51,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Discovery 20 exploration | F1–3 last-slot pairing feasibility and 60% sensitivity | Pending. Reuses aggregate results. | Development |
 | 2026-12-15 | ChatGPT | Discovery 20 scored | F1 and F2 held. F3 failed. Among 14,560 comparisons only 78 tower or 89 nearby outcomes differed. | Skip H&M manual choice pilot. | Development |
 | 2026-12-15 | ChatGPT | T9 scored and 21 registered | T9 failed. Primary D .03073, M .02848. T10–12 compare equal epochs at 2 and 26. | One seed, reused Wiki validation | Exploration |
+| 2026-12-15 | ChatGPT | Discovery 21 scored | T10 and T12 held. T11 failed. Primary Wiki gaps .00206 at 2 and .01858 at 26. Masking at 26 leaves .00363. | Single seed, reused validation, no test scoring. | Exploration |

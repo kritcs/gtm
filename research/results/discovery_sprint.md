@@ -169,3 +169,17 @@ Run scripts/discovery_pairs.py. These rank pairs approximate a last-slot choice.
 Tower W/L by date were 10/17, 16/13 and 14/8. Nearby ranks gave 8/18, 21/13 and 20/9. Two tower pairs had purchases on both sides. Always replacing gains 2 or 9 hits respectively, which is why performance against keeping alone is insufficient. The 60% sensitivity is positive for both and measures gain against keeping. It assumes equal accuracy in both directions among discordant cases. It says nothing about whether a practitioner could reach that level, what they would do on ties or how many changes a matched placebo would make.
 
 **Decision.** Skip manual elicitation on these retail pairs. Even perfect judgment would improve at most 40 or 49 of 14,560 slot decisions. For a future partner, run the same feasibility screen on earlier launches before requesting expert time. Check the relative cost of an override and a missed opportunity, how many independent units contribute wins and whether more frequent endpoints answer the same business question. The paired workflow is available for a better setting. The reserved products remain untouched.
+
+## Sprint decision • 15 December 2026
+
+**Spend the next expert hour on identifying a higher-information outcome and verifying its historical coverage.** A partner with naturally recorded outcomes on both chosen and unchosen accounts is the priority. First ask for a data dictionary and approximate counts of independent launches, active accounts, positive events and response delay. No customer records are needed for that first check. Then run the paired feasibility screen locally on earlier launches. If the realistic ceiling clears a meaningful cost threshold and projected precision is adequate, freeze the [paired protocol](../docs/paired-advice-pilot.md) before any outcomes or answers are known. Skip a learned per-launch controller until incremental advice is established.
+
+| Question | Finding | Consequence |
+|---|---|---|
+| Can the existing shortlist suffice? | 95.06% of missed attainable hits lie outside it. | Evaluate retrieval and ordering separately. |
+| Does better retrieval deliver more buyers? | 517 extra positives, 33 entering and 35 leaving with the old model. The refitted control also fails to gain from expansion. | Require net gains against the same fitted scorer on the original list. |
+| Can twenty early labels choose a list? | Fewer than five expected actionable switches in 728 launches for each model. | Test zero-feedback value first and investigate pooling across previous launches. |
+| Should a practitioner label retail pairs? | At most 40 gains in 14,560 tower comparisons. | Reject that elicitation plan on this endpoint. |
+| Does repeat competition explain the Wiki gap? | Masking closes 7.35% under overall checkpoint selection and 80.45% at epoch 26 for both. | [Report both comparisons](sprint48.md). The original prediction failed. |
+
+All six discovery registrations and the two Wiki registrations are development analyses. The TG result uses the supervised setup from the CS224W code. It does not test pretraining. We have no empirical result about real expert value. The account read 88.38 compute units at the beginning and 85.87 after shutdown, a displayed decrease of 2.51. Summed T4 lifetimes at 1.32 units/hour suggest roughly 2.65 including setup. Metering can lag. No sessions remained active.

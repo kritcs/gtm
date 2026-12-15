@@ -284,3 +284,20 @@ A follow-up suggested by T9's epoch mismatch on this same development split. No 
 * T12. Counts at 26 remain above scratch at 26 on repeat MRR and improve on counts at 2 on first-link MRR, both excluding selection.
 
 For each arm run scripts/sprint_neural.py into a fresh root with --fixed-epoch 2 for scratch and --fixed-epoch 26 for counts. Run scripts/discovery_epochs.py on the T9 and fresh roots. No extra epochs, threshold adjustments or test scoring.
+
+### Scoring (written after the run) • registration 21, bba3afa
+
+**T10 and T12 hold. T11 fails.** Every cell has identical validation candidates, checkpoint-selection exclusions and first-event flags. Primary sample of 21,621 events includes 1,975 first links. All masked columns keep the same scores while excluding previously linked candidates for first-link queries.
+
+| Model | Epoch | Overall MRR | Repeat MRR | First MRR | First masked |
+|---|---:|---:|---:|---:|---:|
+| Scratch |2|.20858|.22501|.04519|.04618|
+| Counts |2|.81554|.89319|.04312|.05187|
+| Scratch |26|.49277|.53489|.07386|.08034|
+| Counts |26|.81791|.89458|.05528|.07671|
+
+At epoch 2 the first-link gap is .00206. At 26 the gap is .01858, above the predeclared .01537 cutoff. Counts improved from .04312 to .05528 on first links and retained their repeat advantage. For the two new cells, full validation including selection gives overall/repeat/first/masked MRR .20864/.22492/.04751/.04871 at scratch 2 and .81658/.89365/.05399/.07544 at counts 26. Original cells are in T9. No test scoring.
+
+**Why the choice of checkpoint matters.** The following decomposition is descriptive. T9 compared the selected models, scratch 26 and counts 2. Masking closes 7.35% of their gap. Comparing both at 26 instead, the .01858 gap becomes .00363 after masking, a reduction of 80.45%. At 2 the small gap actually reverses to −.00569. The T9 failure stands. Attributing a stable fraction of first-link degradation to repeat competition would be misleading. Selecting checkpoints using mostly repeat events can also give a different first-link result than comparing models after equal training. Identical early scratch logs, but the counts rerun differed by up to .0000221 in training loss and .000364 in selection MRR over the seven shared epochs. The two counts checkpoints come from separate runs. Training noise, the changed scorer input and model selection are still possible explanations.
+
+**Next test if pursuing this thread.** Freeze a trained base and add a repeat-only adjustment that is exactly zero on every unseen candidate. Verify identical masked ranks by construction. Compare it to jointly fitted counts at the same training durations and under separately declared selection objectives. Replicate across seeds and a second development graph before making a general claim. A single reused Wiki validation split cannot validate a founder prior.
