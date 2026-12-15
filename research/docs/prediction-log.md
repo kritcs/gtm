@@ -63,3 +63,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Audience 30 scored | S1–3 held. Accepting signed forecast IDs resolves all 83 selected flags with zero changes to probabilities. | No change to original conclusions. | Archive audit |
 | 2026-12-15 | ChatGPT | Field 31 | X1–4 cross-person transfer using finite-population expectations on two retail designs and MovieLens | Pending | Development |
 | 2026-12-15 | ChatGPT | Field 32–34 | C1–4 time-ordered equal-input questions, R1–3 two-window retail, M1–3 first recorded ratings. Frozen before scoring. | Pending | Development |
+| 2026-12-15 | ChatGPT | Field 31–34 scored | X1–4 held, both C1 failed, C2–4 held, R1–3 held, M1 and M3 held, M2 failed. | See results/field_sprint.md | Exploration |
+| 2026-12-15 | ChatGPT | Field 35–36 | Earlier MovieLens release and exact synthetic verification of split identities. | Pending | Replication and theory |

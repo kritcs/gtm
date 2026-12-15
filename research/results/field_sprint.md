@@ -115,3 +115,109 @@ Pool all eligible movie-dates equally. Predictions are independent directional c
 3. Choosing R when R0>K0 and K otherwise gains at most zero later hits above the better pooled fixed list. Report differences against both fixed lists. Positive gain fails this prediction.
 
 Stop and document invalid archive, absent follow-up through the final horizon, invalid lists or no usable markets. Report the number of rows with unequal totals in both halves. If none, treat recurrence as unsupported even if the numerical checks hold. Advance the temporal rule only if opportunity, excess above shuffle and gain over both fixed lists are all strictly positive with at least one such informative row. Otherwise stop. No changing the dates, history bands, ranks or tie rule after inspection. Shared users, repeated movies, unequal activity and depletion of first raters limit interpretation. The shuffle mean is descriptive, with no independence or significance claim.
+
+## Scoring (written after the run) • registrations 31–34, 24f3b02
+
+### 31 • Learning from one half and scoring the other
+
+**X1 and X2 hold for both retail comparisons. X3 and X4 hold.** The difference between the lists came largely from launches with exactly one success among their forty distinct accounts. Those launches contribute zero to the fair-tie rule's gain above a coin. This is a deterministic statement about that rule and sampling design. A person with other information could still make a valuable prediction.
+
+| Decision panel | Launches or movie-dates | No hits | One hit | Two or more | Sum of absolute hit differences | Share from one-hit decisions |
+|---|---:|---:|---:|---:|---:|---:|
+| Retail, learned retrieval |728|660|58|10|66|87.9%|
+| Retail, nearby ranks |728|653|64|11|79|81.0%|
+| MovieLens 1M |6,879|4,868|1,367|644|2,150|63.6%|
+
+**Expected additional hits** after sampling ten accounts per side. The totals are expected values across all possible support draws. The hindsight column lets a chooser see the remaining labels and compares it with the stronger pooled fixed action. A wrong answer means borrowing the decision from another launch or movie on that date.
+
+| Panel | vs keep | vs replace | vs coin | vs wrong answer | vs better fixed | Hindsight over fixed |
+|---|---:|---:|---:|---:|---:|---:|
+| Learned retrieval |−.43|−1.43|−.93|−.94|−1.43|17.61|
+| Nearby ranks |3.25|−1.25|1.00|.90|−1.25|18.55|
+| MovieLens 1M |−46.23|78.77|16.27|6.79|−46.23|552.50|
+
+Five per side also lost to the stronger fixed list by 1.44, 2.58 and 78.60 hits respectively. It scored −.70, +.73 and +7.01 relative to wrong answers. In movies, a positive comparison with the wrong answer coexists with a substantial loss to simply keeping the activity list. A matched control detects targeting. It does not establish practical value.
+
+### 32 • Can the source be distinguished, and can the winner be predicted?
+
+**C1 fails on both. C2–C4 hold on both.** The prior leader kept the current list throughout. The card model beat this deployable rule by six or ten hits but lost to the best fixed or automatic policy measured over the two later dates. These are distinct hurdles.
+
+| Source and period | Decisions | Keep | Replace | Sum | Prior cohort | Earlier ridge | Rolling leader | Card | Perfect |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tower March |238|142|145|146|142|143|142|145|154|
+| Tower May |250|107|113|114|113|113|107|110|120|
+| Tower pooled |488|249|258|260|255|256|249|255|274|
+| Nearby March |238|142|150|142|142|142|142|147|160|
+| Nearby May |250|107|118|107|118|106|107|112|126|
+| Nearby pooled |488|249|268|249|260|248|249|259|286|
+
+The learned-retrieval card switched on 244/488, scoring −.86 vs the exact matched expectation and −.97 vs forced wrong donors. Nearby switched on 228/488 and gained 1.42 and .83 respectively. Ordinary permutation upper-tail frequencies were .7282 and .3828. Of the 404 movable observations per source, only 26 and 34 respectively had nonzero hit differences in strata with mixed actions. The two historical reference choices from registration 26 scored 260 each.
+
+**Blinding matters.** A separate classifier inferred which side came from the alternative generator on 84.0% of tower cards and 57.2% of nearby cards. Its predicted probability reached .80 for one side on 23.0% and .61% respectively, with confident and correct fractions of 23.0% and .20% of all cards. Side recognition remained 85.7%/82.4% and 57.1%/57.2% on the separate dates. These are diagnostic accuracies for a classifier. No human was tested. Randomizing A/B and removing labels can leave distinctive distributions visible. Any prospective study should test whether a source-aware automatic baseline can explain the observed benefit.
+
+### 33 • Little evidence that the early winner repeats on retail
+
+All six directional predictions hold. The 728 products, first-purchase identities, legacy policy flags and original 361/357 scores passed the frozen checks. No source met the rule to advance. The 20 slots differ per audience and the common 80 are excluded here.
+
+| Source | Early K/R | Late K/R | Non-tied early / late | Non-tied twice | Same / opposite | Signed T | Cross-person T |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Tower |17/25|23/17|36/35|5|1/4|−4|2|
+| Nearby |17/32|23/17|45/37|8|5/3|2|0|
+
+For tower, the date, matched and depletion reference means were −.033, −.085 and −.125, with upper-tail frequencies .9993, .9982, .9812. For nearby the means were .083, .215 and −.196 with frequencies .1642, .2140, .3379. The test has little opportunity to distinguish effects. The decision uses all early events over forty accounts and therefore asks a different question from a twenty-label audit.
+
+| Source | Keep | Replace | Sum | Previous | Ridge | Follow early | Follow by date | Best single policy by date, chosen separately |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| Tower |23|17|21|19|20|18|7, 6, 5|12, 8, 6|
+| Nearby |23|17|23|27|20|23|10, 8, 5|12, 9, 7|
+
+Tower date overlaps were 1,2,2 with T −1,−2,−1. Nearby overlaps were 1,5,2 with T −1,1,2. The decision hurdle is the best single pooled policy. Training 22.91 s, origin planning 2.51/2.48/2.63 s, outcome extraction .065/.068/.064 s, checks and export .51 s, total process time 33.01 s, maximum RSS 1.59 GB on this run.
+
+### 34 • Transfer and decision value differ on first ratings
+
+M1 holds, M2 fails and M3 holds. The pooled signed comparison exceeded its same-date expectation. The direct tie-to-K policy **tied** the stronger pooled fixed action at 504 late ratings. The preregistered rule to advance fails. The 438-hit hindsight advantage is over the late fixed list and has a different denominator from registration 31.
+
+| Earlier raters | Movie-dates | Early K/R | Late K/R | Differ twice | T | Same-date mean | Hindsight gain | Follow vs keep / replace |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|5–50|2,292|83/67|49/21|9|−4|−2.84|21|−6 / 22|
+|51–500|2,400|359/284|139/173|63|10|2.89|125|5 / −29|
+|501+|2,187|672/511|314/310|167|24|3.31|260|3 / 7|
+|All|6,879|1,114/862|502/504|239|30|4.23|438|2 / 0|
+
+**An unexpected dependency.** T ignores early ties. Giving each tie a fair coin would change the expected gain above best fixed to (T−|ΣD1|)/2 = 14. Always using R for ties instead gives +28. This is post-run arithmetic for this panel. It neither reverses the original gate nor licenses selecting the favorable default. A future evaluation should report how many decisions actually came from feedback and what the fallback contributed. Tests on a second dataset and a historical fallback must keep all results.
+
+## Registration 35 • MovieLens 100K replication
+
+15 December 2026. Frozen before inspection of any 100K outcomes. Only archive hashes and publisher documentation consulted. The known 1M results motivate the predictions. This earlier collection tests a fixed rule on a different release of the same platform. It cannot establish independence of users or platforms.
+
+### Data and permitted use
+
+[GroupLens MovieLens 100K](https://grouplens.org/datasets/movielens/100k/), [archive](https://files.grouplens.org/datasets/movielens/ml-100k.zip) in data/field/ml-100k.zip. Verified [publisher MD5](https://files.grouplens.org/datasets/movielens/ml-100k.zip.md5) 0e33842e24a9c977be4e0107933c0723. Local SHA-256 50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229. Credit F. Maxwell Harper and Joseph A. Konstan (2015), [The MovieLens Datasets: History and Context](https://doi.org/10.1145/2827872). The [bundled README](https://files.grouplens.org/datasets/movielens/ml-100k/README) permits research, requires acknowledgment in publications and forbids implying endorsement. No redistribution without separate permission. Commercial or revenue-bearing use needs prior GroupLens faculty permission. Keep raw data and row outputs local. No endorsement implied.
+
+### Frozen design
+
+The publisher gives September 19, 1997 through April 22, 1998. Use every UTC month start with both complete 28-day windows on the calendar, November 1 and December 1, 1997 and January 1, February 1 and March 1, 1998. Require 100,000 valid unique rating pairs, 943 users with at least 20 ratings each, 1,682 movies, binary metadata for all 19 genre fields (including unknown), stars 1–5, timestamps covering the analysis horizons and within the published dates allowing April 23 UTC for local time. Stop on failed validation, duplicate pairs, invalid lists, no usable markets or missing same-date donors in the pooled analysis. Never shift dates or backfill.
+
+Reuse registration 34's list builder and tie order unchanged. At each origin count distinct prior raters with timestamps strictly before origin. Require activity in the preceding 28 days including the lower endpoint. Within each of 5–50, 51–500 and 501+ select up to 100 movies by descending recent distinct raters before checking list feasibility. Exclude prior target raters and require at least 40 remaining recently active users. K takes the 20 most active by recent distinct movies. R takes the next 20 by recent count sharing any target genre, breaking ties by K order. Movie and activity ties use the original ml-1m token order for reproducibility. Account exports use the first 24 hex digits of SHA-256 of ml-100k/user/ID to avoid cross-file ID confusion. Pseudonyms do not anonymize users.
+
+Freeze before matching future events. Count first recorded ratings of any stars in days 0–13 and 14–27, no replenishment, retaining zeroes. Outcomes measure submissions only. Retrospective selection for total ratings and demographic completeness, static tags of uncertain vintage, possible batch submissions, incomplete follow-up, depletion and shared people and movies limit inference. No claims about purchases, exposure, expert advice or causality.
+
+### Predictions and gates
+
+Pool movie-dates equally. Report dates and bands separately, with controls recomputed in each subset. Empty subsets give count zero and singleton dates in a subset make its matched comparison unavailable. Use K on ties for both primary rules. Report a fair coin in expectation (registration 31's original split rule) and R on ties as sensitivities. No changing the primary after scoring.
+
+1. P1 predicts positive late hindsight gain, sum of per-movie-date maxima minus the better fixed total.
+2. P2 predicts T = sum sign(R0−K0) × (R1−K1) above its exact date permutation mean, the sum over dates of summed early signs times mean late difference.
+3. P3 predicts at most zero gain following the early winner on late outcomes over the better fixed total.
+4. P4 predicts positive cross-person gain above matched answers.
+5. P5 predicts at most zero cross-person gain above the better fixed total.
+
+For cross-person comparisons use all 28 days. Independently sample ten of twenty people on each side without replacement and choose by observed successes. Score only the other ten on the chosen side. Integrate both hypergeometric counts exactly as in registration 31. Compare against each fixed side on the same held-out people and the expected action of a uniformly chosen different movie on the same date, preserving expected switch volume. Within a support tie the held-out difference equals the original difference. This is a hypothetical information test, unavailable at launch.
+
+Each prediction holds exactly as stated and otherwise fails, treating differences within 1e−9 of zero as zero. Advance the temporal rule only with positive late opportunity, positive signed excess, a row with unequal sides in both windows and strictly positive late gains over both fixed lists. Advance the hypothetical cross-person rule only with strictly positive gains over matched and both fixed lists. Otherwise stop each respective direction. These descriptive screens do not test statistical significance.
+
+From research run synthetic tests with `OMP_NUM_THREADS=2 .venv/bin/python -m pytest -q tests/test_field_replication.py`. After registration run `OMP_NUM_THREADS=2 .venv/bin/python scripts/field_replication.py`. Outputs are a JSON report on stdout plus runs/field/ml100k.csv and runs/field/ml100k_accounts.csv in registration 34 format with source ml100k. Append scoring separately.
+
+## Registration 36 • mathematical verification
+
+The [split theory](../docs/field-theory.md) and [independent audit](../docs/field-proof-review.md) distinguish what can be inferred about conditional value from observed labels. Synthetic verification only. No real predictions. Run `.venv/bin/python scripts/field_proofcheck.py` with exact fractions. Require that (i) for all two-sided binary vectors with 2–4 people per side and every proper nonempty balanced support, the moment, means and coin formula reproduce explicit partition averages, (ii) for 2 or 3 per side on independent Bernoulli grids with risks 0, .5 or 1, the heterogeneity penalty and conditional value inequality hold at every monotone threshold, and (iii) the moment bounds hold on the enumerated latent mixtures and the counterexamples have their stated values. Any discrepancy fails the check. Small unit tests ran in development. Passing finite examples cannot prove the general theorem.
