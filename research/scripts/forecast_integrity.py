@@ -40,7 +40,7 @@ def valid(stamp):
         return False
 
 
-def ingest(db, meta, files):
+def ingest(db, meta, files, forecast_number=number):
     db.executescript("""
         PRAGMA cache_size=-32768;
         PRAGMA temp_store=FILE;
@@ -57,7 +57,7 @@ def ingest(db, meta, files):
                     "ifp_id","user_id","timestamp","fcast_date","ctt",
                     "fcast_type","forecast_id","answer_option","value"))
                 c["rows"] += 1
-                uid, num = number(u), number(fid)
+                uid, num = number(u), forecast_number(fid)
                 ok = valid(s)
                 c["bad_shape" if F.day_invalid(s) else "valid" if ok else "bad_calendar"] += 1
                 c["date_disagrees"] += int(ok and s[:10] != d)
@@ -242,7 +242,7 @@ def check(raw, meta, full, prefix, rows):
                 **result)
 
 
-def main():
+def main(forecast_number=number):
     F.inputs()
     with (F.DATA/"2917330").open(encoding="latin1",newline="") as f:
         questions = list(csv.DictReader(f))
@@ -253,7 +253,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         db = sqlite3.connect(Path(tmp)/"audit.db")
         files = [(i,F.DATA/str(2917350+i)) for i in range(1,5)]
-        flows = ingest(db,meta,files)
+        flows = ingest(db,meta,files,forecast_number=forecast_number)
         full,prefix,users = replay(db,meta)
         db.close()
     source = F.OUT/"forecast_scores.csv"

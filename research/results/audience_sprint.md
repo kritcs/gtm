@@ -260,3 +260,31 @@ Only the first command after export was exercised here. Six synthetic tests pass
 The 22 and 26 scores are known. A reviewer asked whether any panel with sparse purchases would give a valuable perfect chooser. Test this with a deliberately simple reference distribution. Freeze the number of first buyers among the forty distinct accounts of each launch. Reallocate purchases uniformly at random within those forty slots. Generate 50,000 draws, seed 28121, treating launches independently. Preserve zero rows. Recompute the best fixed choice within each draw. Hold the historical actions fixed even where they depended on earlier outcomes. This is a reference for the magnitude of hindsight selection, not an exact test of historical policy performance. Shared buyers, conditional purchase propensities and timing can violate exchangeability.
 
 N1 predicts the observed gain of perfect selection above the pooled best fixed lies inside the central 95% reference interval. N2 predicts that gains of the observed source-specific leaders above the better fixed choice are at most the reference 95th percentile. Use summed scores for tower and previous date for nearby. Report both predictions separately per source. The leaders were chosen using this panel. A high percentile would still require fresh trials. Run `.venv/bin/python scripts/audience_noise.py`.
+
+## Scoring (written after the run) • 28 and 29
+
+### 28 • Recorded prefixes reproduce predictions, while the identifier check fails
+
+I1 fails, I2 holds, I3 fails. The original 131 scored questions, labels, panels, matches and probabilities reproduced. No panel among 142 with enough eligible responses changed after discarding later records. No malformed timestamp or date disagreement appeared among 167,172 retained question-user groups. The selected identity screen flagged 83 target rows and 83 donor rows, leaving 48 jointly unflagged. That is a failure of the strict check. It does not establish corruption. The numeric parser only accepts unsigned digits and the first survey file contains negative integer forecast IDs. Of 308,232 rows in that file, 308,230 failed that spelling criterion. Other files also have reused IDs under the specified key. No score was changed to compensate.
+
+Across 210 candidate donor prompts, 191 lacked the literal date window and 19 started the specified window too early. All 617 opening and planned closing dates parsed. Unparsed suspension and closure fields including missing values numbered 35 and 119. A timestamp sanity check cannot establish when an event became knowable.
+
+Deleting the largest matched family (15 questions) leaves positive reductions for all six comparisons. For panels A/B, reductions versus rate were .0053/.0061, text .0183/.0191 and misplaced .0094/.0102. The pooled signal is sensitive to year.
+
+| Opening year | Questions | Rate minus A / B | Text minus A / B | Misplaced minus A / B |
+|---|---:|---:|---:|---:|
+|2011|40|.0554 / .0598|.0564 / .0607|.0661 / .0704|
+|2012|85|−.0074 / −.0028|.0066 / .0111|−.0061 / −.0016|
+|2013|6|−.0448 / −.0650|−.0302 / −.0504|−.0273 / −.0475|
+
+No later opening year met the original inclusion rules. Do not interpret the small 2013 cell as a performance trend.
+
+### 29 • Random allocations produce a similar ceiling
+
+Both N1 and N2 hold for each source. The learned retrieval comparison produced 32 possible additional hits over the stronger fixed policy. Random assignment of the same buyers among the forty slots gave a mean of 31.27, median 32 and central 95% range 25–36. For nearby ranks the observed 35 compares with mean 34.06, median 34 and range 27–39. The summed rule gained five over best fixed and the previous-date rule gained two. Both reference 95th percentiles were five.
+
+**Implication.** The oracle knows realized purchases. Even exchanging completely indistinguishable groups creates hindsight gains. The 70% scenario effectively assumes the very skill under investigation. A future screen should use an out-of-time choice and require a deployable improvement before calling a pattern predictable. These calculations cannot rule out extra information held by a real practitioner.
+
+## Registration 30 • forecast identifier spelling
+
+Post-audit diagnostic. Keep 28 as scored. Compare the identical replay with forecast IDs accepted as optional minus followed by ASCII digits, canonicalized with integer conversion. User IDs, raw spellings in the collision key, selected responses and all other checks remain unchanged. S1 predicts more than 48 jointly stable rows, S2 predicts no changed panel probabilities on 131, S3 predicts fewer than 1% unparsable forecast IDs in each of the four files. Score independently. No new exclusion-based performance tests. Run `.venv/bin/python scripts/forecast_signed.py`. A spelling change alone cannot certify identity.
