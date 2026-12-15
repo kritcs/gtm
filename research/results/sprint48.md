@@ -169,3 +169,22 @@ Use strictly earlier timestamps, three plain destination features (log1p frequen
 ### Implementation note for registration 10
 
 The first UCI run stopped at the candidate range assertion after fitting. Official negatives include destination IDs higher than any observed destination through validation (UCI 3798 vs 3633, Wiki 9226 vs 9210). The earlier T2 allocation used the dataset ID extent. Allocate space for all supplied validation negatives and use the loader's actual source offset, not the smaller maximum source through validation. No candidate removed, no changes to clocks, scores, zero histories or decisions. T3 concerns which side these IDs are on, not whether they have appeared before.
+
+### Scoring (written after the run) • registration 10, a9d06b4
+
+T3 and T4 hold. T5 **fails** across both. Wiki alone clears the threshold narrowly. On this role-separated graph a source's neighbor IDs and destination's neighbor IDs are disjoint. Two direct count terms are inactive for a genuinely new pair by definition, regardless of history truncation. Joint fitting can nevertheless alter every other coefficient.
+
+| Data and metric | Plain | Joint counts | Frozen plain + fitted count term |
+|---|---:|---:|---:|
+| UCI overall | .15780 | .32335 | .35235 |
+| UCI first | .06108 | .00860 | .02691 |
+| UCI first after mask | .06661 | .01999 | .06661 |
+| Wiki overall | .15068 | .80102 | .80840 |
+| Wiki first | .04284 | .02468 | .03259 |
+| Wiki first after mask | .04429 | .03630 | .04429 |
+
+UCI D=.05248, M=.04662, D/2−M=−.02037. Wiki D=.01816, M=.00799, D/2−M=.00109. About 11% and 56% of the respective first-event declines disappear on masking. The diagnostic changes within-new ordering through joint refitting. The separate frozen model beats joint on both overall and first point metrics. This last observation was not predicted.
+
+## Registration 11 • robustness on reused validation data
+
+Re-run the unchanged T3–T5 learner, exposing per-event values. Vary training negative selection with seeds 20261215, 71, 102, 499, 2207. Exclude original TG validation checkpoint-selection rows, identical masks across count models, and report both original and restricted results. This restricted subset is already part of earlier full validation. T6 requires frozen+pair strictly above joint on both overall and first MRR for every draw on both datasets after exclusion. T7 predicts the Wiki interval for D/2−M includes zero. T8 predicts UCI upper endpoint below zero. For intervals average seed contributions first and resample 20 contiguous roughly equal event-count blocks with timestamps kept together, 5,000 samples, percentile 95%. Approximate time sensitivity only, neither independent markets nor a fresh confirmation.

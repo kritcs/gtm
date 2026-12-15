@@ -56,7 +56,7 @@ def ranks(scores, use):
     return 1/(1+outrank[1:][use[1:]].sum(axis=0))
 
 
-def score(root, ds):
+def score(root, ds, seed=20261215):
     data, negs, boundary, new, off = load(root,ds)
     mx = 1+max(int(data[:,1].max()),max(int(np.max(v)) for v in negs.values()))
     # Disjoint sides imply N(src) and N(dst) cannot intersect.
@@ -66,7 +66,7 @@ def score(root, ds):
     sources, dests = defaultdict(deque),defaultdict(deque)
     cu,cv = defaultdict(int),defaultdict(int)
     active = []
-    rng = np.random.default_rng(20261215)
+    rng = np.random.default_rng(seed)
     train, all_rr, masked = [],[],[]
     for t, idx in itertools.groupby(range(len(data)),key=lambda i:data[i,2]):
         idx = list(idx)
@@ -75,7 +75,8 @@ def score(root, ds):
             true[data[i,0]].add(data[i,1])
         if boundary==idx[0]:
             coeff = fit(train)
-            print(ds,'fit examples',len(train),'coefficients',coeff)
+            if seed==20261215:
+                print(ds,'fit examples',len(train),'coefficients',coeff)
             del train
         for i in idx:
             u,v,_ = data[i]
@@ -130,6 +131,8 @@ def score(root, ds):
     print(ds,'plain joint frozen+pair, all/new/masked',a.mean(0),a[new].mean(0),m.mean(0))
     print(ds,'D M D/2-M',gap.mean(),internal.mean(),(gap/2-internal).mean(),
           'T3',True,'T4',a[:,1].mean()>a[:,0].mean(),'T5',gap.mean()>0 and (gap/2-internal).mean()>0)
+
+    return a, m, new, data[boundary:,2]
 
 
 if __name__=='__main__':
