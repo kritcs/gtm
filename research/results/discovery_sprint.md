@@ -62,3 +62,28 @@ The old scorer never trained on the expanded pool. Fit new scorers using the sam
 * Rolling training. Same tower settings and seeds. Train on 2019-11-01 launches to retrieve for December, and November plus December to retrieve for January. November has a truncated 55-day observed shopping history. Every 28-day outcome window used in retrieval training closes before the next origin. In particular the December retrieval predictions do not use December outcomes. The second December packet includes the labels for January retriever training. The prediction call receives features only.
 * D5. With original 20 features, fitting on expanded historical sets gives >339 hits on expanded pools. D6. Adding source flag and log(1+rank in added set) with zero for original candidates exceeds both D5 and 346 hits, the best prior extension result. D7. The source-aware scorer beats itself when restricting it to the original pool, i.e. allowing its additional candidates increases hits. Point predictions pooled with identical historical boosting settings and three seeds, period counts and product-only intervals. This separates changing the training population from changing the candidates at inference.
 * Run discovery_rolling.py prepare locally, then retrieve on GPU with discovery_gpu.py, p5 from d17, p0 from d16, and stripped p1 from d17. Copy out0/out1 to d17 and run discovery_match.py locally. Earlier index keys remain local. Do not access the reserved half.
+
+### Scoring (written after the run) • aa131c3
+
+**D5 holds. D6 and D7 fail.** Training on expanded sets with the same features raises hits from 339 to 357 (+.0247 per product, product-only paired 95% interval −.0082 to +.0591). The same refit restricted to the original candidate pool scores 361. The point gain relative to 339 can therefore be accounted for by refitting. The extra candidates themselves cost four hits at this operating point.
+
+| Model | Feb 1 | Mar 15 | May 1 | Original pool only | Expanded | Positions changed | Entering hits | Lost hits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Refitted |104|141|112|361|357|7,081|37|41|
+| Plus source and rank |97|122|99|364|318|19,046|68|114|
+
+Dates show expanded service. Original pool by date was 112,142,107 and 114,140,110 respectively. Individual seed totals 350,356,350 and 319,320,304. The source-aware ensemble fell short of 357 and the prior department result of 346. Against its own original-pool score, mean change −.0632 [−.1058,−.0206]. Against 357, −.0536 [−.0907,−.0220]. Against the original 341, −.0316 [−.0728,+.0110]. These product resamples ignore common buyers and time shocks. Source and rank changed jointly. The three dates do not establish general harm or identify a particular cause. Only 230 additional positive training examples were available across the two earlier origins.
+
+The shared decision is whether to replace someone on a full list. Asking for more candidates alone misses this opportunity cost. Report both lists with the same fitted weights, and keep a refit-only control.
+
+## Registration 18 • where can twenty audits help?
+
+Reused development predictions, known aggregate gains and losses. No new ranking, outcome collection or tuning. Compare the two lists from each row above, with and without expansion. An audit reveals a fixed retrospective purchase indicator perfectly. No contact effect, missingness or customer response process is modeled. The target is the difference in total hits across the 728 pairwise comparisons, not either list's absolute utility. Sample independently across products, even for shared buyers.
+
+For a product with m replacements, sample without replacement from either the 100+m union or only the 2m disagreements. Cap sample size at the available number. Unused labels are saved. Estimate the per-product sum of signed labels using inverse inclusion probabilities, then sum. Common accounts contribute exactly zero. Compute exact design variance and probability of seeing at least one nonzero signed label. Report n=5 and 20, products with changed hits, labels spent and signal-free markets. Check moments by exhaustive enumeration on a small fixture.
+
+* E1. At n=20 the disagreement design more than halves the standard deviation of the pooled difference for **both** models.
+* E2. Under this design at n=20, fewer than 10% of products on average reveal a nonzero signed label for the plain refit and fewer than 20% for source-aware.
+* E3. At n=20 absolute observed net exceeds twice the design standard deviation for the source-aware model only. This is a signal-to-noise diagnostic using known labels, no hypothesis test. E2 is bounded by known totals, so treat these as design calculations.
+
+Run scripts/discovery_audit.py on the registration 17 output.
