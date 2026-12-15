@@ -42,3 +42,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Sprint 13 scored | See registration 13 | P12–14 held. Similarity adds 139 vs 44 swapped but loses to 341 generic and 404 department. | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 14 exploration | H5 independent score, H6 random tie reference, S6 Stack slot intervention | Pending | Exploration |
 | 2026-12-15 | ChatGPT | Sprint 14 scored | Independent score, tie baseline, Stack | H5 held, H6 failed (13 > 12.61), S6 held by 2 hits. | Exploration |
+| 2026-12-15 | ChatGPT | Discovery 15 exploration | O1 >80% of attainable missing hits outside, O2 reranking gain >=.5, O3 >half no rerank gain | See results/discovery_sprint.md | Reused |
