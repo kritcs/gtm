@@ -45,3 +45,9 @@ Use synthetic codes S01 and A01 style. Keep any lookup key separately at the com
 | Follow-up | startup,account,event,use | Every frozen key exactly once. Use 0, 1 or ? for events. Use 0, 1 or ? for usage among starters, NA otherwise. |
 
 [Scorer](../scripts/belief_pilot.py) · [Tests](../tests/test_belief_pilot.py). The fictional 100-account example has one observed gain and one loss. Unresolved outcomes widen the net range to −1 through +1 over baseline, even though the gain over swapped answers is bounded between +1 and +2. This checks arithmetic only.
+
+## Before choosing a sample size
+
+The [company-level planning calculation](../results/belief_sprint.md) uses a deliberately restricted scenario where each company's two top-five lists differ by at most one hit in total. If 20% of companies see a different hit count and the assisted list wins 70% of those, a one-sided exact sign test at .05 has 23.4% power at 50 independent companies and 78.6% at 200, ignoring costs. The expected gross gain is .08 hit per company. Paying the equivalent of .10 hit per batch would exceed that gain. None of these rates has been observed in startups.
+
+Run `.venv/bin/python scripts/belief_planning.py` for the complete sensitivity grid. Use the real distribution of signed differences, costs, missingness and shared company effects to design a subsequent study. Do not treat 100 cards from five companies as 100 independent replications.

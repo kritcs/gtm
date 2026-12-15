@@ -274,3 +274,26 @@ Let q be the chance of any net hit difference and r the chance the assisted choi
 Take a single fixed sample size N. The informative count M is binomial(N,q), and wins W given M are binomial(M,r). At c=0 use the exact one-sided sign test at .05. At positive c take individual one-sided 97.5% Clopper–Pearson lower limits for q and r, conditional on M for the latter. Accept evidence of positive value only when the lower bound for r exceeds .5 and the product of the lower q with twice the lower r minus one in parentheses exceeds c. At M=0 never pass. The union bound gives a conservative test. Compute the probability of passing by integrating binomial tails over all M. Individual grid sizes are separate fixed designs. Do not repeatedly peek or stop when a result becomes positive.
 
 Use q=.05,.20,.50,1, r=.60,.70,.80 and c=0,.05,.10. Evaluate N=5,10,20,40,50,100,200,500,1000,2000,5000 and report the first grid value reaching 80% power, if any. P1 expects no cell with q≤.20 and zero cost to reach .8 at N=50. P2 expects power >.75 at N=100, q=.50, r=.70, c=0. P3 expects no tested N≤200 to reach .8 at q=.50, r=.70 and c=.10. Each holds exactly under that condition. A price change also changes which test is used, so the contrast is not a pure estimate of cost sensitivity. This is a one-comparator calculation only. Actual studies must preserve larger changes, multiple comparators and dependence. Run `.venv/bin/python scripts/belief_planning.py` after registration.
+
+### Scoring (written after the run) • 48, 5765d84
+
+All three predictions hold. At N=50 with at most 20% informative companies, the largest zero-cost power on this grid is 48.47% (r=.80). For q=.50, r=.70 and N=100, zero-cost power is 86.86%. With c=.10 the largest power for that q,r at tested sizes through 200 is 37.10% at N=200.
+
+The table gives **first tested size** reaching 80% for each assumed cost. The size grid is coarse and binomial thresholds are discrete. A dash indicates no such grid point through 5,000. ‘No margin’ means expected net gain is nonpositive under those assumptions. The script emits the full grid, including impossible cost scenarios.
+
+| Chance of a difference q | Win given difference r | Zero-cost power at 50 | c = 0 | c = .05 | c = .10 |
+|---:|---:|---:|---:|---:|---:|
+|5%|60%|0.69%|5000|No margin|No margin|
+|5%|70%|1.56%|1000|No margin|No margin|
+|5%|80%|3.17%|500|No margin|No margin|
+|20%|60%|8.62%|1000|No margin|No margin|
+|20%|70%|23.40%|500|5000|No margin|
+|20%|80%|48.47%|100|500|—|
+|50%|60%|20.21%|500|2000|No margin|
+|50%|70%|58.13%|100|200|500|
+|50%|80%|91.30%|40|100|200|
+|100%|60%|33.56%|200|500|1000|
+|100%|70%|85.94%|40|100|100|
+|100%|80%|99.75%|20|40|40|
+
+**Implication for recruitment.** If 20% of companies supply nonzero differences and the founder policy wins 70% of them, zero-cost power is 23.40% at 50 and 78.60% at 200. The 500 entry is the next evaluated size. The minimum could be lower. At that q and r the gross expected gain is .08 hit per company. A cost equivalent to .10 hit would already exceed it. These assumptions do not estimate any founder's ability. At N=5 the zero-cost one-sided .05 sign test can reject only with five wins out of five companies. The proposed five-company study is intended to reveal workflow problems and informative opportunity. A convenience sample this small provides unstable rates. Report the full distribution of paired hit differences, including values beyond one, and evaluate a range of rates and costs before sizing an efficacy study.
