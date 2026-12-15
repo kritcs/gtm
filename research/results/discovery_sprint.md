@@ -87,3 +87,28 @@ For a product with m replacements, sample without replacement from either the 10
 * E3. At n=20 absolute observed net exceeds twice the design standard deviation for the source-aware model only. This is a signal-to-noise diagnostic using known labels, no hypothesis test. E2 is bounded by known totals, so treat these as design calculations.
 
 Run scripts/discovery_audit.py on the registration 17 output.
+
+### Scoring (written after the run) • 04fe4ce
+
+**E1 fails, E2 holds, E3 fails.** The estimated difference has lower design noise when sampling disagreements. Neither comparison clears the two-standard-deviation diagnostic at twenty. All numbers below are exact under the specified audit design up to rounding. SD is in pooled hits. Revelation is the expected fraction of products where at least one nonzero signed label is found.
+
+| Refit | Limit | Union SD | Disagreement SD | Union revelation | Disagreement revelation | Labels used on disagreements |
+|---|---:|---:|---:|---:|---:|---:|
+| Plain |5|44.06|28.99|0.41%|1.44%|2,548|
+| Plain |20|20.66|12.43|1.52%|4.13%|7,772|
+| Source-aware |5|74.02|62.23|0.79%|1.67%|3,041|
+| Source-aware |20|35.12|28.89|2.88%|5.19%|10,726|
+
+Union costs 3,640 or 14,560 labels. For the two models respectively, even a census finds zero signed nonzero labels in 675 and 620 products. Only 50 and 99 have unequal hit totals. A product with exactly offsetting hits can reveal a purchase without changing net utility. This diagnostic concerns evaluating fixed lists, a different problem from using early feedback to make a subsequent decision.
+
+## Registration 19 • early signals and later decisions
+
+Reused development data. The within-window timing split has not been scored for these lists. Recreate registration 17 exactly and require the same full-window signed counts for each comparison. For each product freeze both lists at launch. Among the m entrants and m displaced buyers, audit k=min(m,floor(n/2)) uniformly without replacement independently per side at budgets n=0,5,20. One spare at five. Reveal only whether each selected buyer purchased the product in days 0–6. Switch from the original-pool list to the expanded one only if audited entrant successes strictly exceed audited displaced successes. Remove audited accounts from both alternatives. No refilling. Score remaining first purchases in days 7–27. Unobserved earlier purchases earn zero. Common slots cancel. When k=m the choice is immaterial.
+
+Compute exact expectation over audits using a hypergeometric count per side. Given x early hits among k, the expected late hits left on that side are L(1−(k−x)/(m−E)) for E early and L late hits, zero when m=E. This works because first hits are mutually exclusive over the two windows. Report switches with a decision left, expected signed hits relative to never switching and the corresponding always-switch difference. Also compute a ceiling that grants a chooser the actual early and late group counts and the two observed early hit counts, but hides the late labels of the sampled accounts. This is an upper bound for count-only policies. A chooser observing identities can do better.
+
+* E4. At twenty, fewer than 5% of products switch with any positions left under either model.
+* E5. At twenty, for both models the switch rule gains fewer than .01 hits per product over the better fixed choice under the same audit.
+* E6. At twenty, even the privileged count-only chooser gains less than .05 per product over the better fixed choice for each model.
+
+Predictions concern realistic delay in offline replay. No contact intervention or real expert. With the same data, finding a successful alternative rule afterwards would be exploratory. Run scripts/discovery_delay.py.

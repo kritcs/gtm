@@ -67,7 +67,7 @@ def evaluate(x,models):
     return pd.DataFrame(rows)
 
 
-def main():
+def fit_models():
     batches, labels = [],[]
     for i,t in enumerate(TRAIN):
         x = expanded(t,i)
@@ -87,6 +87,11 @@ def main():
             models[name].append(lr.fit(a[:,:count],y))
     del a
     gc.collect()
+    return models
+
+
+def main():
+    models = fit_models()
     rows = []
     for i,t in enumerate(DATES,2):
         r = evaluate(expanded(t,i),models)

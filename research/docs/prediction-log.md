@@ -46,3 +46,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Discovery 16 exploration | D1–D4 learned retrieval vs equal expansions and downstream conversion | O1–O3 held. See results/discovery_sprint.md | Reused development |
 | 2026-12-15 | ChatGPT | Discovery 17 exploration | D5–D7 expanded training and source-aware ablation | D1 held, D2–4 failed. 517 additional positives, 33 gains, 35 losses. | Development |
 | 2026-12-15 | ChatGPT | Discovery 18 exploration | E1–E3 disagreement audit design, development labels already seen in aggregate | D5 held, D6–7 failed. Refitted ensemble 357 vs own 361. | Development |
+| 2026-12-15 | ChatGPT | Discovery 19 exploration | E4–6 week-one audits, weeks 2–4 choice and count-only ceiling | E1 and E3 failed, E2 held. | Development |
