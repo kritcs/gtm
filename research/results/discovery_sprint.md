@@ -144,3 +144,15 @@ This is a targeted check of adjacent work, supplemental to the earlier literatur
 * [Sawade et al.](https://proceedings.neurips.cc/paper/2012/hash/92fb0c6d1758261f10d052e6e2c1123c-Abstract.html) study active model comparison under a labeling budget. [Kossen et al.](https://proceedings.mlr.press/v139/kossen21a.html) develop active testing with bias correction. The sampling idea has prior art. The value here is measuring how many delayed decisions could actually change in this setting.
 
 The narrow open question is whether independently recorded, target-specific advice earns its slot against a competitive table-plus-text baseline and an equal number of matched replacements. A positive result would support incremental decision value in that domain. Establishing that the source contains information unavailable to any model, or that contacting a prospect causes a purchase, would require different evidence. See the [prospective protocol](../docs/paired-advice-pilot.md).
+
+## Registration 20 • is a last-slot pilot worth someone's time?
+
+Planning screen on the same 728 development products. Earlier totals known. No elicitation and no inference about the existence of expertise. Freeze registration 17's plain expanded-training refit on its **original pool** (361 hits). Take incumbents in positions 81–100 in order. Pair them in order with the top 20 new accounts proposed by the two-tower, sorted by this same refit. Use frozen customer-key tie breaks. Benchmark the same protocol with original ranks 101–120 instead. Twenty pairs per launch, no score caliper, no pair exclusions. Common customers across the two experiments do not constitute independent observations. Verify the refit's original and enlarged results against registration 17. The other 80 slots never change.
+
+Write W for entrant-only first purchases within 28 days and L for incumbent-only purchases. A perfect expert can improve by W. An idealized chooser with the same accuracy p on each kind of discordance gains p(W+L)−L, with break-even L/(W+L). Report the equivalent values for a 60% chooser, discordant product counts, periods and the fraction of all questions that could affect performance. This sensitivity assumes symmetry conditional on which side wins. No accuracy is inferred. No claim of formal power.
+
+* F1. For both pairings fewer than 1% of comparisons change hits even with full outcomes.
+* F2. Even perfect overrides gain less than .1 hits per product in both designs.
+* F3. At 60% symmetric accuracy predicted net is nonpositive for tower offers and positive for nearby ranks. Undefined break-even means the corresponding direction fails.
+
+Run scripts/discovery_pairs.py. These rank pairs approximate a last-slot choice. Card quality, matching calipers, independent clusters and human judgment are outside this screen.
