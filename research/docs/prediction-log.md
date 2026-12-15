@@ -57,3 +57,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-15 | ChatGPT | Audience 25 | Independent calculation check with synthetic brute force and exact discrete distribution. | Pending | Validation |
 | 2026-12-15 | ChatGPT | Audience 22–25 scored | 22 both sources passed all three predictions. 23 A1, A3 held and A2 failed. 24 F1 held, F2 and F3 failed. 25 calculations agreed. | Conditional bounds only | Development |
 | 2026-12-15 | ChatGPT | Audience 26–27 | B1–3 test automatic selectors against both alternatives. P1–3 prospective precision under assumed correctness. Existing outcome totals known. | Pending | Development |
+| 2026-12-15 | ChatGPT | Audience 26–27 scored and 28 registered | B1 and B3 held, B2 failed twice. P1–3 held. I1–3 test reconstruction, family and year sensitivity. | Pending integrity check | Development |

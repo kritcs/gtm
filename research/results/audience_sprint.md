@@ -195,3 +195,62 @@ export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2
 ```
 
 Synthetic checks passed (4 tests). Development scoring left to the lead.
+
+## Scoring (written after the run) • 26–27, 90e56ba
+
+### 26 • A simple policy was better than the fitted chooser
+
+**B1 and B3 hold and B2 fails on both sources.** All saved per-launch pair counts reproduced exactly. Total first buyers among the full 100 slots, with actual number of switches in parentheses. Dates are displayed in chronological order.
+
+| Decision rule | Learned retrieval | Ranks 101–120 |
+|---|---:|---:|
+| Keep |361 (0)|361 (0)|
+| Replace |363 (728)|370 (728)|
+| Higher summed scores |368 (304)|361 (0)|
+| Previous finished cohort |360 (490)|372 (250)|
+| Fitted ridge |362 (615)|358 (195)|
+| Perfect knowledge |395|405|
+| Hypothetical 70% correct |375.2|381.3|
+
+For learned retrieval the summed scores won with 108, 146, 114 hits by date. Its within-date random-switch expectation was 361.29 total. The previous-cohort rule won for nearby ranks with 112,142,118. This switches whole dates and its matched expectation is identical. Summed scores for nearby ranks always keep by construction. Ridge achieved 106,143,113 and 110,142,106 versus matched random totals 362.77 and 362.97 respectively. The best observed policy was selected in hindsight from these alternatives. This is a descriptive hurdle and the sparse January ridge is not an exhaustive model of what the card features can predict.
+
+At the assumed 70%, gains above each source's strongest automatic rule are 7.2 and 9.3. If a user can choose either source, compare with 372 across both. Gains shrink to 3.2 and 9.3. This cross-source comparison is additional arithmetic, outside B3. Even with perfect foresight the gains above 372 are only 23 or 33 across 728 decisions. At the [illustrative partner economics](../docs/partner-feasibility.md) of 10 extra hits per 100 answers, both designs fall short. Real business costs and outcomes remain unknown.
+
+### 27 • A likely positive point estimate can still be an inconclusive study
+
+**P1, P2 and P3 hold.** Percentage of 4,000 simulated studies clearing all three one-sided comparisons. Ranges span the two error models. These are scenario outputs, not uncertainty intervals. At 50% correctness the maximum joint and shuffle rejection rates were .375% and 5.95%. No specified null flag fired. At 40% the maximum joint rate was .125%.
+
+| Launches | Tower 60% | Tower 70% | Nearby 60% | Nearby 70% |
+|---|---:|---:|---:|---:|
+|100|1.05–1.10|3.03–3.15|.88–1.53|3.05–4.55|
+|300|2.80|14.98–15.73|2.43–3.43|15.40–15.90|
+|728|6.88–7.75|43.65–47.83|6.50–6.65|40.30–45.03|
+|1,500|18.43–20.25|82.33–86.08|13.23–13.53|72.55–76.98|
+
+Only the 1,500-launch tower design at assumed 70% crossed the planning threshold. This requires either 1,500 distinct businesses or 375 sharing errors over four launches, under the simulation's assumptions. These are hypothetical units, not partners in hand. The comparisons test positive gains against two fixed policies and matched shuffling, without requiring a cost threshold or victory over the strongest automatic system. Registration 25 evaluated the probability of a positive point difference on a fixed panel. Here we require statistical separation across newly simulated blocks. Neither establishes that these decisions are learnable.
+
+## Registration 28 • recorded forecast chronology and concentration
+
+15 Dec 2026. Proposed follow-up frozen in scripts/forecast_integrity.py before archive access by this reviewer. No empirical results here. This reuses the original cohort and scores, so treat it as exploratory. Preserve every F decision and exclusion.
+
+### Predictions
+
+* **I1** predicts exact reconstruction of a nonempty matched cohort, labels, family, future indicator, opening date and donor IDs. Both full and prefix reconstructions must reproduce A, B and misplaced A to absolute tolerance 1e-12. Require identical selected ten records for every target and used donor, unchanged matches and zero selected flags. Any violation fails.
+* **I2** predicts strictly positive mean binary Brier reductions for both panels against each of rate, text and misplaced A after deleting the largest proxy component by matched question count. Break ties by smallest string family ID. Delete target rows only, retaining saved controls, history and donor links. An empty remainder or any nonpositive gain fails.
+* **I3** predicts all six reductions strictly positive in every calendar year of target opening, requiring at least two years. Any exception fails. Report every year including small groups. I2 and I3 require full reconstruction agreement. They describe concentration even when prefix or identity concerns prevent a timing interpretation.
+
+### Audit rules
+
+Recheck all six pinned hashes locally. Count timestamp shape, calendar validity, forecast-day disagreement and integer spellings by survey file before filtering. Missing counter keys mean zero. A numeric forecast ID within survey year must describe one question, user, timestamp, day, arm, type and ID spelling, with at most one row per option. Check even outside potential donors. Compare user spellings across retained donor rows after stripping leading zeros. A selected flag marks a non-ASCII-integer or conflicted selected ID, a user alias, or **any** invalid timestamp or valid timestamp with discordant date for that question-user, including later updates. Padding alone is descriptive. Do not merge IDs or change primary filters.
+
+Recreate F's first record for each literal question-user across all four files, including its empty-string sentinel for malformed stamps. Independently restrict the same stream to calendar-valid timestamps through 23:59:59 on opening day +2, keeping even pre-opening records before selecting the first. Apply frozen pair checks to both streams. Retain at most three rows per earliest tie since any third forces rejection. Recompute each potential donor at its own cutoff, then rerun matching on that pool. Count invalid records dated beyond cutoff separately using parsable forecast dates as clues only. Missing or impossible timestamps cannot establish actual arrival order. The prefix tests dependence on the final export, with no certification of ingest time, zone, individual identity, original wording or event onset.
+
+Report first exclusions overall and for literal future windows, date parse failures including missing values, and donor window losses by first reason. Show retained counts after requiring stable target, donor and match with no selected flags, including surviving future questions. This last subset is diagnostic only. No rescoring selected subsets to rescue F3. Controls use saved rate and text probabilities without refitting or independently verifying those models. Record score CSV hash for provenance. Missing inputs, hash failures or processing errors block assessment.
+
+### Reproduction from research/
+
+Only the first command after export was exercised here. Six synthetic tests passed. Run the second only after registration is committed and the original score file exists. Use local temporary disk with room for SQLite tables and indexes. CPU only, 32 MiB database page cache, disk-backed sorting, streaming survey rows and bounded ten-record pools per question. Peak RSS target below 1.5 GB remains unverified on archive scale. Check maximum resident set size with macOS time. Output contains aggregates and the largest component ID.
+
+    export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+    .venv/bin/python -B -m pytest -p no:cacheprovider -q tests/test_forecast_integrity.py
+    /usr/bin/time -l .venv/bin/python -B scripts/forecast_integrity.py > runs/next/forecast_integrity.json
