@@ -59,3 +59,50 @@ E is the per-member fraction of complete expert ballots voting for reversal. The
 For T3–5 hold only when the entire range supports the prediction, fail when the entire range contradicts it, otherwise unresolved. T1, T2 and T6 fail unless all their conditions hold. For even a narrow recommendation require T1, T2 and T6 plus strictly positive full lower hit bounds over B, M, R, E and W, including every one-month omission. Otherwise stop. With one court, no claims about private knowledge, founders or a general preference for combining forecasts.
 
 Run `.venv/bin/python -m scripts.court_score >runs/third/score.json` after publishing. [Scorer](../scripts/court_score.py) · [Independent probabilities](../scripts/court_reference.py) · [Enumeration](../scripts/court_ties.py)
+
+## 62 · Scoring (written after the run)
+
+**The blend changed the list and gained eight known votes. The registered recommendation fails.** Prior commit `754a060`. 183 slots across the 61 complete cases, 204 across all 68. Five cases used the pooled historical fallback. The score columns use 549 observed votes. Smaller squared errors are better.
+
+| Forecast | Observed Brier | Case mean error | Within-case error | Hit count on complete cases |
+|---|---:|---:|---:|---:|
+| B automatic average | .226493 | .091069 | .135425 | 145 |
+| M corrected binary machine | .327869 | .108075 | .219794 | 134.73 |
+| R historical direction | .209469 | .098049 | .111420 | 145 |
+| E specialist vote fraction | .255920 | .116643 | .139277 | 146.54 |
+| W assignment exchanged | .201768 | .085687 | .116081 | 150 |
+| Flat case mean substituted | .200501 | .085687 | .114813 | 145 |
+| C full blend | **.195260** | .085687 | .109572 | **153** |
+
+The next table compares C to each reference. Changes are positive selection mass across all 204 slots. Known gains and displacements include fractional selections under uniform ties. The last column gives the smallest lower endpoint after dropping any one of seven argument months.
+
+| Reference | Changes | Known gained | Known lost | Hit range | Brier improvement range | Worst omitted-month hit lower |
+|---|---:|---:|---:|---:|---:|---:|
+| B | 35 | 23 | 15 | +2 to +14 | +.01383 to +.04562 | −4 |
+| M | 104.60 | 77.25 | 58.98 | +6.40 to +30.15 | +.10757 to +.16493 | +.12 |
+| R | 37 | 27 | 19 | +2 to +14 | −.00997 to +.02447 | −4 |
+| E | 66.90 | 49.79 | 43.33 | +.40 to +12.52 | +.04401 to +.07580 | −2.20 |
+| W | 36 | 27 | 24 | 0 to +6 | −.00106 to +.01255 | −1 |
+| Flat | 35 | 23 | 15 | +2 to +14 | −.00989 to +.01298 | −4 |
+
+**T1 holds.** Improvement .031234 and minimum .019052 on month deletion. **T2 holds** on the specified observed set by .005241, but the worst deletion gives −.000361 and missing votes can reverse it. **T3 holds** across the roster. **T4 unresolved** because equality remains possible against the exchanged forecast. **T5 fails** in the favorable direction for the blend, with a lower endpoint only .405 votes above the specialist fraction. **T6 holds** across every input vector, exhaustive choice of triples and completion interval. No claim of independent temporal authentication. Re-running a corrected machine actually posted after the term cannot reproduce what a real user saw at forecast time.
+
+### The key confound
+
+A case-wide number can improve squared error without changing a single choice. Substituting a case mean for each named forecast shrinks the nine automatic deviations by half. The observed within-case loss falls from .135425 to .114813 from this operation alone. It would fall by exactly the same amount using **any** common number for that case. The remaining changes are in the case mean (.091069 to .085687) and the additional effect of using the individual answers (.114813 to .109572). Attributing the whole gain to expertise would substantially overstate the evidence.
+
+## Registration 63 · A post-result attribution check
+
+The previous finding motivates an algebra check and two automatic controls. This is **exploratory reuse** of the same outcomes. It cannot confirm a new hypothesis out of sample. Keep the failed recommendation. No search over weights, cases or alternative budget.
+
+Start with B. Define S = (B + mean(B))/2 within each case. S needs no expert and preserves B's mean and its top-three order. For every binary completion the gain of C over B decomposes exactly into B→S (shrinkage), S→Flat (expert case mean) and Flat→C (individual deviations). Compute a separate sharp range for each step. Do not add unrelated interval endpoints. As a second automatic comparator use D = (B + R)/2, which further weights pre-term historical tendencies. It needs no expert and can change order across machine groups. Compare C directly to D. No counterfactual assertions about the effect of eliciting advice.
+
+| Prediction | Rule |
+|---|---|
+| U1 | The expected algebraic consequences of 62 hold. S exactly reproduces Flat's deviations, B's case means and selections on every case, accounting for 60–70% of observed Brier improvement. |
+| U2 | The case-mean step improves Brier over S for the full roster. Strictly positive lower endpoint holds, nonpositive upper fails, else unresolved. |
+| U3 | C improves Brier over D across the full roster. Same interval rule as U2. |
+| U4 | C improves hit yield over D even after deleting any one calendar month. Hold if all seven omitted-month lower bounds exceed zero. Fail if any upper bound is nonpositive. Otherwise unresolved. |
+| U5 | Every pair of Brier and hit intervals equals the result of exhaustive enumeration within each case. Every observed component and total telescopes exactly. |
+
+U1 and U5 require all equalities and stated limits. U1 is a known-answer check. Use the locked vector feeds from 62 and run `.venv/bin/python -m scripts.court_shrink >runs/third/shrink.json` after commit.

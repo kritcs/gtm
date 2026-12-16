@@ -116,3 +116,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 61a | Same four rules, repair one delimiter and one surname spelling. | Pending | Same local pages. |
 | 2026-12-16 KST | ChatGPT | 61a scored | D1–4 hold after transcription repair. | 61 complete of 68 eligible. | 329 complete vectors matched. |
 | 2026-12-16 KST | ChatGPT | 62 | Expert forecasts of other people. Does the individual assignment matter beyond the case mean? | T1–6 pending | [Frozen contrasts](../results/third_party.md). |
+| 2026-12-16 KST | ChatGPT | 62 scored | T1, T2, T3, T6 hold. T4 unresolved and T5 fails. | Stop. | [153 vs 145, unstable under deletion](../results/third_party.md). |
+| 2026-12-16 KST | ChatGPT | 63 | Separate automatic shrinkage from the case average and individual specialist answers. | U1–5 pending | Exploratory after 62. |
