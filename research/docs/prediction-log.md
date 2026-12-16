@@ -121,3 +121,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 63 scored | U1 and U5 hold. U2–4 unresolved. | 65.99% observed mechanical share. | [Same cases, exploratory](../results/third_party.md). |
 | 2026-12-16 KST | ChatGPT | 64 | Verify a single 90-day ForecastBench survey cohort, clocks, genuine coverage, medians and resolution agreement. | A1–5 pending | [Intake](../results/expert_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 64 scored | A1–4 fail, A5 holds. | Stop. | [All 105 available processed crowd rows flagged imputed](../results/expert_transfer.md). No predictive scores. |
+| 2026-12-16 KST | ChatGPT | 64b | Original files and an explicitly different three-model median. | I1–5 pending | [No horizon or roster changes](../results/expert_transfer.md). |
+| 2026-12-16 KST | ChatGPT | 65 | Does the blend improve on assigning exactly the same scores in model order? | R1–8 pending, only if 64b clears. | [Same five source budgets](../results/expert_transfer.md). |

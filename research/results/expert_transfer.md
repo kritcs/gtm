@@ -29,3 +29,35 @@ All must hold for the planned comparison as written. Report failures before any 
 All 817 expert responses had valid probability ranges. There were 5,480 public responses. At least one out-of-range answer occurred on 31 public questions. Neither panel contained duplicated respondent keys within questions. Among the 105 matched processed questions, each panel had two median discrepancies, in addition to the five absent rows per processed file. The original public check skipped invalid groups before checking their medians. The separate diagnosis on all 105 used unmodified values solely for reproducing medians. A temporary inventory command also encountered a list-valued ID on combination records. Restricting the diagnostic to the singleton roster fixed the lookup.
 
 **The decisive failure** is that the processed LLM median with news has 105 records flagged imputed and five absent. The naive forecaster has 105 unflagged records and five absent. The aggregate cannot substitute for the intended forecasts. We inspected file availability and imputation markers only. No scoring against outcomes. Check the original submissions before making any additional registration. The processed download used for this test has SHA-256 `54334504f900d7a130e124ce28c7287e8961228a39e15033fb9f1b9c227a0b95`.
+
+## Registration 64b · New comparator from original submissions
+
+The [original archive](https://www.forecastbench.org/assets/data/forecast-sets/forecast_sets.tar.gz) streamed locally with digest `2562bac3f6f2959cd7ff13a9bb808bd79a1f3f13c76e7636eb19e7e18fc80f12`. Its July LLM median with news has zero matching 90-day records. The original question-level expert, public and naive files each have 110. In the retained files we found a common news prompt (superforecaster_with_news_2) for the same three model families named in the missing aggregate. Their structural counts were 109, 110 and 107. We did not compare performance. **The new median is our own comparator.** No reconstruction claim about the missing official forecast. The [original paper](https://arxiv.org/pdf/2409.19839v1) describes news prompts. The archived due date is evidence of vintage, not an independent timestamp for each run. No online model used.
+
+Hold I1 if all five original rosters have 22 distinct singleton keys and dates pass, recognizing N/A as empty. I2 requires unique ballots with at least three valid answers in each panel per item. Exclude individual values outside [0,1], count them and retain every question. I3 requires two or three valid forecasts per question from the three named machines, without imputation, using their median. I4 requires valid official archive expert, public and naive submissions for all questions. Report differences from recalculated human medians as sensitivity issues. I5 requires 99 or more binary resolutions, with no duplicate labels. A file or clock error stops the run. The new rule admits missing individual ballots and keeps separate versions of panel aggregates. It does not repair A1–4 in 64.
+
+Run `.venv/bin/python -m scripts.panel_original` first. Stop if any I1–5 fails. [Reader and exact hashes](../scripts/panel_original.py). Store the human questions, July resolution set and raw individual survey files under runs/panel/ using the original filenames. Place the six original submissions under runs/panel/raw/ with their archive basenames. All data stay local. The resolution archive can change over time.
+
+## Registration 65 · Same probability values, different names
+
+Conditional on passing 64b. No individual probabilities from 64b inspected against their targets. One fixed decision of five out of 22 in each of five source rosters. Select the largest probabilities, split boundary ties uniformly. A hit is a selected question resolving to one. This is an artificial allocation across binary events. Zero local labels. Only one survey round so no honest prior calibration round or date-level standard errors. Questions are heterogeneous even within a source, and a high probability may reflect event wording alone.
+
+* B is the median of the available dated Claude 3.5 Sonnet, Gemini 1.5 Pro and GPT-4o submissions in 64b. N is the official naive forecast. H and P are the separately recomputed experienced and public panel medians. A is the released experienced panel aggregate.
+* C, the only challenger, averages B and H. Test against B, H, N, BP (average of B and P), W (average of B and exchanged H). Within each source, order by B, tie-break by string ID, then exchange H between adjacent pairs. This preserves the source mean. It is a stress control with imperfect matching. S averages B with its source mean and preserves B's order. BA averages B with A for sensitivity to the released survey aggregation.
+* Q takes the very same 22 probabilities as C in descending order and assigns them along B's ranking. Randomize uniformly among B ties. Q uses information from C, so it is a diagnostic only. Compare Q to C in expected Brier using the [rank identity](../docs/rank-reassignment.md). Keep B's priority for the reference list. An analogous decomposition against each control is descriptive.
+* For each comparison report C's paired hit gain after displacement, Brier improvement and rank contribution, plus the distribution change. Compute the complete binary range for each separately. Sum hits across sources and average loss equally. Also report each source and every single-source omission, with no claim of independent draws. BA vs B checks aggregation sensitivity. No further prompts, model mixtures, thresholds or horizons.
+
+| Prediction | Rule |
+|---|---|
+| R1 | C improves full-roster Brier over B, including each source deletion. |
+| R2 | C improves Brier over Q, so the assignment component is positive. |
+| R3 | C improves hit yield over B. |
+| R4 | C improves hit yield over W. |
+| R5 | C does no better than H alone on Brier. |
+| R6 | C improves Brier over BP. |
+| R7 | C improves Brier over S. |
+| R8 | Direct rank calculation agrees with independent expected loss, hit counts and the score-gap identity to 1e−9 for every source, reference and binary completion. |
+
+Positive predictions hold when every required lower endpoint exceeds 1e−9. They fail if any required upper is at most 1e−9. For R5 require the upper at most 1e−9, fail if the lower exceeds 1e−9. Otherwise unresolved. R8 is all or nothing. Advance only if R1–4 and R6–8 hold and C has strictly positive lower hit gains after every source deletion against B, W, H, BP and N, and BA also has strictly positive lower hit gain against B. Do not use the choice of denominator to convert an unresolved result into a pass.
+
+After 64b run `.venv/bin/python -m scripts.panel_score >runs/panel/score.json`. [Scorer](../scripts/panel_score.py) · [Independent audit](../scripts/panel_audit.py).
