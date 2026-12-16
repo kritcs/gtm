@@ -125,3 +125,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 65 | Does the blend improve on assigning exactly the same scores in model order? | R1–8 pending, only if 64b clears. | [Same five source budgets](../results/expert_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 64b scored | I1–5 hold under revised rules. | 110 cases, 105 binary outcomes. | [Original files](../results/expert_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 65 scored | R1–8 hold including R5 favoring expert alone. | Recommendation fails. | [Six extra hits vs model, zero vs expert](../results/expert_transfer.md). |
+| 2026-12-16 KST | ChatGPT | 66 | Four archived reader panels, equal support games for everybody. | A1–4 pending | [Intake](../results/early_trust.md). |
