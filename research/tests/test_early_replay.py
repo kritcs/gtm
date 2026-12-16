@@ -24,3 +24,15 @@ def test_no_cost_no_movement():
     h, w = np.array([.2,.8]), np.array([.3,.3])
     row = evaluate(h,.5,1.,w,.3,w,2) | path(.5,h,1.,w,w)
     assert contrasts(row)["max_gain_vs_blind"] == 0.
+
+
+def test_output_preserves_distinct_costs():
+    import pandas as pd
+    from scripts.early_replay import stats
+    h = np.array([.5, .9])
+    w = np.array([.2, .2])
+    z = np.array([.1, .1])
+    row = evaluate(h,.5,1.,w,.3,z,2) | path(.5,h,1.,w,z)
+    report = stats(pd.DataFrame([dict(week=i, **row) for i in (6,7)]))
+    assert report["cost"] == pytest.approx(0.)
+    assert report["path_cost"] == report["C"] > 0.

@@ -144,3 +144,36 @@ If T ≤ 0, no positive fraction along this particular path can help Brier loss.
 Require >1e−12 for strict gains. Report week deletions, no significance claim. 2022 passed coverage screening and has never entered an earlier predictive fit. It shares teams and potentially people with discovery seasons. The setup is a time check in the same contest.
 
 After committing run `.venv/bin/python -m scripts.early_recheck > runs/early/recheck.json` and `.venv/bin/python -m scripts.early_replay > runs/early/held.json`. [Replay and decision gates](../scripts/early_replay.py) · [Independent calculation](../scripts/early_recheck.py).
+
+## 68 · Scoring (written after the run)
+
+**R1, R2, R3, R5, R6 and R7 held. R4 failed.** At `9d93838`, the 2022 comparison supported the caution about shuffling and the value of the outcome-blind control. It rejected our prediction that a small positive fraction of the update should help with both models. The quarter-step recommendation failed. The audit matched all 28 quantities within 1.12 × 10⁻¹⁶.
+
+![Personal weighting beats random reassignment but loses to equalized active weights and early disagreement in discovery and 2022](../docs/early-trust.svg)
+
+**A new season, 160 games, 223,058 responses.** Averaging active readers within games avoids treating 223,058 responses as independent outcome observations. Coverage was 61.58%. The rows use the same outcomes and readers.
+
+| Policy | Elo Brier ↓ | QB Brier ↓ | Elo side accuracy ↑ | QB side accuracy ↑ |
+|---|---:|---:|---:|---:|
+| Model | .219022 | .215525 | .621875 | .628125 |
+| Reader | .227144 | .227144 | .630442 | .630442 |
+| Half | .217887 | .216981 | .638711 | .642946 |
+| Pooled fit | .218325 | .215385 | .624509 | .628306 |
+| Disagreement alone | .217488 | .214967 | .630378 | .634005 |
+| Personal fit | .218085 | .216246 | .628271 | .632659 |
+| Quarter step | .217516 | .215062 | .630310 | .634244 |
+| Shuffled weights, expectation | .218119 | .216750 | — | — |
+| Active mean weight | .217390 | .215214 | — | — |
+| Best constant in hindsight | .217094 | .215042 | — | — |
+
+**The conclusion changes with the control.** The personal fit gained .000035 and .000504 over shuffled weights, yet lost .000695 and .001033 to a common active weight. The randomization variance terms alone were .000729 and .001537. Omitting one week changed the sign of the Elo shuffle result (−.000058 to +.000089). It never reversed the loss against the active mean or disagreement alone for either model. The common early pooled fit is a different comparator. Personal weighting beat that fit on ordinary Elo in 2022 and lost on QB. Nor did winning on probability error guarantee winning the choice. Of the tabulated single-adviser decisions, half had the highest hit rate on both.
+
+**Could any smaller fraction rescue the update?** On Elo, T = .00005239 and C = .00064874. Even choosing the fraction in hindsight gave 4.04% of the full move and a maximum gain over disagreement alone of **.00000106**. On QB, T = −.00007626 and C = .00120264, so **no positive common fraction** improved Brier on this realized sample. The slopes crossed zero under single-week deletions for both models. A population claim about the sign would be unwarranted.
+
+The quarter step changed .575% and 1.266% of choices relative to blind. Its Brier loss exceeded blind by .000027 and .000094. These disadvantages persisted under every one-week deletion (.000006–.000044 and .000075–.000129). Hit differences were −.000068 and +.000239. Both changed sign on deletion. Compared with full learning, the quarter step did reduce Brier by .000569 and .001185. With model fallback, full personal loss was .218450 versus .218093 blind on Elo and .215980 versus .215225 on QB.
+
+**Interpretation.** A rule that sees only early forecast disagreement beat explicit personal updating in every season against both references. That does not imply individual advice is useless. Even in 2022, the simple half blend predicted the winning side more often than either single source under both references. The whole crowd averaged .212932 Brier on these games. One customer outcome per account is a different setting. No conclusion about private founder information, prospective response, or ranking lift follows from this contest.
+
+**Diagnostic export repair.** On inspecting the first output, the auxiliary key `cost` had been overwritten by C when two dictionaries were merged. The scorer had already verified both identities separately. The independent check used the distinct `C` field. Keep `cost` for the dispersion around m and `path_cost` for C. No edits to the preregistered formulas or the gates. Added a regression test where these terms differ. Rerun the frozen script after committing, requiring exact equality of every score, verdict and other diagnostic and recovering dispersion directly from the original moments. This is a serialization repair only.
+
+[Implications and a counterexample](../docs/trust-controls.md) · [Reusable audit](../fprior/trust_audit.py)

@@ -37,7 +37,7 @@ def contrasts(row):
             "quarter_over_full": row["local"]-row["quarter"],
             "quarter_over_blind": row["blind"]-row["quarter"],
             "quarter_hits_over_blind": row["accuracy_quarter"]-row["accuracy_blind"],
-            "slope": t, "cost": c, "oracle_fraction": optimum,
+            "slope": t, "path_cost": c, "oracle_fraction": optimum,
             "max_gain_vs_blind": optimum*(t-optimum*c)}
 
 

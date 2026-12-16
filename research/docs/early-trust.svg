@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="704" viewBox="0 0 1180 704" role="img" aria-labelledby="title desc">
+<title id="title">Which comparison makes personal trust look useful?</title>
+<desc id="desc">Personalized trust after 20 labels beats shuffled weights in both periods on both models, but loses to the active mean and a rule using early disagreement alone.</desc>
+<rect width="1180" height="704" fill="#faf9f5"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142f40">
+<text x="40" y="42" font-size="15" fill="#126b70" font-weight="700" text-anchor="start">20 EARLY GAMES    /    ONE READER AT A TIME    /    BRIER LOSS</text>
+<text x="40" y="94" font-size="38" fill="#142f40" font-weight="700" text-anchor="start">The verdict depends on the comparison</text>
+<text x="40" y="129" font-size="21" fill="#4c6270" font-weight="400" text-anchor="start">Personal weights beat a shuffle. Giving every active reader the same mean weight did better.</text>
+<text x="40" y="176" font-size="18" fill="#142f40" font-weight="700" text-anchor="start">Personalized trust vs.</text>
+<text x="490" y="176" font-size="20" fill="#142f40" font-weight="700" text-anchor="middle">Discovery  ·  484 games</text>
+<text x="399" y="210" font-size="16" fill="#b64620" font-weight="700" text-anchor="middle">Personal worse</text>
+<text x="581" y="210" font-size="16" fill="#126b70" font-weight="700" text-anchor="middle">Personal better</text>
+<line x1="356" y1="223" x2="356" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="356" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">−2</text>
+<line x1="423" y1="223" x2="423" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="423" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">−1</text>
+<line x1="490" y1="223" x2="490" y2="548" stroke="#4c6270" stroke-width="1.7"/>
+<text x="490" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">0</text>
+<line x1="557" y1="223" x2="557" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="557" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">+1</text>
+<line x1="624" y1="223" x2="624" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="624" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">+2</text>
+<text x="932" y="176" font-size="20" fill="#142f40" font-weight="700" text-anchor="middle">2022  ·  160 games</text>
+<text x="841" y="210" font-size="16" fill="#b64620" font-weight="700" text-anchor="middle">Personal worse</text>
+<text x="1023" y="210" font-size="16" fill="#126b70" font-weight="700" text-anchor="middle">Personal better</text>
+<line x1="798" y1="223" x2="798" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="798" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">−2</text>
+<line x1="865" y1="223" x2="865" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="865" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">−1</text>
+<line x1="932" y1="223" x2="932" y2="548" stroke="#4c6270" stroke-width="1.7"/>
+<text x="932" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">0</text>
+<line x1="999" y1="223" x2="999" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="999" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">+1</text>
+<line x1="1066" y1="223" x2="1066" y2="548" stroke="#e5e5df" stroke-width="1"/>
+<text x="1066" y="572" font-size="15" fill="#4c6270" font-weight="400" text-anchor="middle">+2</text>
+<text x="40" y="268" font-size="18" fill="#142f40" font-weight="700" text-anchor="start">Shuffled weights</text>
+<text x="242" y="256" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">Elo</text>
+<line x1="490" y1="251" x2="581.6026060339367" y2="251" stroke="#126b70" stroke-width="7"/>
+<circle cx="581.60" cy="251" r="5" fill="#126b70"/>
+<text x="591.6" y="257" font-size="16" fill="#126b70" font-weight="700" text-anchor="start">+1.367</text>
+<line x1="932" y1="251" x2="934.3185728555922" y2="251" stroke="#126b70" stroke-width="7"/>
+<circle cx="934.32" cy="251" r="5" fill="#126b70"/>
+<text x="944.32" y="257" font-size="16" fill="#126b70" font-weight="700" text-anchor="start">+0.035</text>
+<text x="242" y="290" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">QB</text>
+<line x1="490" y1="285" x2="613.7964706762986" y2="285" stroke="#126b70" stroke-width="7"/>
+<circle cx="613.80" cy="285" r="5" fill="#126b70"/>
+<text x="623.8" y="291" font-size="16" fill="#126b70" font-weight="700" text-anchor="start">+1.848</text>
+<line x1="932" y1="285" x2="965.7816887147007" y2="285" stroke="#126b70" stroke-width="7"/>
+<circle cx="965.78" cy="285" r="5" fill="#126b70"/>
+<text x="975.78" y="291" font-size="16" fill="#126b70" font-weight="700" text-anchor="start">+0.504</text>
+<text x="40" y="378" font-size="18" fill="#142f40" font-weight="700" text-anchor="start">Active mean weight</text>
+<line x1="40" y1="319" x2="1139" y2="319" stroke="#ced5d6" stroke-width="1"/>
+<text x="242" y="366" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">Elo</text>
+<line x1="490" y1="361" x2="474.31880977089116" y2="361" stroke="#b64620" stroke-width="7"/>
+<circle cx="474.32" cy="361" r="5" fill="#b64620"/>
+<text x="464.32" y="367" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−0.234</text>
+<line x1="932" y1="361" x2="885.4677661629086" y2="361" stroke="#b64620" stroke-width="7"/>
+<circle cx="885.47" cy="361" r="5" fill="#b64620"/>
+<text x="875.47" y="367" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−0.695</text>
+<text x="242" y="400" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">QB</text>
+<line x1="490" y1="395" x2="488.0982607858716" y2="395" stroke="#b64620" stroke-width="7"/>
+<circle cx="488.10" cy="395" r="5" fill="#b64620"/>
+<text x="478.1" y="401" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−0.028</text>
+<line x1="932" y1="395" x2="862.8138732862294" y2="395" stroke="#b64620" stroke-width="7"/>
+<circle cx="862.81" cy="395" r="5" fill="#b64620"/>
+<text x="852.81" y="401" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−1.033</text>
+<text x="40" y="488" font-size="18" fill="#142f40" font-weight="700" text-anchor="start">Disagreement alone</text>
+<line x1="40" y1="429" x2="1139" y2="429" stroke="#ced5d6" stroke-width="1"/>
+<text x="242" y="476" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">Elo</text>
+<line x1="490" y1="471" x2="435.9744622770144" y2="471" stroke="#b64620" stroke-width="7"/>
+<circle cx="435.97" cy="471" r="5" fill="#b64620"/>
+<text x="425.97" y="477" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−0.806</text>
+<line x1="932" y1="471" x2="892.0441836818828" y2="471" stroke="#b64620" stroke-width="7"/>
+<circle cx="892.04" cy="471" r="5" fill="#b64620"/>
+<text x="882.04" y="477" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−0.596</text>
+<text x="242" y="510" font-size="15" fill="#4c6270" font-weight="700" text-anchor="start">QB</text>
+<line x1="490" y1="505" x2="343.4189929679485" y2="505" stroke="#b64620" stroke-width="7"/>
+<circle cx="343.42" cy="505" r="5" fill="#b64620"/>
+<text x="333.42" y="511" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−2.188</text>
+<line x1="932" y1="505" x2="846.3135524301726" y2="505" stroke="#b64620" stroke-width="7"/>
+<circle cx="846.31" cy="505" r="5" fill="#b64620"/>
+<text x="836.31" y="511" font-size="16" fill="#b64620" font-weight="700" text-anchor="end">−1.279</text>
+<text x="40" y="611" font-size="17" fill="#142f40" font-weight="700" text-anchor="start">Values show 1,000 × (comparison loss − personal loss). Positive means personal weighting helped.</text>
+<text x="40" y="644" font-size="16" fill="#4c6270" font-weight="400" text-anchor="start">Elo and quarterback-adjusted Elo (QB) use the same games. Discovery averages the 2018, 2019 and 2021 seasons equally.</text>
+<text x="40" y="670" font-size="15" fill="#4c6270" font-weight="400" text-anchor="start">Source   FiveThirtyEight contest archives    /    Tests 67 and 68    /    One common early roster per season</text>
+</g></svg>

@@ -130,3 +130,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 67 | Does pairing each account with its own history beat pooling, disagreement and reassignment? | P1–6 pending | [Discovery design](../results/early_trust.md). 2022 excluded. |
 | 2026-12-16 KST | ChatGPT | 67 scored | P1 fails. P2–6 hold. | Deployment failed. | Personal lost to disagreement alone in all six season and model cells. |
 | 2026-12-16 KST | ChatGPT | 68 | Held-out 2022. Does a quarter step from disagreement toward learned trust help? | R1–7 pending | [Locked test](../results/early_trust.md). |
+| 2026-12-17 KST | ChatGPT | 68 scored | R1–3 and R5–7 held, R4 failed. | Quarter step loses to blind in Brier under both references. | [160 new games](../results/early_trust.md). Auxiliary key collision logged for repair. |
