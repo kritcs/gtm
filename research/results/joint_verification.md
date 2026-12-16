@@ -46,3 +46,52 @@ The planner counts a disputed record once even when it enters several comparison
 ```
 
 [Planner](../scripts/belief_joint.py) · [Score input](../scripts/belief_queue.py) · [Constructed rankings](../scripts/joint_constructed.py) · [Exhaustive independent counts](../scripts/joint_brute.py) · [Interface checks](../scripts/joint_rehearsal.py)
+
+## 60 · Scoring (written after the run)
+
+**J1–J5 hold on the constructed checks.** Registration `43764fc`, implementation and decision cases `5162240`. The first run passed all 21 cases in 1.69 s. These establish feasibility of the software and the stated examples. No household, founder, HN or partner outcomes entered these checks.
+
+| Check | Outcome |
+|---|---|
+| J1 | Settling all five differences exactly can require all twenty records. With just the last five unresolved, the older two-comparison queue was empty. The joint range was −4 to +1. Five nonstarts can establish a strict gain. A single start can reduce the best possible result to a tie. |
+| J2 | The pooled sharp range and both shortest possible proof lengths matched enumeration for nine small configurations and caps of 0, 1, 2 and 20 per firm. The independent implementation counted actual list hits for all binary completions and grouped identical observations. |
+| J3 | The maximum and total remaining widths both matched exhaustive optima on those configurations. Flipping all existing observed binary outcomes kept the selected set unchanged. |
+| J4 | The five-company example still had a missing operator ranking. The projected width of all four complete contrasts fell to zero after three hypothetical successful checks. The original two contrasts required two checks. A pass remained impossible. Verified digests, maturity, queue permissions, no overwrite and two-column output. The separate CLI replay reproduced the original score file byte for byte. |
+| J5 | The proposed five rankings were feasible at the level of their forecast inputs. All eighteen remaining labels were necessary to prove a win in the favorable completion. A cap of seventeen made that impossible. |
+
+**Why this changes the pilot.** The implementer should preserve the operator ranking before soliciting answers. After ordinary tracking, count the unknown disagreements against every complete control. A smaller two-control audit can finish with a verdict still at risk. If a complete control already rules out a win, report the failure. No extra analysis can replace a missing frozen comparator. Recovering the action differences alone leaves probability quality, usage, sampling error and the effect of changing real outreach open.
+
+## How many favorable records can a feasible win require?
+
+This argument was developed alongside the implementation, separately from J1–J5. It concerns arbitrary deterministic top-five lists on twenty accounts per company, five complete controls, strict positive pooled integer gains, equally weighted firms and unrestricted missing binary outcomes. There are no verification caps in this argument. A favorable record means a start inside the proposal or a nonstart outside it. The length is the **shortest possible** proof that would establish a strict win if the checked answers were favorable. Cases where no win is possible are excluded. This is a worst case over list configurations and observed labels, not a forecast of the cost of verification.
+
+| Companies m | Before ordinary follow-up | After some outcomes are known | Exact recovery of all five differences |
+|---:|---:|---:|---:|
+| 1 | 10 | 18 | 20 |
+| 5 | 30 | 83 | 100 |
+| m | 5m + 5 | 15m + floor((4m + 5) / 3) | 20m |
+
+**Why the remaining work can increase.** Initially the most favorable hypothetical outcomes can settle several comparisons at once. Routine observation may rule out just those attractive possibilities. In J5 two of the five proposed accounts are already known misses. The remaining three need to start and every outsider needs to miss for the proposal to win. Getting more information can make the *optimistic* path to a win longer, even though it can only narrow every uncertainty interval.
+
+**Before any labels.** Verify all 5m proposed starts and one outsider miss in each comparison that differs. Any indistinguishable control already rules out a strict win. For sharpness, let each control replace its own distinct proposed name with its own distinct outsider in every firm. Each of the five disjoint disputes needs m + 1 favorable records. For exact recovery a record matters precisely when some control disagrees with the proposal on it. J1 repeated in each firm attains 20m.
+
+**Upper bound after partial tracking.** Take a smallest set of additional favorable records sufficient to prove a win. Complete all remaining unknowns adversely. Call a rival tight if its pooled deficit is exactly one. Every additional record must distinguish the proposal from at least one tight rival, since otherwise dropping that record would still prove the win.
+
+In a single firm let r and b count the additional proposed starts and outsider misses. Put z = r + b − 15. Let g be the sum of this firm's hit gains against the tight rivals. Counting starts, each of the r starts helps at least once. There are at most 15 − b outsider hits, each hurting at most five times. Counting misses instead, each of the b outsiders helps at least once, and there are at most 5 − r misses on the proposal. Thus
+
+    g ≥ r − 5(15 − b) = 5z − 4r
+    g ≥ b − 5(5 − r)  = z − 10 + 4r.
+
+The arithmetic mean of these bounds is 3z − 5. Their difference is 2 modulo 4, so their maximum is at least 3z − 4. Summing over firms, the sum of g equals the number of tight rivals and is at most five. Therefore the total number of additional records is at most 15m + floor((4m + 5) / 3).
+
+**Attainment.** J5 handles one firm. For m ≥ 2 set p = floor((m + 5) / 3), q = m − p, e = m + 5 − 3p. At each firm take two unknown proposed accounts and three confirmed proposed misses. At q firms one outsider is a confirmed hit on every rival list. Every other outsider is unknown.
+
+At each of the p firms choose two distinct rivals, except at the first where we choose 2 + e. At each of the q firms choose four. Assign those choices consecutively around a cycle of five rivals. Each chosen rival omits exactly one of the two unknown proposed accounts. Alternate omissions within each firm to cover both. Other rivals take both. No rival takes a confirmed proposed miss. Fill the remaining slots by cycling through the unknown outsiders in order, so each outsider appears on some rival and no list has a duplicate. With d chosen rivals, there are 15 + d slots for fifteen outsiders or 10 + d slots for fourteen at firms with a known outside hit.
+
+The total number of omissions is 2p + 4q + e = 5(q + 1), exactly q + 1 per rival. At the favorable completion each rival misses q + 1 starts and gains q outside hits. Each therefore loses by exactly one. Reversing any unknown flips at least one contrast to a tie. All 17p + 16q unknown records are essential, attaining the bound. We have not shown that fitted donor models or matched exchanges realize every such multi-company configuration.
+
+## Prior work and limits
+
+[Carterette, Allan and Sitaraman, §§3 and 4.5](https://ciir.cs.umass.edu/pubfiles/ir-475.pdf) already use selective judgments to compare retrieval systems and extend priority across system pairs. [Tan and Clarke, §III and equation 11](https://arxiv.org/pdf/1408.3587#page=4) give the worst precision difference from overlap and allow for known relevance. The shared-list signed bounds here are a direct use of that principle. The narrower calculation is the number of additional favorable judgments that can be necessary to prove **one proposal beats all five rivals** after partial tracking. Priority for this result has not been established. The calculation depends on common binary labels, fixed capacity and equal company weights. It does not transfer automatically to probability loss, graded utility, contingent use, causal impacts or population comparisons.
+
+[Run the offline verifier](../docs/automatic-pilot.md#verification-for-all-five-comparisons).

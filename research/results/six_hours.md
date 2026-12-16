@@ -133,3 +133,7 @@ After the collector finished, ran `.venv/bin/python scripts/six_live_score.py` o
 ## Decision after registrations 49–59
 
 The best supported change to the proposed [founder study](../docs/automatic-pilot.md) is to preserve the incumbent list, freeze a simple transferable model and log exactly which accounts move. Ask separately about the action and subsequent use. Verify disputed outcomes without showing the verifier scores. Aggregate probability accuracy, action at a fixed capacity, and value conditional on action can give different answers. Evidence for better self-forecasts does not settle the central question of third-party private information. Keep the learned model on hold until that question has evidence from independent outcome logs.
+
+### Follow-up after the six-hour window
+
+[Registration 60](joint_verification.md) closes an operational gap in the pilot. The two-comparison review in 59 can finish while a founder-only or operator comparison remains undecided. Use the [five-comparison planner](../docs/automatic-pilot.md#verification-for-all-five-comparisons) for the full claim. The extra evidence is a mathematical argument and 21 synthetic checks. There are still no real partner forecasts.

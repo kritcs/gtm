@@ -68,3 +68,24 @@ Strict CSV headers in the order shown. Positive integer times are UTC epoch seco
 ## Rehearsal result
 
 The walkthrough ran from the commands above. It exercised three fictional donors, five fictitious pilot companies with 0, 1, 5, 10 and 20 prior examples, an unavailable operator at one company, answers that pass, and incomplete outcomes. The finite-list check returned unresolved. The five-check plan across the five pilot rosters identified two missing disputed outcomes in total. No one was contacted. Synthetic tests also check the joint clock, absent operator orders, stale and future contacts, conditional denominators, wrong digests, edits to an individual forecast file, invalid local histories, late tracking and malformed records. The joint clock check was added after a code review identified that validating startup deadlines separately could allow impossible joint timing. These tests exercise the workflow. They cannot demonstrate that the donor model is competitive or that any founder has useful information.
+
+## Verification for all five comparisons
+
+**Use this path for the joint claim.** The earlier two-comparison command can miss relevant accounts. The new planner works on a single locked batch with the same mature follow-up snapshot and three digests as the scorer. Preserve the complete operator order independently **before** asking for forecasts. Verify it is available across companies. A missing order blocks a joint pass, even with complete tracking. Do not infer it retrospectively or remove a company to make the comparison work.
+
+For the fictional walkthrough above, reuse the shell variables and use fresh output paths. The illustrative cap of 20 is the maximum number of record checks per startup. This cap is independent of the 0–20 historical labels used in fitting.
+
+```sh
+umask 077
+.venv/bin/python -m scripts.belief_joint "$p/locked" "$p/followup.csv" "$p/review.csv" \
+  --sha256 "$bundle" --automatic-sha256 "$auto" --followup-sha256 "$outcomes" \
+  --tracked-through 1750000000 --budget 20 >"$p/private-plan.json"
+```
+
+1. Reconcile routine tracking through day 37 across all accounts. For an actual study, obtain the correct independently attested time and digests. Retain unknowns. Decide the verification budget in advance.
+2. The report uses **pooled counts** for its margins. Divide by companies to compare with the mean hit gains in the standard score report. A missing reference is excluded from the entire allocation, and the joint margin stays undefined. A complete comparison may still rule out a win.
+3. The planner first minimizes the largest remaining width across complete comparisons and then the sum of those widths. Every requested check is assumed successful. The account selection uses only missingness and disputed membership, independent of known start values. The shuffled CSV identifies candidates for record review. It withholds the scores and direction of disagreement. Belonging to the queue can still reveal that a list disagreed.
+4. Keep the private report from reviewers. Its minimum lengths describe **possible** proofs of a win or failure under the caps, potentially with a different set of checks. A null value means impossible given the present inputs and caps. Zero means already established. The routine scorer remains authoritative. A plan changes no observed result.
+5. Have a separate authorized reviewer reconcile records without contacting accounts. Preserve the original records, queue digest, attempts, failures and supporting evidence. Use a new follow-up snapshot with the same roster and original resolved outcomes intact. Reconcile corrections separately. Leave unsuccessful checks unknown. Run the standard scorer again with a newly attested digest. Report both stages. Selectively observed probability losses do not establish full-roster accuracy.
+
+The fictional exercise needed three records for the four complete comparisons. A fifth comparison was unavailable. No record review took place. The [five-way analysis](../results/joint_verification.md) explains how even a fully checked two-comparison queue can miss the decisive record.
