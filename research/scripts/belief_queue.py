@@ -20,6 +20,7 @@ from scripts import belief_pilot as pilot
 
 ANSWERS = "startup account received founder_event founder_use operator_rank operator_at".split()
 BOTH = ("event","use")
+REQUIRED = ("G","X","H","operator","exchange")
 
 
 def encode(x):
@@ -132,7 +133,7 @@ def compare(y,chosen,ref):
                 upper=net+sum(y[i]=="?" for i in added))
 
 
-def score_group(rows,labels,g,x):
+def score_group(rows,labels,g,x,*,audit=None):
     # Always use the same ordered roster. Founder-only passes use G.
     keys=[(r["startup"],r["account"]) for r in rows]
     priors={r["n_prior"] for r in rows}
@@ -167,6 +168,15 @@ def score_group(rows,labels,g,x):
         raise ValueError("bad quota")
     y=[labels[k]["event"] for k in keys]
     differences={arm:compare(y,actions["HG"],sel) for arm,sel in actions.items() if arm!="HG"}
+    if audit is not None:
+        # Keep account keys out of the standard aggregate score. This private
+        # input is derived from the same selections and validated labels.
+        missing={i for i,v in enumerate(y) if v=="?"}
+        audit[keys[0][0]]={
+            arm:(differences[arm]["lower"],
+                 {keys[i][1] for i in (set(actions["HG"]) ^ set(actions[arm])) & missing})
+            for arm in REQUIRED if arm in actions
+        }
     answered = [r for r in rows if r["founder_event"] or r["founder_use"]]
     pairing = dict(double_pass=len(rows)-len(answered),
                    unmatched_answerers=sum(not g[r["startup"],r["account"]]["paired"] for r in answered))
@@ -183,7 +193,7 @@ class FrozenCSV:
         return io.StringIO(self.raw.decode(encoding),newline=newline)
 
 
-def score(dest,followup,digest,automatic_sha256,followup_sha256,tracked_through,now=None):
+def score(dest,followup,digest,automatic_sha256,followup_sha256,tracked_through,now=None,*,audit=None):
     from scripts.belief_trace import load_freeze
     data=verified(dest/"bundle.json",digest)
     if data.get("version")!=1:
@@ -223,13 +233,15 @@ def score(dest,followup,digest,automatic_sha256,followup_sha256,tracked_through,
     by=defaultdict(list)
     for row in data["rows"]:
         by[row["startup"]].append(row)
-    out={s:score_group(group,labels,tables["G"],tables["X"]) for s,group in by.items()}
+    if audit is not None and audit:
+        raise ValueError("audit output must start empty")
+    out={s:score_group(group,labels,tables["G"],tables["X"],audit=audit) for s,group in by.items()}
     comparisons={}
     for key in ["G","X","G0","X0","H","HX","exchange","operator"]:
         d=[x["HG_versus"][key] for x in out.values() if key in x["HG_versus"]]
         summary={k:sum(r[k] for r in d)/len(d) for k in ("changes","known","lower","upper")} if d else None
         comparisons[key]=dict(companies=len(d),complete=len(d)==len(out),mean=summary)
-    required = [comparisons[k] for k in ("G","X","H","operator","exchange")]
+    required = [comparisons[k] for k in REQUIRED]
     gate = "unresolved"
     if any(v["complete"] and v["mean"]["upper"]<=0 for v in required):
         gate = "fail"

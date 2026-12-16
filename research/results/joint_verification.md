@@ -36,3 +36,13 @@ Related methods and scope are in [59](six_verification.md). These statements are
 Consider a single company after routine tracking. If a joint win is still possible, the shortest favorable certificate needs at most **18** successful checks without caps. Let h be the starts in C in the best completion. First resolve unknowns in C as starts, at most h checks. Each alternative then needs 6 − h confirmed misses among its five so it has fewer than h starts. Feasibility ensures enough possible misses. Already resolved misses in C are free, and any remaining needed misses lie outside C. Across the five alternatives this costs at most min(15, 5(6 − h)) extra checks. For h from 1 through 5, the largest sum is 18 at h = 3.
 
 Test sharpness at the frozen-forecast level. For the five in C assign (G,H) values (.50,.95), (.95,.50), (.73,.73), (.60,.60), (.60,.60). Mark the last two confirmed misses. The five disjoint outsider triples have values (.75,.10) three times, (.10,.75) three times, then (.73,.10) once and (.60,.10) twice, and (.01,.01) for the six remaining outsiders. Use equal use risks and priorities that pair each .73 and .60 insider with its corresponding third-triple outsider. Give the .73 insider earlier priority. X and the operator each take the first two insiders and their respective final triples. G, H and the exchange should omit the first, second and third insider respectively, taking one distinct triple each. J5 holds only if the rankings reproduce and the minimum possible passing certificate is 18, infeasible with 17. This constructs score inputs, with no claim about their frequency or the donor model's ability to produce them.
+
+### Run instructions frozen before the checks
+
+The planner counts a disputed record once even when it enters several comparisons. It uses integer optimization. An incomplete comparison is excluded from allocation and prevents a pass. The report separates the planning widths, the current gate decision and the shortest possible proofs under caps. Only the shuffled CSV goes to a reviewer. Run from research/ with two threads.
+
+```sh
+.venv/bin/python -m pytest -q scripts/joint_constructed.py scripts/joint_brute.py scripts/joint_rehearsal.py
+```
+
+[Planner](../scripts/belief_joint.py) · [Score input](../scripts/belief_queue.py) · [Constructed rankings](../scripts/joint_constructed.py) · [Exhaustive independent counts](../scripts/joint_brute.py) · [Interface checks](../scripts/joint_rehearsal.py)
