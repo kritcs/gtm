@@ -108,3 +108,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | Six hours 59 | Is the disagreement set small enough to verify? | Pending | [No label values used](../results/six_verification.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 59 scored | All five verification design predictions hold. | Perfect retrieval assumption, no real checks. | [Costs and limits](../results/six_verification.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 49 scored | All eight cohorts frozen, one follow-up missed, one additional unverified story. | H1–4 unresolved. Stop. | [Paired ranges](../results/six_hours.md) of [−1,+7], [−1,+9], [−4,+4] and [−123/110,+113/44]. |
+| 2026-12-16 KST | ChatGPT | 60 · joint verification | Four synthetic checks for a five-control audit, exact margin bounds, allocation and verified handoff. | Pending | [Frozen examples and decision rules](../results/joint_verification.md). No empirical claim. |
+| 2026-12-16 KST | ChatGPT | 60 · J5 | Additional sharpness example for the worst possible shortest favorable certificate. | Pending | Same registration, before implementation. |
