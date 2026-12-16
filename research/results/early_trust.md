@@ -20,3 +20,51 @@ Sort the calendar by date then team1 and team2, fixing **the same first 20 fixtu
 | A4 | At least 500 eligible readers and at least 100 eligible respondents per test game. |
 
 Run `.venv/bin/python -m scripts.early_intake` after committing. Any failed gate stops the original design. Report failures before changing any rule. Never load a held-out season into a predictive comparison as part of eligibility checks.
+
+## 66 · Scoring (written after the run)
+
+**A1–4 hold** at `0d775d2`. Each season had 240 matched games through week 16. There were zero outcome disagreements, duplicate keys, missing account IDs, invalid ballots or invalid model probabilities in scope. A mixed-type warning for unused historical columns led to setting low_memory=False on the schedule read after intake. Numeric fields were already explicitly parsed. All gates run again in the scorer.
+
+| Year | Answered any of first 20 | Answered all | Returned at least once | Last support → first test | Test games | Min active | Active ballots | Recorded 50% | Draws early / test |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| 2018 | 7,621 | 2,169 | 1,630 | Sep 16 → Oct 11 | 162 | 1,063 | 212,321 | 1,711 | 1 / 0 |
+| 2019 | 7,255 | 2,604 | 2,169 | Sep 15 → Oct 10 | 162 | 1,405 | 277,741 | 2,207 | 1 / 0 |
+| 2021 | 5,578 | 1,937 | 1,604 | Sep 19 → Oct 14 | 160 | 900 | 202,117 | 1,427 | 0 / 1 |
+| 2022 | 6,122 | 2,264 | 1,821 | Sep 18 → Oct 13 | 160 | 1,122 | 223,058 | 1,918 | 1 / 1 |
+
+## 67 · What does getting the right person's history buy?
+
+**Registered before scores.** Use 2018, 2019 and 2021. No predictive analysis on 2022. The primary task is combining one active adviser's forecast H with the statistical forecast B at kickoff. The adviser does not have to return at every test. B is elo_prob1. Repeat with qbelo_prob1 as a stress test of reference quality, without choosing the better result. Both sources may keep learning from public games. The outcome cap is on the combining rule only. Most later games share teams, participants and season conditions. The individual ballots are not independent outcome draws.
+
+**Policy.** Write x = H − B and e = y − B, with fractional y on draws. Mask all except the first n common outcomes for n = 0, 1, 5, 10, 20. For person i use
+
+    qᵢ = 0.25 + Σ xᵢ²,    aᵢ = 0.125 + Σ xᵢ e
+    wᵢ = clip(aᵢ/qᵢ, 0, 1),    forecast = B + wᵢ xᵢ.
+
+This minimizes early squared loss plus 0.25 times the squared distance from half trust, equivalent in curvature to one half-point disagreement. All weights freeze before the test. The main comparison is at **20 outcomes**. Smaller n describe the path. With zero labels every fitted policy starts at half.
+
+**Competing explanations.** Include B, H, half trust and a single pooled weight from the clipped ratio of the means of a and q. Include a second label-free rule with weight 0.125/qᵢ. It sees the same early advice and assumes no directional correction is needed. A person who often departs far from the model will get less weight even if no outcomes are known. Beating random assignment alone could reflect this behavior.
+
+At each game average squared error over the active eligible accounts, then average games within year and years equally. Also score all eligible accounts with B substituted for absent ballots. For a within-game uniform random reassignment of early weights (including self), expected loss is e² − 2e mean(w) mean(x) + mean(w²) mean(x²). Compare also with the deterministic common mean weight for those active, which removes weight variance. Both are diagnostics using the available panel. For a **single collective prediction** compare mean personalized prediction with B + mean(w) mean(x), simple crowd, half-crowd blend and B. No claims about gathering an entire crowd at one startup.
+
+**Hardest fixed comparison.** For the same test averaging E, the unattainable best constant in hindsight is v = clip(E[xe]/E[x²],0,1). Let m = E[wx²]/E[x²]. When E[x²]=0 the policies agree. Writing L for squared loss averaged as above gives
+
+    L(v) − L(local) = 2 E[(w−m)xe] − E[(w−m)² x²] − (L(m)−L(v)).
+                     └─ alignment ─┘   └─ dispersion ─┘   └─ calibration gap ─┘
+
+Expand the square and use E[(w−m)x²] = 0. The last two terms are costs. m uses later unlabeled inputs and v uses later labels. Neither is a deployment rule. Report the pooled and each season's hindsight benchmark. This is a diagnostic of the familiar [estimation cost of fitting forecast combinations](https://warwick.ac.uk/fac/soc/economics/staff/academic/wallis/publications/smithwallis_obes_09.pdf) in a setting with repeated advisers. [Forecasting forecaster accuracy](https://www.cambridge.org/core/journals/judgment-and-decision-making/article/forecasting-forecaster-accuracy-contributions-of-past-performance-and-individual-differences/914F973B8C6A9CDCD3F1EA7CF17048D2) already studies persistence. We make no novelty claim for either concept.
+
+**Decision.** Choose one of two sides per fixture at kickoff. Give exact expectation for probability ties within 1e−12 of .5, and .5 credit for drawn games. Report expected hits and fraction of decisions changed under shared tie breaking. A top-five list across games would assume advance access to other forecasts. No such assumption here. Show deletion ranges for removing one season and one season-week, descriptive rather than confidence intervals.
+
+| Prediction | Holds strictly iff pooled at 20 on ordinary Elo, except where indicated |
+|---|---|
+| P1 | Local Brier below half. |
+| P2 | Local below uniform random reassignment. |
+| P3 | Alignment positive but smaller than dispersion. |
+| P4 | Local loses to the hindsight constant. |
+| P5 | Local fails the deployment criterion below. |
+| P6 | Independent implementation agrees within absolute 1e−10 for 235 values including every budget, season and pooled result on the primary reference. Failure blocks interpretation. |
+
+Deployment requires lower individual Brier than B, H, half, pooled, blind, reassigned, active mean weight and the hindsight constant, and higher hit rate than each of the five deployable controls (B, H, half, pooled, blind). Require these inequalities pooled, after dropping each season and after dropping each season-week. For arithmetic ties within 1e−12 count no strict win. This conservative hurdle screens whether personalization is worth building for a decision. Losing to an oracle alone need not mean a policy lacks practical value.
+
+From research/ run `.venv/bin/python -m scripts.early_audit > runs/early/check.json` then `.venv/bin/python -m scripts.early_trust > runs/early/discovery.json`. [Independent CSV reader](../scripts/early_audit.py) · [Primary and checks](../scripts/early_trust.py). Only aggregate statistics are output.

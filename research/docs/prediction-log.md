@@ -126,3 +126,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 64b scored | I1–5 hold under revised rules. | 110 cases, 105 binary outcomes. | [Original files](../results/expert_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 65 scored | R1–8 hold including R5 favoring expert alone. | Recommendation fails. | [Six extra hits vs model, zero vs expert](../results/expert_transfer.md). |
 | 2026-12-16 KST | ChatGPT | 66 | Four archived reader panels, equal support games for everybody. | A1–4 pending | [Intake](../results/early_trust.md). |
+| 2026-12-16 KST | ChatGPT | 66 scored | A1–4 hold. | 25-day gap in every season. | [Coverage](../results/early_trust.md). |
+| 2026-12-16 KST | ChatGPT | 67 | Does pairing each account with its own history beat pooling, disagreement and reassignment? | P1–6 pending | [Discovery design](../results/early_trust.md). 2022 excluded. |

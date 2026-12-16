@@ -36,7 +36,7 @@ def source(name):
 
 
 def read(year):
-    schedule = pd.read_csv(source("elo"), keep_default_na=False)
+    schedule = pd.read_csv(source("elo"), keep_default_na=False, low_memory=False)
     schedule = schedule[(schedule.season == year) & (schedule.playoff == "")].copy()
     schedule["date"] = pd.to_datetime(schedule.date, format="%Y-%m-%d")
     schedule["week"] = (schedule.date - schedule.date.min()).dt.days // 7 + 1
