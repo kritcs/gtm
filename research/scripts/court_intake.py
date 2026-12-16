@@ -1,4 +1,4 @@
-"""61. Predict >=65 listed cases, >=60 fully linked cases with two expert
+"""61a. Same rules as 61 after two spelling and separator repairs. Predict >=65 listed cases, >=60 fully linked cases with two expert
 ballots, exact agreement on every complete vector and >=40 cases with
 nonconstant expert shares. Hold iff each stated condition. Register before
 running. Structure only. Do not publish ballot files, identities or text.
@@ -41,7 +41,7 @@ def parse(raw):
         cells = re.findall(r"<td\b[^>]*>(.*?)</td>", x[0], re.S)
         if len(cells) not in (4,5):
             raise ValueError("width")
-        cols.append([tuple(sorted(clean(c).replace("o’connor","oconnor").replace("o'connor","oconnor").split()))
+        cols.append([tuple(sorted(clean(c).replace('souter,thomas','souter thomas').replace('ginsbug','ginsburg').replace("o’connor","oconnor").replace("o'connor","oconnor").split()))
                      if clean(c)!="none" else () for c in cells] + [("missing",)]*(5-len(cells)))
     return [(a,b) if sorted(a+b)==NAMES else None for a,b in zip(*cols)]
 
@@ -95,6 +95,7 @@ def run():
         if model and len(experts)>=2 and date:
             d['eligible']+=1
             d['fully_linked']+=bool(actual)
+            d['eligible_with_inputs']+=keys[docket]==1
             d['varying']+=len({sum(j in a for a,b in experts) for j in NAMES})>1
         records[ident]=dict(date=date[1] if date else None,docket=docket,votes=p[0])
     out=json.dumps(records,sort_keys=True).encode()

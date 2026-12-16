@@ -112,3 +112,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 60 · J5 | Additional sharpness example for the worst possible shortest favorable certificate. | Pending | Same registration, before implementation. |
 | 2026-12-16 KST | ChatGPT | 60 scored | J1–J5 hold in synthetic cases. | 21 checks passed first run. | [Full gate](../results/joint_verification.md). In the constructed example 18 favorable records are necessary after partial tracking. |
 | 2026-12-16 KST | ChatGPT | 61 | Public court forecast archive intake D1–4. | Pending | [Eligibility and timing](../results/third_party.md). |
+| 2026-12-16 KST | ChatGPT | 61 scored | D1, D4 hold. D2, D3 fail. | 59 complete, one reader disagreement. | [No predictive scoring](../results/third_party.md). |
+| 2026-12-16 KST | ChatGPT | 61a | Same four rules, repair one delimiter and one surname spelling. | Pending | Same local pages. |

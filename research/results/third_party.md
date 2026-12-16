@@ -22,3 +22,11 @@ Before registration we read the paper's methods, website notices, archive header
 | D4 | At least 40 eligible cases with some variation across justices in the fraction predicting reversal |
 
 Require D1–3 for model scoring. D4 is a warning about scope. Report every failure. Fix technical problems with a fresh registration before re-running. No predictive comparisons here. From research/ run `.venv/bin/python -m scripts.court_intake` after publication. Cache once under ignored runs/third/court/. [Reader](../scripts/court_intake.py) and [independent implementation](../scripts/court_check.py).
+
+## 61 · Scoring (written after the run)
+
+D1 and D4 hold. 76 cases listed and fetched, 61 varying panels. **D2 fails** with 59 complete out of 66 eligible cases. **D3 fails.** 75 pages agreed, covering 324 complete vectors. The one discrepancy was a model column. The split-on-whitespace reader treated two comma-joined surnames as one token. Inspection of out-of-vocabulary tokens also found a single-letter error in one surname. Stopped before scoring. Original local vectors digest `7f9e2b4542fd741b31f80187489b1a7a4e817314a67b2691c2bf13ca65881c64`.
+
+## Registration 61a · Text corrections only
+
+Recognize the comma between Souter and Thomas as a delimiter and the unique typo Ginsbug as Ginsburg. A corrected ballot must still be a disjoint partition of all nine justices. Apply uniformly before checking complete ballots. Keep incomplete votes, recusals, split opinions and unexplained text unknown. No reconstruction from a majority count or another ballot. D1–4 and all thresholds unchanged. Reuse cached pages and the same command, preserving the prior result separately. Add a count of eligible docket links for the optional historical comparator. The initial index and final replication archive have respective SHA-256 digests `f777cae561c0e03c30d6cda5173bb45aa8b732028f47bfc4e41d4fee1c22b56c` and `f6227c64177fa9188ceeb4ea703fa46e94a49e691037642270e0c045a88c253a`.

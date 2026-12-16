@@ -1,4 +1,4 @@
-"""61. Predict agreement on all complete vote vectors with the main reader.
+"""61a. Same rules as 61. Predict agreement on all complete vote vectors with the main reader.
 
 Any mismatch fails. Independent HTML table audit only, with no network access
 and no comparison of forecast accuracy. Unresolved columns stay missing.
@@ -44,6 +44,7 @@ def _column(reverse, affirm):
     sides = []
     for cell in (reverse, affirm):
         words = re.findall("[a-z]+", cell.replace("o'connor", "oconnor"))
+        words = ["ginsburg" if w=="ginsbug" else w for w in words]
         if words == ["none"]:
             words = []
         sides.append(tuple(sorted(words)))
