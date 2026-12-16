@@ -61,3 +61,74 @@ Conditional on passing 64b. No individual probabilities from 64b inspected again
 Positive predictions hold when every required lower endpoint exceeds 1e−9. They fail if any required upper is at most 1e−9. For R5 require the upper at most 1e−9, fail if the lower exceeds 1e−9. Otherwise unresolved. R8 is all or nothing. Advance only if R1–4 and R6–8 hold and C has strictly positive lower hit gains after every source deletion against B, W, H, BP and N, and BA also has strictly positive lower hit gain against B. Do not use the choice of denominator to convert an unresolved result into a pass.
 
 After 64b run `.venv/bin/python -m scripts.panel_score >runs/panel/score.json`. [Scorer](../scripts/panel_score.py) · [Independent audit](../scripts/panel_audit.py).
+
+## 64b · Scoring (written after the run)
+
+I1–5 hold under the revised original-file rules, frozen at `a1dec57`. 110 questions in five groups of 22, 105 known outcomes, four missing in DBnomics and one in Wikipedia. The raw recomputation excluded 42 invalid public probabilities out of 5,480 responses and zero of 817 specialist responses. All questions remained. Three automatic submissions covered 106 items and two covered the remaining four. The original released aggregate differs from the recomputed median on two expert questions and twenty public questions. We cannot identify every reason for these differences. The public comparison depends on the stated cleaning rule. The original test 64 remains failed.
+
+## 65 · Scoring (written after the run)
+
+**Recommendation fails.** All eight directional and verification predictions held, including the prediction that blending fails to beat the experienced panel in Brier loss. The recommendation required additional stability and gains over the panel alone. Between a human panel, a model or a fixed blend, the human panel makes the strongest showing here. No cost-effectiveness conclusion follows.
+
+![Brier gains and additional hits by source](../docs/panel-result.svg)
+
+### Who changed the decisions?
+
+The model captured seven known positives, the experienced panel thirteen and the blend thirteen in 25 slots. All three selected all five questions with unresolved binary outcomes. Thus their individual totals could be 7–12, 13–18 and 13–18, yet their differences are exact for this roster. The blend added seven known hits and displaced one relative to B. Versus H it gained and displaced 3.5 apiece. Uniform tie splitting gives fractional expected counts. The fully observed effect may differ on another roster.
+
+In the next two tables positive means the equal blend C did better. Changes denote expected positive selection mass after subtracting the other method's inclusion probabilities. Bounds cover all binary completions with shared outcomes. They are not confidence intervals. The final row checks a different blend BA, using the released expert median, against B.
+
+| Reference | Slots changed | Gained | Displaced | Net hits | Worst lower after one source removed |
+|---|---:|---:|---:|---:|---:|
+| B model median | 8.50 | 7 | 1 | +6 | +2.50 |
+| H expert alone | 5.50 | 3.50 | 3.50 | 0 | −1.00 |
+| N naive forecast | 17.72 | 9.93 | 4.11 | +5.82 to +7.72 | +2.82 |
+| BP blend with public | 7.00 | 4 | 3 | +1 to +2 | 0 |
+| W exchanged advice | 13.00 | 9 | 3 | +6 to +8 | +3.00 |
+| S automatic shrinkage | 8.50 | 7 | 1 | +6 | +2.50 |
+| BA vs B | 8.50 | 7 | 1 | +6 | +2.50 |
+
+### Did assigning forecasts to the right questions matter?
+
+The assignment column redistributes the candidate's exact scores following the reference's ranking and compares that assignment with the candidate. It therefore measures movement at a common score distribution. The remaining distribution change can include valuable information. The split is reference dependent. Do not add separate interval minima.
+
+| Reference | Total Brier reduction | Assignment | Distribution |
+|---|---:|---:|---:|
+| B | .07213 to .07886 | .02416 to .03075 | .04529 to .05079 |
+| H | −.02970 to −.02297 | −.00580 to −.00225 | −.02545 to −.01918 |
+| N | .09450 to .13124 | .03689 to .05927 | .05532 to .07426 |
+| BP | .01062 to .02707 | .00274 to .01033 | .00501 to .01960 |
+| W | .02370 to .04461 | .02051 to .04051 | .00282 to .00446 |
+| S | .05545 to .06527 | .02416 to .03075 | .02801 to .03780 |
+| BA vs B | .07169 to .07842 | .02370 to .03029 | .04531 to .05081 |
+
+R1 holds with smallest lower endpoint .05606 after one source deletion. R2 holds with positive assignment under every completion. R3 and R4 hold even after removing any one source. R5 holds in favor of H. R6 and R7 hold over BP and S. R8 holds. A separate check compared both absolute hit totals across 147 reference and completion combinations. An independent reader rebuilt B, C and H from the original files with decimal arithmetic and directly averaged squared losses over tied positions. All 132 numeric endpoints across those two contrasts, five source subsets, five omissions and the pooled roster agreed within 2.97 × 10⁻¹⁷.
+
+| Source | C minus B hits | Brier gain | Rank contribution |
+|---|---:|---:|---:|
+| ACLED | 0 | .06944 | −.00182 |
+| DBnomics | 0 | .13641 to .16186 | −.00620 to .02130 |
+| FRED | +3.5 | .09779 | .05670 |
+| Wikipedia | +2 | .09916 to .10734 | .07250 to .07795 |
+| Yahoo Finance | +.5 | −.04214 | −.00041 |
+
+FRED and Wikipedia contribute 5.5 of six additional hits. The largest reduction in forecast loss, on DBnomics, buys zero additional hits. Yahoo Finance goes the other way. A single aggregate can mask both patterns. We would overclaim if we concluded the same complementarity is present in most sources or that this demonstrates private information. The model group is an archived three-model ensemble. The expert group could consult peers and had different information and time. A single dated survey cannot establish repeatability, a learned trust weight, or a relational cold-start result.
+
+## Operational change
+
+Preserve the expert-alone arm even when the model-plus-expert blend beats the automatic comparator. Measure hit changes against each component, with the same roster and capacity. In a founder study, keep the known pass fallback and preassigned tie order. A failure against founder alone argues against the added complexity of the blend. This is separate from the question of whether the founder holds incremental information. A [same-records identity experiment](../docs/identity-study.md) can narrow the competing explanations.
+
+## Reproduction
+
+Run from research/. The [downloader](../scripts/panel_fetch.py) pins survey and resolution files to [revision 86f6668](https://github.com/forecastingresearch/forecastbench-datasets/tree/86f66685ab3174a3eb085ed79b57452a2b5e7f10/datasets) and checks each original submission by hash. All four revision-specific downloads were verified. Either provide the July-containing tarball using `--archive PATH` or allow a streamed download of about 1.3 GB. A changed original file fails closed. The original run used HTTP ranges and the subsequent downloader check validated the resulting cached files. No model API calls or payments are required.
+
+```sh
+umask 077
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+.venv/bin/python -m scripts.panel_fetch
+.venv/bin/python -m scripts.panel_original
+.venv/bin/python -m scripts.panel_score
+.venv/bin/python -m pytest -q tests/test_panel_rank.py
+```
+
+The failed 64 check needs the separate [processed download](https://www.forecastbench.org/assets/data/processed-forecast-sets/processed_forecast_sets.tar.gz) in runs/panel/ at the stated hash. The surviving study does not use it.

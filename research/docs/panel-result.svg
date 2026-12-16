@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+<title id="title">Where expert forecasts change the shortlist</title>
+<desc id="desc">Relative to the model median, an equal blend with experienced forecasters adds six hits in 25 slots. FRED and Wikipedia account for 5.5 of these. The blend ties the human panel alone.</desc>
+<rect width="1120" height="650" fill="#fcfcf8"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142f40">
+<text x="43" y="46" font-size="15" font-weight="700" fill="#00776c" text-anchor="start">FORECASTBENCH     /     90 DAYS     /     110 QUESTIONS</text>
+<text x="43" y="99" font-size="40" font-weight="700" fill="#142f40" text-anchor="start">Where did six extra hits come from?</text>
+<text x="43" y="136" font-size="19" font-weight="400" fill="#476574" text-anchor="start">Equal blend of model and expert medians versus the model median alone. Five selections per source.</text>
+<path d="M43 164L1076 164" fill="none" stroke="#142f40" stroke-width="2"/>
+<text x="43" y="202" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">Source</text>
+<text x="225" y="202" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">Reduction in Brier loss</text>
+<text x="747" y="202" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">Change in hits</text>
+<text x="225" y="230" font-size="15" font-weight="400" fill="#476574" text-anchor="start">Positive favors the blend</text>
+<text x="747" y="230" font-size="15" font-weight="400" fill="#476574" text-anchor="start">Expected count with tie splitting</text>
+<path d="M232.5 252L232.5 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="232.5" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">-0.05</text>
+<path d="M315 252L315 507" fill="none" stroke="#476574" stroke-width="1.4"/>
+<text x="315" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">0</text>
+<path d="M397.5 252L397.5 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="397.5" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">0.05</text>
+<path d="M480.0 252L480.0 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="480.0" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">0.1</text>
+<path d="M562.5 252L562.5 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="562.5" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">0.15</text>
+<path d="M757 252L757 507" fill="none" stroke="#476574" stroke-width="1.4"/>
+<text x="757" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">0</text>
+<path d="M821 252L821 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="821" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">1</text>
+<path d="M885 252L885 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="885" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">2</text>
+<path d="M949 252L949 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="949" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">3</text>
+<path d="M1013 252L1013 507" fill="none" stroke="#d6e1e3" stroke-width="1.4"/>
+<text x="1013" y="531" font-size="14" font-weight="400" fill="#476574" text-anchor="middle">4</text>
+<text x="43" y="283" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">FRED</text>
+<path d="M315 277L476.3573437499999 277" fill="none" stroke="#a9bfc2" stroke-width="2"/>
+<path d="M476.3573437499999 277L476.3573437499999 277" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="476.3573437499999" cy="277" r="5" fill="#00776c"/>
+<circle cx="476.3573437499999" cy="277" r="5" fill="#00776c"/>
+<text x="701" y="283" font-size="16" font-weight="700" fill="#00776c" text-anchor="end">+0.098</text>
+<path d="M757 277L981.0 277" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="981.0" cy="277" r="5" fill="#00776c"/>
+<text x="1067" y="283" font-size="19" font-weight="700" fill="#00776c" text-anchor="end">+3.5</text>
+<text x="43" y="334" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">Wikipedia</text>
+<path d="M315 328L478.60963124999995 328" fill="none" stroke="#a9bfc2" stroke-width="2"/>
+<path d="M478.60963124999995 328L492.10963125 328" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="478.60963124999995" cy="328" r="5" fill="#00776c"/>
+<circle cx="492.10963125" cy="328" r="5" fill="#00776c"/>
+<text x="701" y="334" font-size="16" font-weight="700" fill="#00776c" text-anchor="end">0.099–0.107</text>
+<path d="M757 328L885.0 328" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="885.0" cy="328" r="5" fill="#00776c"/>
+<text x="1067" y="334" font-size="19" font-weight="700" fill="#00776c" text-anchor="end">+2</text>
+<text x="43" y="385" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">Yahoo Finance</text>
+<path d="M315 379L245.4687620625 379" fill="none" stroke="#a9bfc2" stroke-width="2"/>
+<path d="M245.4687620625 379L245.4687620625 379" fill="none" stroke="#b44127" stroke-width="6"/>
+<circle cx="245.4687620625" cy="379" r="5" fill="#b44127"/>
+<circle cx="245.4687620625" cy="379" r="5" fill="#b44127"/>
+<text x="701" y="385" font-size="16" font-weight="700" fill="#b44127" text-anchor="end">-0.042</text>
+<path d="M757 379L789.0 379" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="789.0" cy="379" r="5" fill="#00776c"/>
+<text x="1067" y="385" font-size="19" font-weight="700" fill="#00776c" text-anchor="end">+0.5</text>
+<text x="43" y="436" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">ACLED</text>
+<path d="M315 430L429.575745703125 430" fill="none" stroke="#a9bfc2" stroke-width="2"/>
+<path d="M429.575745703125 430L429.575745703125 430" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="429.575745703125" cy="430" r="5" fill="#00776c"/>
+<circle cx="429.575745703125" cy="430" r="5" fill="#00776c"/>
+<text x="701" y="436" font-size="16" font-weight="700" fill="#00776c" text-anchor="end">+0.069</text>
+<path d="M757 430L757.0 430" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="757.0" cy="430" r="5" fill="#476574"/>
+<text x="1067" y="436" font-size="19" font-weight="700" fill="#476574" text-anchor="end">0</text>
+<text x="43" y="487" font-size="18" font-weight="700" fill="#142f40" text-anchor="start">DBnomics</text>
+<path d="M315 481L540.0749812500001 481" fill="none" stroke="#a9bfc2" stroke-width="2"/>
+<path d="M540.0749812500001 481L582.0749812500001 481" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="540.0749812500001" cy="481" r="5" fill="#00776c"/>
+<circle cx="582.0749812500001" cy="481" r="5" fill="#00776c"/>
+<text x="701" y="487" font-size="16" font-weight="700" fill="#00776c" text-anchor="end">0.136–0.162</text>
+<path d="M757 481L757.0 481" fill="none" stroke="#00776c" stroke-width="6"/>
+<circle cx="757.0" cy="481" r="5" fill="#476574"/>
+<text x="1067" y="487" font-size="19" font-weight="700" fill="#476574" text-anchor="end">0</text>
+<path d="M43 554L1076 554" fill="none" stroke="#142f40" stroke-width="1"/>
+<text x="43" y="585" font-size="19" font-weight="700" fill="#142f40" text-anchor="start">The blend tied experts alone on total hits. The expert panel had lower Brier loss.</text>
+<text x="43" y="617" font-size="16" font-weight="400" fill="#476574" text-anchor="start">Ranges cover the five missing outcomes. They do not measure sampling uncertainty. One survey round in July 2024.</text>
+</g></svg>

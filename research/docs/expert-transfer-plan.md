@@ -15,3 +15,7 @@ The court result has a weakness. A mechanical change in confidence accounted for
 ## What would matter
 
 If specialists outperform automatic calibration on new events but fail against a matched exchange, their broad adjustment may explain most gains. If they outperform the exchange yet fail to improve the shortlist, the information may be real but poorly situated for that decision. If both survive, ask whether anyone can identify which advice to seek using only earlier labels. Shared dates, repeats of one underlying event and panel selection could generate an apparent success. Keep the smallest independent unit explicit. The ultimate claim about founders still requires independently recorded customer outcomes.
+
+## Closeout
+
+[Full scoring and reproduction](../results/expert_transfer.md) · [Rank reassignment identity](rank-reassignment.md) · [Figure](panel-result.svg). The original aggregate check failed. A separately registered comparison using the original submissions cleared the information checks while failing the rule for recommending the blend. There was only one panel, so no adaptive training study was run.
