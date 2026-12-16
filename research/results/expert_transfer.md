@@ -21,3 +21,11 @@
 | A5 | At least 90% of eligible questions have an unambiguous binary resolution and no binary disagreements across files. |
 
 All must hold for the planned comparison as written. Report failures before any technical correction. Do not drop a source, change horizon or select a stronger or weaker forecaster based on its score. After publishing run `.venv/bin/python -m scripts.panel_intake` from research/. [Input hashes and reader](../scripts/panel_intake.py).
+
+## 64 · Scoring (written after the run)
+
+**Stop.** The original intake at `63d566c` failed A1–A4. A5 held with 105 binary outcomes, no disagreements and five unknowns. There were 110 unique questions on five source rosters of 22 each. The date checks passed. The reader misinterpreted the literal "N/A" marker on all 110 questions as an actual combination.
+
+All 817 expert responses had valid probability ranges. There were 5,480 public responses. At least one out-of-range answer occurred on 31 public questions. Neither panel contained duplicated respondent keys within questions. Among the 105 matched processed questions, each panel had two median discrepancies, in addition to the five absent rows per processed file. The original public check skipped invalid groups before checking their medians. The separate diagnosis on all 105 used unmodified values solely for reproducing medians. A temporary inventory command also encountered a list-valued ID on combination records. Restricting the diagnostic to the singleton roster fixed the lookup.
+
+**The decisive failure** is that the processed LLM median with news has 105 records flagged imputed and five absent. The naive forecaster has 105 unflagged records and five absent. The aggregate cannot substitute for the intended forecasts. We inspected file availability and imputation markers only. No scoring against outcomes. Check the original submissions before making any additional registration. The processed download used for this test has SHA-256 `54334504f900d7a130e124ce28c7287e8961228a39e15033fb9f1b9c227a0b95`.
