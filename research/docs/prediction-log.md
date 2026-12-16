@@ -114,3 +114,5 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 61 | Public court forecast archive intake D1–4. | Pending | [Eligibility and timing](../results/third_party.md). |
 | 2026-12-16 KST | ChatGPT | 61 scored | D1, D4 hold. D2, D3 fail. | 59 complete, one reader disagreement. | [No predictive scoring](../results/third_party.md). |
 | 2026-12-16 KST | ChatGPT | 61a | Same four rules, repair one delimiter and one surname spelling. | Pending | Same local pages. |
+| 2026-12-16 KST | ChatGPT | 61a scored | D1–4 hold after transcription repair. | 61 complete of 68 eligible. | 329 complete vectors matched. |
+| 2026-12-16 KST | ChatGPT | 62 | Expert forecasts of other people. Does the individual assignment matter beyond the case mean? | T1–6 pending | [Frozen contrasts](../results/third_party.md). |

@@ -30,3 +30,32 @@ D1 and D4 hold. 76 cases listed and fetched, 61 varying panels. **D2 fails** wit
 ## Registration 61a · Text corrections only
 
 Recognize the comma between Souter and Thomas as a delimiter and the unique typo Ginsbug as Ginsburg. A corrected ballot must still be a disjoint partition of all nine justices. Apply uniformly before checking complete ballots. Keep incomplete votes, recusals, split opinions and unexplained text unknown. No reconstruction from a majority count or another ballot. D1–4 and all thresholds unchanged. Reuse cached pages and the same command, preserving the prior result separately. Add a count of eligible docket links for the optional historical comparator. The initial index and final replication archive have respective SHA-256 digests `f777cae561c0e03c30d6cda5173bb45aa8b732028f47bfc4e41d4fee1c22b56c` and `f6227c64177fa9188ceeb4ea703fa46e94a49e691037642270e0c045a88c253a`.
+
+## 61a · Scoring (written after the run)
+
+All four rules hold after repair. 76 dated pages, 329 complete vectors with exact reader agreement. 74 model and 68 actual columns complete. Respectively 41, 29 and 6 pages had three, two or one complete specialist forecasts. 68 eligible, including 61 fully linked, seven unknown outcomes, 63 varying panels and 63 exact docket matches for the optional baseline. Across the whole roster 71 dockets link. Neither threshold nor outcome coding was relaxed. New local vectors SHA-256 `36bda1c8970d618b09afb4d19b5c421a409f6f4f1565ad9cee622a6751624805`.
+
+## Registration 62 · Does advice identify the individual or just the case?
+
+[Ruger et al.](https://wusct.wustl.edu/media/man2.pdf) already compare legal experts and a statistical method. [Katz et al.](https://arxiv.org/pdf/1712.03846) study combining crowd and statistical predictions for this court. We make no priority claim for hybrid forecasts. The contrast here is between the value of forecasting **how many** members reverse and **who** reverses in the same new case. Published aggregate comparisons were known during design. The time split is historical, with no fit or outcome tuning on the 2002 term.
+
+**Unit.** Select three of nine members per eligible case for a hypothetical review of likely reversal votes. One hit is one selected vote for reversal as coded by the project. This is an artificial constant budget. Use fractional inclusion for uniform ties at the boundary. Keep all 68 cases. The seven without complete vote vectors each have nine unknown binary values, irrespective of whether a standard vote occurred. These hypothetical completion bounds stress selection. They cannot recover an actual ballot where no vote existed. Report the 61 complete cases separately. Use equal case weights and leave out one displayed calendar month at a time for sensitivity. Cases and justices do not represent independent draws.
+
+**Controls.** M is the corrected project tree's binary forecast. R is the add-one historical reversal rate for each justice given the lower court direction. Use the [replication file](https://wusct.wustl.edu/media/final.tar.gz), exact unique docket in 2002 final5 and only the direction field. Never admit a replication-only row into the roster. As in forecasting.R, reversal means a conservative vote (1) on a liberal lower court decision or a liberal vote (0) on a conservative one. In training.csv use terms 1994–2001, exact lctdir conser or liberal, own direction 0 or 1. Ignore other entries including liberalxxx. On unmatched or invalid target direction pool both valid historical directions. B averages M and R.
+
+E is the per-member fraction of complete expert ballots voting for reversal. These are derived scores. C averages B and E. Flat substitutes the nine-member case mean of E for every member, preserving C's mean and B's ordering. W exchanges E across adjacent members within each case and M group, sorted by R then alphabetical surname. Leave an odd last member in place. Blend with B as in C. This preserves the case total and the model vote group while testing assignment specificity. It cannot prove exchangeability. No local weight learning and zero labels from the target term.
+
+**Scoring.** For each alternative report C minus reference in expected total hits, fractional positions changed (sum of positive inclusion differences), known hits gained and lost, and reference minus C in observed Brier loss. Compute both full-roster ranges by summing signed differences once per shared unknown, minimizing or maximizing each term over the same binary value for both policies. Divide squared loss by all votes. Split observed loss into error of the case mean and error on deviations from that mean. Assert C and flat have equal means and flat and B have identical selection.
+
+| Prediction | Frozen rule |
+|---|---|
+| T1 | C improves observed Brier over B, strictly positive gain on the 61 cases and after dropping any one month of them. |
+| T2 | C improves observed Brier over flat on complete cases. Strictly positive. |
+| T3 | C gains strictly over B in paired total hits on all 68. |
+| T4 | C gains strictly over W in paired total hits on all 68. |
+| T5 | C does no better than E alone in paired total hits on all 68. |
+| T6 | All scores reproduced independently. Every inclusion and both paired intervals for every comparison agree exactly with exhaustive triples and outcome completions. All decomposition identities hold. |
+
+For T3–5 hold only when the entire range supports the prediction, fail when the entire range contradicts it, otherwise unresolved. T1, T2 and T6 fail unless all their conditions hold. For even a narrow recommendation require T1, T2 and T6 plus strictly positive full lower hit bounds over B, M, R, E and W, including every one-month omission. Otherwise stop. With one court, no claims about private knowledge, founders or a general preference for combining forecasts.
+
+Run `.venv/bin/python -m scripts.court_score >runs/third/score.json` after publishing. [Scorer](../scripts/court_score.py) · [Independent probabilities](../scripts/court_reference.py) · [Enumeration](../scripts/court_ties.py)
