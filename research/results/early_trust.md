@@ -68,3 +68,79 @@ Expand the square and use E[(w−m)x²] = 0. The last two terms are costs. m use
 Deployment requires lower individual Brier than B, H, half, pooled, blind, reassigned, active mean weight and the hindsight constant, and higher hit rate than each of the five deployable controls (B, H, half, pooled, blind). Require these inequalities pooled, after dropping each season and after dropping each season-week. For arithmetic ties within 1e−12 count no strict win. This conservative hurdle screens whether personalization is worth building for a decision. Losing to an oracle alone need not mean a policy lacks practical value.
 
 From research/ run `.venv/bin/python -m scripts.early_audit > runs/early/check.json` then `.venv/bin/python -m scripts.early_trust > runs/early/discovery.json`. [Independent CSV reader](../scripts/early_audit.py) · [Primary and checks](../scripts/early_trust.py). Only aggregate statistics are output.
+
+## 67 · Scoring (written after the run)
+
+**P1 failed. P2–P6 held. Deployment failed.** Registration `4d7b778`. Across 484 test games, assigning each reader their learned weight reduced error relative to a random reassignment. Simply applying the active group's mean weight to everyone was slightly better still. The rule trained on disagreement alone beat the individually fitted rule in all six season by reference comparisons. These comparisons share outcomes.
+
+The independent streaming implementation checked 235 primary quantities with a maximum absolute difference of 2.23 × 10⁻¹⁶ or less. This covers scores for B, H, half, pooled, local and random assignment, three hit rates, two moments and the seasonal pooled weights. The discovery checks exclude the blind rule and second reference. The [2019 descriptive comparison](https://rory-mcgurty.medium.com/a-comparison-of-reader-forecasts-versus-elo-based-forecasts-in-fivethirtyeights-nfl-forecasting-4ae6e9f2383f), found during the field-convention check, already discussed overall reader accuracy relative to Elo. Our registration asks about personalizing later weights.
+
+### Reading the result
+
+Brier loss, lower is better. QB denotes the quarterback-adjusted file field. All entries use identical accounts at a given game. The oracle is the best in-sample constant on that evaluation row.
+
+| Reference, season | Model | Reader | Half | Pooled | Blind | Personal | Shuffled | Active mean | Oracle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Elo 2018 | .219688 | .227248 | .218906 | .218127 | .218212 | .218371 | .219739 | .218409 | .218123 |
+| Elo 2019 | .212111 | .222422 | .212211 | .211877 | .210682 | .212836 | .214599 | .212858 | .210896 |
+| Elo 2021 | .237235 | .242272 | .234395 | .234359 | .234783 | .234889 | .235860 | .234126 | .234100 |
+| **Elo mean** | .223011 | .230647 | .221837 | .221454 | **.221226** | .222032 | .223399 | .221798 | .221107 |
+| QB 2018 | .210174 | .227248 | .214362 | .212336 | .210792 | .213845 | .215780 | .214234 | .210172 |
+| QB 2019 | .206434 | .222422 | .210144 | .207928 | .207141 | .209465 | .210545 | .208968 | .206415 |
+| QB 2021 | .237183 | .242272 | .234693 | .234423 | .234337 | .235523 | .238052 | .235546 | .234371 |
+| **QB mean** | .217930 | .230647 | .219733 | .218229 | **.217423** | .219611 | .221459 | .219583 | .217514 |
+
+| Early labels | Pooled | Blind | Personal | Shuffled | QB pooled | QB blind | QB personal | QB shuffled |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | .221837 | .221837 | .221837 | .221837 | .219733 | .219733 | .219733 | .219733 |
+| 1 | .223678 | .221282 | .224062 | .224062 | .219706 | .219014 | .220639 | .220387 |
+| 5 | .222129 | .220865 | .223020 | .223937 | .218784 | .218201 | .219990 | .220641 |
+| 10 | .221918 | .220981 | .222605 | .223668 | .218229 | .217712 | .220562 | .221803 |
+| 20 | .221454 | .221226 | .222032 | .223399 | .218229 | .217423 | .219611 | .221459 |
+
+The blind rule sees n early pairs of forecasts and zero explicit labels. Later forecasts can themselves reflect earlier results. This contrast tests the additional use of labels in the weighting formula. It cannot recover what readers would have said without any access to earlier games.
+
+**Why shuffling is insufficient.** Conditional on one game, the random weight at any receiving row has the active mean and variance. For squared loss,
+
+    loss(shuffled, in expectation) − loss(personal)
+      = mean(x²) Var(w) + loss(active mean) − loss(personal).
+
+The first term is always nonnegative. For Elo the apparent .001367 gain equals .001601 from the variance term **minus .000234** lost to the deterministic control. For QB, .001848 equals .001876 minus .000028. This is an arithmetic decomposition. The active mean uses contemporaneous information on who was present. Its difference from personal changes sign when some seasons are omitted. The more stable finding is the loss to pooled and blind.
+
+**Why the hindsight constant wins.** Personal gain over the best fixed weight was .000921 alignment − .001744 dispersion − .000102 calibration = −.000925 on Elo, and .001096 − .002012 − .001181 = −.002097 on QB. The Elo hindsight constant placed .30879 on the reader, compared with .15108 for QB. These numbers cannot be deployed on those test games.
+
+| Active side accuracy at 20 | Model | Reader | Half | Pooled | Blind | Personal |
+|---|---:|---:|---:|---:|---:|---:|
+| Elo | .626890 | .629753 | .634030 | .628809 | .629526 | .630505 |
+| QB | .643428 | .629753 | .641613 | .642949 | .641786 | .641039 |
+| Elo fraction differing from personal | .089175 | .118407 | .062321 | .060564 | .069495 | 0 |
+| QB fraction differing from personal | .097757 | .096373 | .062799 | .063814 | .068860 | 0 |
+
+At **63.83%** average participation, falling back to the model when absent yielded .222433 personal versus .221882 blind on Elo, .218870 versus .217552 on QB. Combining the entire panel changes the question. Across games, crowd alone scored .216243, half crowd .218236, crowd blended with the active mean .218724 and average personalized forecast .218602 on Elo. Corresponding QB figures were .216243, .216132, .215782 and .215647. A single individual cannot stand in for a crowd.
+
+**Deletion checks.** Elo gain of personal over blind was −.00116 to −.00013 after deleting one season and −.00121 to −.00030 after deleting a season-week. Versus pooled these ranges were −.00074 to −.00039 and −.00069 to −.00045. Versus reassignment they were +.00117 to +.00157 and +.00131 to +.00141. Versus the model, the side-choice gain ranged from −.00220 to +.01488 on season deletion. On QB, the personal loss to blind was .00176–.00269 on season deletion and .00188–.00259 on week deletion. All deletions are descriptive. These verdicts do not establish that using labels is intrinsically bad.
+
+## 68 · A test of smaller updates, registered before scoring 2022
+
+**Separate confirmation season.** Keep the 66 roster and 67 evaluation. Only the twenty-label endpoint. Compare both references on the same 160 later games. Confirm the shuffle finding, the active mean and the blind comparison under a different season. Test one deliberately small update of the blind forecast toward the personalized forecast. A quarter is a coarse fixed choice motivated by the discovery ratio .000921 / (2 × .001744) ≈ .264 about m. The new anchor is the deployable blind forecast, so this ratio does not optimize the new path. Do not fit the fraction on the held-out year.
+
+Let F be the blind forecast, D be personal minus F. For any common fraction t between zero and one,
+
+    gain(t) = L(F) − L(F + tD) = t T − t² C
+    T = 2 E[D(y−F)]       C = E[D²].
+
+If T ≤ 0, no positive fraction along this particular path can help Brier loss. If 0 < T < C, there is a useful direction and full updating goes too far. Report the descriptive hindsight optimum clip(T/(2C),0,1) and maximum possible gain, with zero movement at C = 0. This bound covers the entire specified line, never all possible trust learners. Compute it only after freezing t = .25.
+
+| Prediction | Hold iff, on **both** references unless specified |
+|---|---|
+| R1 | Personal beats random reassignment on Brier. |
+| R2 | Personal loses to the same active mean weight for all. |
+| R3 | Personal loses to blind. |
+| R4 | 0 < T < C. |
+| R5 | Quarter beats full updating. |
+| R6 | The quarter step fails the joint decision gate, meaning it does not beat blind in both Brier and hit rate under both references with and without each week. |
+| R7 | Independent scorer agrees to 1e−10 on all 28 aggregate values, otherwise stop. |
+
+Require >1e−12 for strict gains. Report week deletions, no significance claim. 2022 passed coverage screening and has never entered an earlier predictive fit. It shares teams and potentially people with discovery seasons. The setup is a time check in the same contest.
+
+After committing run `.venv/bin/python -m scripts.early_recheck > runs/early/recheck.json` and `.venv/bin/python -m scripts.early_replay > runs/early/held.json`. [Replay and decision gates](../scripts/early_replay.py) · [Independent calculation](../scripts/early_recheck.py).
