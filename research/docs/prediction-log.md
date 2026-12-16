@@ -119,3 +119,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 62 scored | T1, T2, T3, T6 hold. T4 unresolved and T5 fails. | Stop. | [153 vs 145, unstable under deletion](../results/third_party.md). |
 | 2026-12-16 KST | ChatGPT | 63 | Separate automatic shrinkage from the case average and individual specialist answers. | U1–5 pending | Exploratory after 62. |
 | 2026-12-16 KST | ChatGPT | 63 scored | U1 and U5 hold. U2–4 unresolved. | 65.99% observed mechanical share. | [Same cases, exploratory](../results/third_party.md). |
+| 2026-12-16 KST | ChatGPT | 64 | Verify a single 90-day ForecastBench survey cohort, clocks, genuine coverage, medians and resolution agreement. | A1–5 pending | [Intake](../results/expert_transfer.md). |
