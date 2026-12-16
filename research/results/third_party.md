@@ -106,3 +106,40 @@ Start with B. Define S = (B + mean(B))/2 within each case. S needs no expert and
 | U5 | Every pair of Brier and hit intervals equals the result of exhaustive enumeration within each case. Every observed component and total telescopes exactly. |
 
 U1 and U5 require all equalities and stated limits. U1 is a known-answer check. Use the locked vector feeds from 62 and run `.venv/bin/python -m scripts.court_shrink >runs/third/shrink.json` after commit.
+
+## 63 · Scoring (written after the run)
+
+**U1 and U5 hold. U2, U3 and U4 remain unresolved.** Frozen in `29907c6`, [code](../scripts/court_shrink.py). The mechanical step alone recovers **65.99%** of the observed reduction in Brier loss at the specified fixed weights. Neither it nor the case-mean step changes a ranking. This was a post-result check on the original term. The fraction is an arithmetic description of this path through the controls. It is sensitive to the chosen reference and weights.
+
+| Change | Brier reduction, 61 complete cases | Full range under binary completions | Complete hit gain | Full hit range |
+|---|---:|---:|---:|---:|
+| B → S · shrink toward automatic case average | .020611 | +.012699 to +.033581 | 0 | 0 |
+| S → Flat · substitute expert case average | .005381 | −.004854 to +.014929 | 0 | 0 |
+| Flat → C · use the individual answers | .005241 | −.009892 to +.012983 | +8 | +2 to +14 |
+| B → C · whole change | .031234 | +.013830 to +.045616 | +8 | +2 to +14 |
+| D → C · compare with added historical weight | .012178 | −.006583 to +.022543 | +8 | +2 to +14 |
+
+For D → C the minimum lower hit bound after deleting one month was −4. The minimum upper bound was +8. These minima need not occur in the same month. The reference reconstruction, paired scoring and direct enumeration agreed. Separate interval endpoints need not be jointly attainable. The exact sum of the three observed components uses unrounded values. Ranges describe missing-outcome uncertainty only.
+
+## Decision
+
+The specialists' answers gave the combined policy a better top three than the fixed automatic reference on the complete-case total. This advantage survives the specified full-roster completion sensitivity, conditional on eligibility. The predeclared assignment control and stability requirements remain unmet. **Keep the failed gate.** One historical court and corrected machine forecasts cannot establish a live operational benefit. We learned how to distinguish three reasons a blend can appear effective.
+
+1. The initial scores were too extreme. Check an equally shrunk automatic baseline with the same ranking.
+2. The group average became more accurate. Compare it with giving every person the same group-level advice.
+3. Different individuals were selected. Count the new hits and subtract the positives lost, then compare against assignment to a different similar individual.
+
+For a firm, passing on some cards can itself change which accounts move. The [founder diagnostic](../docs/automatic-pilot.md#separating-the-sources-of-a-gain) adds that fourth step. A separate [randomized identity design](../docs/identity-study.md) tests a narrower information contrast. Neither has real participant results.
+
+### Reproduction
+
+Use a clean ignored directory under research/ and the existing CPU environment. The intake reruns the corrected reader on the current public pages if the files are absent. The scorer stops if the canonical vector or replication archive digest changes. Preserve the original local inputs and investigate any drift. No ballots are published. An installation returning different pages may be unable to reproduce the historical snapshot.
+
+```sh
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+umask 077
+mkdir -p runs/third
+.venv/bin/python -m scripts.court_intake
+.venv/bin/python -m scripts.court_score
+.venv/bin/python -m scripts.court_shrink
+```

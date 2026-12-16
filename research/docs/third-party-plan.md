@@ -32,3 +32,7 @@ Effort estimates are planning allowances. An early stop in one branch frees time
 ## Day 0 through day 37 if a partner becomes available
 
 Before recruitment verify data permissions, measurement and independent history. On day 0 independently seal the operational priority order, frozen automatic predictions, eligibility and founder forecasts before scheduled invitations. Keep the scores hidden during operations. At day 30 lock first trial starts. At day 37 reconcile subsequent two-person use. Preserve misses and failed verifications. Report the pre-audit and post-audit comparisons separately. This plan authorizes no recruitment.
+
+## Closeout
+
+[Screen, failures and scores for 61–63](../results/third_party.md) · [Implementable founder diagnostic](automatic-pilot.md#separating-the-sources-of-a-gain) · [Identity reveal design](identity-study.md). The retrospective proxy did not clear the recommendation rule. The next independent evidence requires donor data and a permissioned partner setting. Keep the founder question open.

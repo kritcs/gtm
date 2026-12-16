@@ -89,3 +89,29 @@ umask 077
 5. Have a separate authorized reviewer reconcile records without contacting accounts. Preserve the original records, queue digest, attempts, failures and supporting evidence. Use a new follow-up snapshot with the same roster and original resolved outcomes intact. Reconcile corrections separately. Leave unsuccessful checks unknown. Run the standard scorer again with a newly attested digest. Report both stages. Selectively observed probability losses do not establish full-roster accuracy.
 
 The fictional exercise needed three records for the four complete comparisons. A fifth comparison was unavailable. No record review took place. The [five-way analysis](../results/joint_verification.md) explains how even a fully checked two-comparison queue can miss the decisive record.
+
+## Separating the sources of a gain
+
+The [court replay](../results/third_party.md) shows how a fixed average can make predictions more accurate even when it supplies no new individual information. Preserve the existing decision gate. Add this diagnostic to the prospective registration before any field use.
+
+For each company let G be the frozen automatic forecast and let H be the founder's forecast when present. Compare these consecutive lists using the same priorities and the same twenty accounts.
+
+| Step | Score on an answered card | Score on a pass | What can change |
+|---|---|---|---|
+| Starting point | G | G | Automatic reference |
+| Shrink | Half G plus half the mean of all G | Same rule | Probability quality. The ordering is fixed. |
+| Response pattern | Keep shrunk score | G | Ranks across answered and unanswered cards |
+| Answer mean | Half G plus half the mean of supplied H | G | Group-level information and crossings with passes |
+| Assignment | Half G plus half own H | G | Individual targeting and resulting replacements |
+
+In a full response roster only the assignment step can change the ordering. With passes, the roster can change at the two intermediate steps as well. When everyone passes, the net change is zero. This is a fixed sequence of comparisons. It cannot identify the causal value of each ingredient. Cataloging response patterns is particularly important if the founder selectively answers the easiest cards.
+
+Use the same verified follow-up, timestamps and locked batch as the standard scorer. Reuse the fictional shell variables above. Keep the output private.
+
+```sh
+.venv/bin/python -m scripts.belief_attribution "$p/locked" "$p/followup.csv" \
+  --sha256 "$bundle" --automatic-sha256 "$auto" --followup-sha256 "$outcomes" \
+  --tracked-through 1750000000
+```
+
+The [diagnostic](../scripts/belief_attribution.py) checks the original trial-start contrast. Positive gains mean improvement. Observed Brier is calculated on known outcomes only. Each component's bounds use the full roster and keep outcomes shared across both sides. Read the overall bounds directly. Adding per-step lower or upper endpoints can give unnecessarily wide intervals. This analysis does not change the gate, assess subsequent use, or demonstrate access to private facts. [Synthetic regression cases](../tests/test_belief_attribution.py) include all passes, complete answers and exhaustive binary completions.
