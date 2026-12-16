@@ -107,3 +107,4 @@ this domain as still in **exploration**: prefer cheap checks before formal predi
 | 2026-12-16 KST | ChatGPT | 58 scored | History plus one answer improves prediction, exact offer adds little after six others. | A1–4, A6 hold, A5 fails. | [Matched spring offers](../results/six_attendance.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 59 | Is the disagreement set small enough to verify? | Pending | [No label values used](../results/six_verification.md). |
 | 2026-12-16 KST | ChatGPT | Six hours 59 scored | All five verification design predictions hold. | Perfect retrieval assumption, no real checks. | [Costs and limits](../results/six_verification.md). |
+| 2026-12-16 KST | ChatGPT | Six hours 49 scored | All eight cohorts frozen, one follow-up missed, one additional unverified story. | H1–4 unresolved. Stop. | [Paired ranges](../results/six_hours.md) of [−1,+7], [−1,+9], [−4,+4] and [−123/110,+113/44]. |

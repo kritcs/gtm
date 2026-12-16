@@ -96,3 +96,40 @@ The [three-page brief](../docs/six-hour-brief.pdf) covers the two archived studi
 |---|---|---:|---:|---:|---|
 |20:27:00|20:22:33|26|6|0|7a625ed3c851437ff75cf1c092253ddf127f43cf8510185b1961f395e2441b9f|
 |20:57:00|20:52:27|14|3|0|b2ec7bae3206257f0076fc0bc49febece81cf6dda6d6dbc7d06fb724505631b4|
+
+## 49 · Scoring (written after the run)
+
+**Stop. All four predictions remain unresolved.** The [collector](../scripts/six_live.py) froze eight nonempty cohorts on time. Seven follow-ups completed. The seventh **attempt** (20:27 UTC origin) logged a ValueError at 22:38:39 UTC, 219 seconds past the allowed 22:35 cutoff. The log cannot establish the cause of the delay. There is no follow-up file for those 26 stories. No substitution, retrospective reads or new run. One other story could not be validated. Of 223 eligible posts, 196 have resolved outcomes, including 10 with at least one qualifying direct reply. An unknown remains a possible hit or miss.
+
+Times are UTC on December 15. The first column identifies the origin, and the second gives the follow-up read window. The last six columns show confirmed hits or the full range given unknowns. Matched is the expected count after preserving each stratum's selection quota. Each method has 48 slots in total.
+
+| Origin | Follow-up | Posts | Slots | Known hits on roster | Unknown | Recent | Meta | Score | Feed | Strata | Matched |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|17:27|19:27:30–39|22|5|1|0|0|1|0|1|1|1|
+|17:57|19:57:30–43|30|6|3|0|1|0|1|1|1|1|
+|18:27|20:27:30–46|37|8|1|0|0|0|1|1|1|1|
+|18:57|20:57:30–41|28|6|0|0|0|0|0|0|0|0|
+|19:27|21:27:30–50|42|9|4|0|1|0|2|1|2|1.25|
+|19:57|21:57:30–39|24|5|0|1|0|0|0|0|0|0–0.05|
+|20:27|Missed|26|6|0 confirmed|26|0–6|0–6|0–6|0–6|0–6|0–6|
+|20:57|22:57:30–36|14|3|1|0|0|0|1|1|1|1|
+|**Pooled**|7 of 8|**223**|**48**|**10**|**27**|**2–8**|**1–7**|**5–11**|**5–11**|**6–12**|**5.25–11.30**|
+
+**Paired differences in captured hits.** Each missing outcome counts once, with its signed difference in selection probability. Common selections cancel. These ranges cover possible completions of the roster. They do not quantify sampling uncertainty.
+
+| Prediction | Changed slots | Known gained | Known lost | Full paired range | Verdict |
+|---|---:|---:|---:|---:|---|
+| H1 score > recent | 34 | 4 | 1 | −1 to +7 | Unresolved |
+| H2 score > meta | 35 | 5 | 1 | −1 to +9 | Unresolved |
+| H3 score ≤ feed | 28 | 1 | 1 | −4 to +4 | Unresolved |
+| H4 strata ≤ matched | 69149/6820 | 11/12 | 1/6 | −123/110 to +113/44 | Unresolved |
+
+**The recommendation fails on all three requirements.** Follow-up was incomplete, all four lower endpoints were nonpositive and the three direct advantages failed the leave-one-origin check. The minimum lower endpoints after omitting any one origin were −2, −3 and −5 respectively. Even omitting only the missed cohort gives +3 versus recent, +4 versus metadata and **zero versus the existing feed**. That last comparison is a useful warning about weak baselines. Public attention could reflect exposure or news value. These data tell us nothing direct about the incremental value of a founder.
+
+**Audit.** All eight 500-item feed pairs were captured starting 300 seconds before their origins. Across 788 candidate lookups, every capture reached the 15-older-item stopping rule with zero reported errors. Seals preceded origins by 252–273 seconds. The seven completed follow-ups began 30 seconds after their respective horizons, ending 36–50 seconds after. Zero transport errors or pre-origin reply flags were recorded on those seven. A flag only covers children examined before stopping. The 19:57 missing outcome has reason `story`. The missed cohort has no such diagnostics. The collector exited successfully despite the logged missed window. Inspect the file inventory and the scorer's completeness check, never process exit alone.
+
+After the collector finished, ran `.venv/bin/python scripts/six_live_score.py` once on the local files. The [scorer](../scripts/six_live_score.py) reconstructed the rankings and checked disjoint identities. A separate local calculation matched all 15 file hashes to the log, confirmed earlier freeze receipts in both repositories and verified all six policy totals and four paired ranges for each cohort, the pooled data and each omission. It assigned unknowns to each side's favorable extremes separately. This verifies arithmetic and file consistency. It cannot recover missing observations or independently authenticate API clocks.
+
+## Decision after registrations 49–59
+
+The best supported change to the proposed [founder study](../docs/automatic-pilot.md) is to preserve the incumbent list, freeze a simple transferable model and log exactly which accounts move. Ask separately about the action and subsequent use. Verify disputed outcomes without showing the verifier scores. Aggregate probability accuracy, action at a fixed capacity, and value conditional on action can give different answers. Evidence for better self-forecasts does not settle the central question of third-party private information. Keep the learned model on hold until that question has evidence from independent outcome logs.
